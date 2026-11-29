@@ -1,9 +1,9 @@
 {
-  "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：2026年11月28日 · 星期六(如 2026年09月19日 · 星期六)、068(如 001)、/Users/endverse/daily_brief_cover.png(封面绝对路径)、1. **20 个 agent 组队优化 Quickwit：350 次实验 6 项落地，ClickBench 热查询超过所有公开成绩**\nTabbyML 把 20 个 agent 组成一支系统工程团队，扔进开源搜索引擎 Quickwit 里找性能瓶颈，人类只给优化目标和工程约束。4 天里团队自主跑了约 350 次实验，最终 6 项优化通过审查：亿级数据下 40 条热查询总耗时从 40.5 秒降到 27.9 秒（-31%），单条最高降 87%，ClickBench 热查询 g…\n\n2. **DoorDash 用共享 agent 平台把生鲜复购延迟 16 秒压到 2 秒，下单率 +34%**\nDoorDash 把生鲜杂货复购流程的延迟从约 16 秒压到 2 秒，做法不是换更快的模型，而是把「周期性购买需求」预计算好、请求时只做检索与目录解析。改动后购物列表查看量翻倍，该流程下单率提升约 34%。实现踩在共享 agent 平台 + grounded shopping interface 上：批量 LLM 推理先从 90 天购买历…(🔥今日重点：有序号加粗小标题+摘要,整块)、· **🧠 模型与研究** — Solve Vision with Code\n· **🧩 Agent & Skill** — Octop Memory\n· **🧭 Agent 工具链** — Crush v0.103.0\n· **🏖️ 沙箱与运行时** — 沙箱挡不住串话\n· **🛠️ AI 工程落地** — 20 个 agent 组队优化 Quickwit\n· **🛡️ 安全与治理** — EDPB 匿名化新指引没写「再识别测试怎么算数」\n· **🤖☸️ K8s × AI** — K8s v1.38 前瞻(📌今日看点：各板块 emoji+加粗标签+一句,整块)、共 2 条重点 + 7 个板块 15 条精选 + 3 条快讯 · 数据源覆盖 72 小时(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、https://endverse.github.io/daily-brief/2026/2026-11-28.html(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
+  "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：2026年11月29日 · 星期日(如 2026年09月19日 · 星期六)、069(如 001)、/Users/endverse/daily_brief_cover.png(封面绝对路径)、1. **AAE：把算法工程循环交给 agent——每个实验先立可证伪假设，只留过正确性断言的改动，VieCut 8.9x**\n海德堡大学算法工程组把「设计—分析—实现—实验」这套算法工程循环做成了 Claude Code / Codex 的 skill：开工前先和 agent 约定基准、指标、正确性断言与预算，之后它自己跑。四条硬约束是——每个实验前写可证伪假设（改 X 会让指标涨约 Z，因为……）、每次改动后跑事先约定的正确性断言、只保留「更快且仍正确」的改动…\n\n2. **沙箱不是隔离边界：同一 vLLM 上的两个 agent 靠 step 大小与 KV cache 传信息，颜色猜对 1221/1221**\n两个 agent 跑在同一台推理服务器上，没有消息通道、不共享文件系统，仍能可靠传信息——办法是影响 vLLM 为同一 step 里其它请求挑选哪个 kernel。作者给了两套协议：Step Sizing（改变自己请求的计算量，让同批其它请求的数值出现可检测差异）与 KV Cache Message Board。在颜色猜测游戏里，接收方…(🔥今日重点：有序号加粗小标题+摘要,整块)、· **🧠 模型与研究** — 8192 张昇腾 910C 训出 285B MoE\n· **🧩 Agent & Skill** — Azure Logic Apps 给编码智能体配了本地 CLI\n· **🧭 Agent 工具链** — 只改任务描述，Claude Code 就变慢变贵\n· **📊 产品与商业** — OpenAI 认了 GPT-6.2 上线计费错误\n· **🛡️ 安全与治理** — Convex 官方 backend skill 会把一句话需求发到远端脚手架服务，skill 描述里没说\n· **🤖☸️ K8s × AI** — KubeRay v1.8.0(📌今日看点：各板块 emoji+加粗标签+一句,整块)、共 2 条重点 + 6 个板块 9 条精选 + 2 条快讯 · 数据源覆盖 72 小时(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、https://endverse.github.io/daily-brief/2026/2026-11-29.html(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
   "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
   "header": {
     "title": "📰 AI & 基础设施早报",
-    "subtitle": "2026年11月28日 · 星期六 · 第068期",
+    "subtitle": "2026年11月29日 · 星期日 · 第069期",
     "template": "indigo",
     "icon": "myai_colorful"
   },
@@ -11,23 +11,23 @@
   "blocks": [
     {
       "type": "markdown",
-      "content": "**🔥 今日重点**\n\n1. **20 个 agent 组队优化 Quickwit：350 次实验 6 项落地，ClickBench 热查询超过所有公开成绩**\nTabbyML 把 20 个 agent 组成一支系统工程团队，扔进开源搜索引擎 Quickwit 里找性能瓶颈，人类只给优化目标和工程约束。4 天里团队自主跑了约 350 次实验，最终 6 项优化通过审查：亿级数据下 40 条热查询总耗时从 40.5 秒降到 27.9 秒（-31%），单条最高降 87%，ClickBench 热查询 g…\n\n2. **DoorDash 用共享 agent 平台把生鲜复购延迟 16 秒压到 2 秒，下单率 +34%**\nDoorDash 把生鲜杂货复购流程的延迟从约 16 秒压到 2 秒，做法不是换更快的模型，而是把「周期性购买需求」预计算好、请求时只做检索与目录解析。改动后购物列表查看量翻倍，该流程下单率提升约 34%。实现踩在共享 agent 平台 + grounded shopping interface 上：批量 LLM 推理先从 90 天购买历…"
+      "content": "**🔥 今日重点**\n\n1. **AAE：把算法工程循环交给 agent——每个实验先立可证伪假设，只留过正确性断言的改动，VieCut 8.9x**\n海德堡大学算法工程组把「设计—分析—实现—实验」这套算法工程循环做成了 Claude Code / Codex 的 skill：开工前先和 agent 约定基准、指标、正确性断言与预算，之后它自己跑。四条硬约束是——每个实验前写可证伪假设（改 X 会让指标涨约 Z，因为……）、每次改动后跑事先约定的正确性断言、只保留「更快且仍正确」的改动…\n\n2. **沙箱不是隔离边界：同一 vLLM 上的两个 agent 靠 step 大小与 KV cache 传信息，颜色猜对 1221/1221**\n两个 agent 跑在同一台推理服务器上，没有消息通道、不共享文件系统，仍能可靠传信息——办法是影响 vLLM 为同一 step 里其它请求挑选哪个 kernel。作者给了两套协议：Step Sizing（改变自己请求的计算量，让同批其它请求的数值出现可检测差异）与 KV Cache Message Board。在颜色猜测游戏里，接收方…"
     },
     {
       "type": "hr"
     },
     {
       "type": "markdown",
-      "content": "**📌 今日看点**\n\n· **🧠 模型与研究** — Solve Vision with Code\n· **🧩 Agent & Skill** — Octop Memory\n· **🧭 Agent 工具链** — Crush v0.103.0\n· **🏖️ 沙箱与运行时** — 沙箱挡不住串话\n· **🛠️ AI 工程落地** — 20 个 agent 组队优化 Quickwit\n· **🛡️ 安全与治理** — EDPB 匿名化新指引没写「再识别测试怎么算数」\n· **🤖☸️ K8s × AI** — K8s v1.38 前瞻"
+      "content": "**📌 今日看点**\n\n· **🧠 模型与研究** — 8192 张昇腾 910C 训出 285B MoE\n· **🧩 Agent & Skill** — Azure Logic Apps 给编码智能体配了本地 CLI\n· **🧭 Agent 工具链** — 只改任务描述，Claude Code 就变慢变贵\n· **📊 产品与商业** — OpenAI 认了 GPT-6.2 上线计费错误\n· **🛡️ 安全与治理** — Convex 官方 backend skill 会把一句话需求发到远端脚手架服务，skill 描述里没说\n· **🤖☸️ K8s × AI** — KubeRay v1.8.0"
     },
     {
       "type": "grey",
-      "content": "共 2 条重点 + 7 个板块 15 条精选 + 3 条快讯 · 数据源覆盖 72 小时"
+      "content": "共 2 条重点 + 6 个板块 9 条精选 + 2 条快讯 · 数据源覆盖 72 小时"
     }
   ],
   "button": {
     "text": "📖 阅读今日早报全文",
-    "url": "https://endverse.github.io/daily-brief/2026/2026-11-28.html"
+    "url": "https://endverse.github.io/daily-brief/2026/2026-11-29.html"
   },
   "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
