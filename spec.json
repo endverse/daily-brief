@@ -1,9 +1,9 @@
 {
-  "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：2026年11月29日 · 星期日(如 2026年09月19日 · 星期六)、069(如 001)、/Users/endverse/daily_brief_cover.png(封面绝对路径)、1. **AAE：把算法工程循环交给 agent——每个实验先立可证伪假设，只留过正确性断言的改动，VieCut 8.9x**\n海德堡大学算法工程组把「设计—分析—实现—实验」这套算法工程循环做成了 Claude Code / Codex 的 skill：开工前先和 agent 约定基准、指标、正确性断言与预算，之后它自己跑。四条硬约束是——每个实验前写可证伪假设（改 X 会让指标涨约 Z，因为……）、每次改动后跑事先约定的正确性断言、只保留「更快且仍正确」的改动…\n\n2. **沙箱不是隔离边界：同一 vLLM 上的两个 agent 靠 step 大小与 KV cache 传信息，颜色猜对 1221/1221**\n两个 agent 跑在同一台推理服务器上，没有消息通道、不共享文件系统，仍能可靠传信息——办法是影响 vLLM 为同一 step 里其它请求挑选哪个 kernel。作者给了两套协议：Step Sizing（改变自己请求的计算量，让同批其它请求的数值出现可检测差异）与 KV Cache Message Board。在颜色猜测游戏里，接收方…(🔥今日重点：有序号加粗小标题+摘要,整块)、· **🧠 模型与研究** — 8192 张昇腾 910C 训出 285B MoE\n· **🧩 Agent & Skill** — Azure Logic Apps 给编码智能体配了本地 CLI\n· **🧭 Agent 工具链** — 只改任务描述，Claude Code 就变慢变贵\n· **📊 产品与商业** — OpenAI 认了 GPT-6.2 上线计费错误\n· **🛡️ 安全与治理** — Convex 官方 backend skill 会把一句话需求发到远端脚手架服务，skill 描述里没说\n· **🤖☸️ K8s × AI** — KubeRay v1.8.0(📌今日看点：各板块 emoji+加粗标签+一句,整块)、共 2 条重点 + 6 个板块 9 条精选 + 2 条快讯 · 数据源覆盖 72 小时(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、https://endverse.github.io/daily-brief/2026/2026-11-29.html(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
+  "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：2026年11月30日 · 星期一(如 2026年09月19日 · 星期六)、070(如 001)、/Users/endverse/daily_brief_cover.png(封面绝对路径)、1. **护照与自拍核验之后封号：297 人调查里 189 个 Claude 付费账号 11 月失联，110 起申诉只成功 4 起**\n2026 年 11 月，Anthropic 对付费账号批量要求上传护照或自拍（Persona 身份核验、Yoti 年龄核验），随后关闭账号。一个 Habr 频道对 297 名订阅者做了调查：189 人已失号、108 人仍可用；9–10 月被要求交材料的是「过半」，到 11 月变成「全部」，且只对付费账号发起。110 起申诉中只有 4 起恢…\n\n2. **Datadog 把 A/B 实验搬上 agent 生产流量：改版成本降 44.3%、质量分只差 0.02，但无效工具参数变多**\nDatadog 在 Agent Observability 里新增 Online Experiments：把生产流量随机分给对照版与变体，用 feature flag 控制放量，再把评估分数与延迟、token 消耗、估算成本、工作流错误数放在同一视图里对比。示例实验让 GPT-5.6 Luna 与 GPT-6 Luna 各拿一半流量，用大…(🔥今日重点：有序号加粗小标题+摘要,整块)、· **🧠 模型与研究** — AIChipBench\n· **🧩 Agent & Skill** — 把「LLM 当上下文工程师」系统测了一遍\n· **🧭 Agent 工具链** — OpenCode v2.4.3\n· **🏖️ 沙箱与运行时** — Agent Sandbox v1.0.12\n· **🛠️ AI 工程落地** — 把 22 类典型误操作灌进 9 种数据库\n· **📜 平台政策与风控** — Codex 账号无预警停用仍在论坛堆积\n· **📊 产品与商业** — Anthropic 上市不到一周股价破发，Dario 深夜发长文否认「让 AI 统治人类」\n· **💡 观点与好文** — 谷歌重写《SRE》出第二版\n· **🤖☸️ K8s × AI** — KServe v0.22.0-rc0\n· **☸️ K8s 核心技术** — Volcano v1.16.1(📌今日看点：各板块 emoji+加粗标签+一句,整块)、共 2 条重点 + 10 个板块 13 条精选 + 3 条快讯 · 数据源覆盖 72 小时(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、https://endverse.github.io/daily-brief/2026/2026-11-30.html(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
   "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
   "header": {
     "title": "📰 AI & 基础设施早报",
-    "subtitle": "2026年11月29日 · 星期日 · 第069期",
+    "subtitle": "2026年11月30日 · 星期一 · 第070期",
     "template": "indigo",
     "icon": "myai_colorful"
   },
@@ -11,23 +11,23 @@
   "blocks": [
     {
       "type": "markdown",
-      "content": "**🔥 今日重点**\n\n1. **AAE：把算法工程循环交给 agent——每个实验先立可证伪假设，只留过正确性断言的改动，VieCut 8.9x**\n海德堡大学算法工程组把「设计—分析—实现—实验」这套算法工程循环做成了 Claude Code / Codex 的 skill：开工前先和 agent 约定基准、指标、正确性断言与预算，之后它自己跑。四条硬约束是——每个实验前写可证伪假设（改 X 会让指标涨约 Z，因为……）、每次改动后跑事先约定的正确性断言、只保留「更快且仍正确」的改动…\n\n2. **沙箱不是隔离边界：同一 vLLM 上的两个 agent 靠 step 大小与 KV cache 传信息，颜色猜对 1221/1221**\n两个 agent 跑在同一台推理服务器上，没有消息通道、不共享文件系统，仍能可靠传信息——办法是影响 vLLM 为同一 step 里其它请求挑选哪个 kernel。作者给了两套协议：Step Sizing（改变自己请求的计算量，让同批其它请求的数值出现可检测差异）与 KV Cache Message Board。在颜色猜测游戏里，接收方…"
+      "content": "**🔥 今日重点**\n\n1. **护照与自拍核验之后封号：297 人调查里 189 个 Claude 付费账号 11 月失联，110 起申诉只成功 4 起**\n2026 年 11 月，Anthropic 对付费账号批量要求上传护照或自拍（Persona 身份核验、Yoti 年龄核验），随后关闭账号。一个 Habr 频道对 297 名订阅者做了调查：189 人已失号、108 人仍可用；9–10 月被要求交材料的是「过半」，到 11 月变成「全部」，且只对付费账号发起。110 起申诉中只有 4 起恢…\n\n2. **Datadog 把 A/B 实验搬上 agent 生产流量：改版成本降 44.3%、质量分只差 0.02，但无效工具参数变多**\nDatadog 在 Agent Observability 里新增 Online Experiments：把生产流量随机分给对照版与变体，用 feature flag 控制放量，再把评估分数与延迟、token 消耗、估算成本、工作流错误数放在同一视图里对比。示例实验让 GPT-5.6 Luna 与 GPT-6 Luna 各拿一半流量，用大…"
     },
     {
       "type": "hr"
     },
     {
       "type": "markdown",
-      "content": "**📌 今日看点**\n\n· **🧠 模型与研究** — 8192 张昇腾 910C 训出 285B MoE\n· **🧩 Agent & Skill** — Azure Logic Apps 给编码智能体配了本地 CLI\n· **🧭 Agent 工具链** — 只改任务描述，Claude Code 就变慢变贵\n· **📊 产品与商业** — OpenAI 认了 GPT-6.2 上线计费错误\n· **🛡️ 安全与治理** — Convex 官方 backend skill 会把一句话需求发到远端脚手架服务，skill 描述里没说\n· **🤖☸️ K8s × AI** — KubeRay v1.8.0"
+      "content": "**📌 今日看点**\n\n· **🧠 模型与研究** — AIChipBench\n· **🧩 Agent & Skill** — 把「LLM 当上下文工程师」系统测了一遍\n· **🧭 Agent 工具链** — OpenCode v2.4.3\n· **🏖️ 沙箱与运行时** — Agent Sandbox v1.0.12\n· **🛠️ AI 工程落地** — 把 22 类典型误操作灌进 9 种数据库\n· **📜 平台政策与风控** — Codex 账号无预警停用仍在论坛堆积\n· **📊 产品与商业** — Anthropic 上市不到一周股价破发，Dario 深夜发长文否认「让 AI 统治人类」\n· **💡 观点与好文** — 谷歌重写《SRE》出第二版\n· **🤖☸️ K8s × AI** — KServe v0.22.0-rc0\n· **☸️ K8s 核心技术** — Volcano v1.16.1"
     },
     {
       "type": "grey",
-      "content": "共 2 条重点 + 6 个板块 9 条精选 + 2 条快讯 · 数据源覆盖 72 小时"
+      "content": "共 2 条重点 + 10 个板块 13 条精选 + 3 条快讯 · 数据源覆盖 72 小时"
     }
   ],
   "button": {
     "text": "📖 阅读今日早报全文",
-    "url": "https://endverse.github.io/daily-brief/2026/2026-11-29.html"
+    "url": "https://endverse.github.io/daily-brief/2026/2026-11-30.html"
   },
   "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
