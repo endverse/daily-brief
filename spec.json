@@ -1,9 +1,9 @@
 {
-  "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：2026年11月30日 · 星期一(如 2026年09月19日 · 星期六)、070(如 001)、/Users/endverse/daily_brief_cover.png(封面绝对路径)、1. **护照与自拍核验之后封号：297 人调查里 189 个 Claude 付费账号 11 月失联，110 起申诉只成功 4 起**\n2026 年 11 月，Anthropic 对付费账号批量要求上传护照或自拍（Persona 身份核验、Yoti 年龄核验），随后关闭账号。一个 Habr 频道对 297 名订阅者做了调查：189 人已失号、108 人仍可用；9–10 月被要求交材料的是「过半」，到 11 月变成「全部」，且只对付费账号发起。110 起申诉中只有 4 起恢…\n\n2. **Datadog 把 A/B 实验搬上 agent 生产流量：改版成本降 44.3%、质量分只差 0.02，但无效工具参数变多**\nDatadog 在 Agent Observability 里新增 Online Experiments：把生产流量随机分给对照版与变体，用 feature flag 控制放量，再把评估分数与延迟、token 消耗、估算成本、工作流错误数放在同一视图里对比。示例实验让 GPT-5.6 Luna 与 GPT-6 Luna 各拿一半流量，用大…(🔥今日重点：有序号加粗小标题+摘要,整块)、· **🧠 模型与研究** — AIChipBench\n· **🧩 Agent & Skill** — 把「LLM 当上下文工程师」系统测了一遍\n· **🧭 Agent 工具链** — OpenCode v2.4.3\n· **🏖️ 沙箱与运行时** — Agent Sandbox v1.0.12\n· **🛠️ AI 工程落地** — 把 22 类典型误操作灌进 9 种数据库\n· **📜 平台政策与风控** — Codex 账号无预警停用仍在论坛堆积\n· **📊 产品与商业** — Anthropic 上市不到一周股价破发，Dario 深夜发长文否认「让 AI 统治人类」\n· **💡 观点与好文** — 谷歌重写《SRE》出第二版\n· **🤖☸️ K8s × AI** — KServe v0.22.0-rc0\n· **☸️ K8s 核心技术** — Volcano v1.16.1(📌今日看点：各板块 emoji+加粗标签+一句,整块)、共 2 条重点 + 10 个板块 13 条精选 + 3 条快讯 · 数据源覆盖 72 小时(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、https://endverse.github.io/daily-brief/2026/2026-11-30.html(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
+  "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：2026年12月1日 · 星期二(如 2026年09月19日 · 星期六)、071(如 001)、/Users/endverse/daily_brief_cover.png(封面绝对路径)、1. **Steve Yegge 亲手关掉多 Agent 工厂：一年 150 万美元账单、单日 300 次合并，最后退回极简 Wheelhouse**\n前 Sourcegraph 工程负责人、架构师 Steve Yegge 在 Software Engineering Daily 复盘了这场「造神到拆庙」。2026 年元旦搭起的并发软件工厂 Gas Town 不追求单个 agent 聪明，而是把需求拆成分子链（Molecules）持久化在 Git 钩子里，实现「非确定性幂等」——agen…\n\n2. **Anthropic 的格密码学结果落地：量子准多项式攻击只打结构化格，CIRG 称 NIST 标准仍安全**\n11 月 30 日，21 位密码学家志愿组成的 Cryptography Incident Review Group（CIRG）发布对 Anthropic 11 月 16 日提交结果的初步评估。Anthropic 的核心声明是针对某些 module-lattice 问题（含部分 Ring-LWE / Module-LWE 版本）的量子准多…(🔥今日重点：有序号加粗小标题+摘要,整块)、· **🧠 模型与研究** — DMTP\n· **🧩 Agent & Skill** — 华为 openJiuwen Hyper-Agent\n· **🧭 Agent 工具链** — Claude Code v2.1.333\n· **🏖️ 沙箱与运行时** — E2B 2.67\n· **🛠️ AI 工程落地** — Snowflake Chartify\n· **📜 平台政策与风控** — Antigravity 配额争议\n· **📊 产品与商业** — 中国电信天翼云与无问芯穹合资公司揭牌，主打国产推理引擎\n· **💡 观点与好文** — Dario Amodei《We Must Pace the Frontier, Part 2》\n· **🤖☸️ K8s × AI** — GKE 上的 agent 治理\n· **☸️ K8s 核心技术** — 2500 台测试 VM 从 vSphere 迁到 KubeVirt(📌今日看点：各板块 emoji+加粗标签+一句,整块)、共 2 条重点 + 10 个板块 20 条精选 + 4 条快讯 · 数据源覆盖 72 小时(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、https://endverse.github.io/daily-brief/2026/2026-12-01.html(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
   "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
   "header": {
     "title": "📰 AI & 基础设施早报",
-    "subtitle": "2026年11月30日 · 星期一 · 第070期",
+    "subtitle": "2026年12月1日 · 星期二 · 第071期",
     "template": "indigo",
     "icon": "myai_colorful"
   },
@@ -11,23 +11,23 @@
   "blocks": [
     {
       "type": "markdown",
-      "content": "**🔥 今日重点**\n\n1. **护照与自拍核验之后封号：297 人调查里 189 个 Claude 付费账号 11 月失联，110 起申诉只成功 4 起**\n2026 年 11 月，Anthropic 对付费账号批量要求上传护照或自拍（Persona 身份核验、Yoti 年龄核验），随后关闭账号。一个 Habr 频道对 297 名订阅者做了调查：189 人已失号、108 人仍可用；9–10 月被要求交材料的是「过半」，到 11 月变成「全部」，且只对付费账号发起。110 起申诉中只有 4 起恢…\n\n2. **Datadog 把 A/B 实验搬上 agent 生产流量：改版成本降 44.3%、质量分只差 0.02，但无效工具参数变多**\nDatadog 在 Agent Observability 里新增 Online Experiments：把生产流量随机分给对照版与变体，用 feature flag 控制放量，再把评估分数与延迟、token 消耗、估算成本、工作流错误数放在同一视图里对比。示例实验让 GPT-5.6 Luna 与 GPT-6 Luna 各拿一半流量，用大…"
+      "content": "**🔥 今日重点**\n\n1. **Steve Yegge 亲手关掉多 Agent 工厂：一年 150 万美元账单、单日 300 次合并，最后退回极简 Wheelhouse**\n前 Sourcegraph 工程负责人、架构师 Steve Yegge 在 Software Engineering Daily 复盘了这场「造神到拆庙」。2026 年元旦搭起的并发软件工厂 Gas Town 不追求单个 agent 聪明，而是把需求拆成分子链（Molecules）持久化在 Git 钩子里，实现「非确定性幂等」——agen…\n\n2. **Anthropic 的格密码学结果落地：量子准多项式攻击只打结构化格，CIRG 称 NIST 标准仍安全**\n11 月 30 日，21 位密码学家志愿组成的 Cryptography Incident Review Group（CIRG）发布对 Anthropic 11 月 16 日提交结果的初步评估。Anthropic 的核心声明是针对某些 module-lattice 问题（含部分 Ring-LWE / Module-LWE 版本）的量子准多…"
     },
     {
       "type": "hr"
     },
     {
       "type": "markdown",
-      "content": "**📌 今日看点**\n\n· **🧠 模型与研究** — AIChipBench\n· **🧩 Agent & Skill** — 把「LLM 当上下文工程师」系统测了一遍\n· **🧭 Agent 工具链** — OpenCode v2.4.3\n· **🏖️ 沙箱与运行时** — Agent Sandbox v1.0.12\n· **🛠️ AI 工程落地** — 把 22 类典型误操作灌进 9 种数据库\n· **📜 平台政策与风控** — Codex 账号无预警停用仍在论坛堆积\n· **📊 产品与商业** — Anthropic 上市不到一周股价破发，Dario 深夜发长文否认「让 AI 统治人类」\n· **💡 观点与好文** — 谷歌重写《SRE》出第二版\n· **🤖☸️ K8s × AI** — KServe v0.22.0-rc0\n· **☸️ K8s 核心技术** — Volcano v1.16.1"
+      "content": "**📌 今日看点**\n\n· **🧠 模型与研究** — DMTP\n· **🧩 Agent & Skill** — 华为 openJiuwen Hyper-Agent\n· **🧭 Agent 工具链** — Claude Code v2.1.333\n· **🏖️ 沙箱与运行时** — E2B 2.67\n· **🛠️ AI 工程落地** — Snowflake Chartify\n· **📜 平台政策与风控** — Antigravity 配额争议\n· **📊 产品与商业** — 中国电信天翼云与无问芯穹合资公司揭牌，主打国产推理引擎\n· **💡 观点与好文** — Dario Amodei《We Must Pace the Frontier, Part 2》\n· **🤖☸️ K8s × AI** — GKE 上的 agent 治理\n· **☸️ K8s 核心技术** — 2500 台测试 VM 从 vSphere 迁到 KubeVirt"
     },
     {
       "type": "grey",
-      "content": "共 2 条重点 + 10 个板块 13 条精选 + 3 条快讯 · 数据源覆盖 72 小时"
+      "content": "共 2 条重点 + 10 个板块 20 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
     }
   ],
   "button": {
     "text": "📖 阅读今日早报全文",
-    "url": "https://endverse.github.io/daily-brief/2026/2026-11-30.html"
+    "url": "https://endverse.github.io/daily-brief/2026/2026-12-01.html"
   },
   "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
