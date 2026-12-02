@@ -1,5 +1,14 @@
 [
   {
+    "title": "OpenAI and AWS expand partnership at re:Invent",
+    "url": "https://openai.com/index/openai-aws-reinvent-2026",
+    "summary": "OpenAI and AWS are expanding their partnership to help enterprises strengthen cyber defenses and bring AI into production.",
+    "published": "2026-12-01T16:30:00+00:00",
+    "source": "OpenAI News",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
     "title": "Netomi unlocks the agentic web for the enterprise",
     "url": "https://openai.com/business/customer-stories/netomi-2026",
     "summary": "Netomi’s Agentic Digital Experience Studio uses OpenAI’s frontier intelligence to shape a brand’s digital world as each customer explores it.",
@@ -27,11 +36,38 @@
     "extra": {}
   },
   {
+    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+    "summary": "",
+    "published": "2026-12-01T17:01:46+00:00",
+    "source": "Google DeepMind",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+    "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "summary": "New Scientific Literature customizations to turn papers into datasets and verified manuscripts.",
+    "published": "2026-12-01T16:58:29+00:00",
+    "source": "Google DeepMind",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
     "title": "Bringing climate risk into focus with GenFocal",
     "url": "https://research.google/blog/bringing-climate-risk-into-focus-with-genfocal/",
     "summary": "Climate & Sustainability",
     "published": "2026-11-30T19:25:53+00:00",
     "source": "Google Research",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "Voxtral Transcribe 3: Under the hood.",
+    "url": "https://mistral.ai/news/voxtral-transcribe-3-tech-deep-dive/",
+    "summary": "Voxtral Transcribe 3 achieves state-of-the-art transcription and diarization with support for more than 50 languages. It provides fast, accurate and realtime transcriptions to a global audience.",
+    "published": "2026-12-01T12:00:23+00:00",
+    "source": "Mistral AI",
     "source_cat": "AI-官方",
     "extra": {}
   },
@@ -45,86 +81,31 @@
     "extra": {}
   },
   {
-    "title": "Verifying Visual Claims Step by Step for On-Policy Distillation",
-    "url": "https://huggingface.co/papers/2611.35321",
-    "summary": "On-policy distillation (OPD) for vision-language reasoning can transfer a teacher's visual errors to the student. When the teacher misidentifies an object attribute, misinterprets a spatial relation, or misreads a scene, the resulting erroneous claims can become supervision targets for the student's intermediate reasoning steps. Existing vision-based OPD methods reweight or redirect the distillation signal toward image content, leaving individual visual claims in the teacher's reasoning unverifi",
+    "title": "Scaling Mixture-of-Experts Image Generators with Better Representations",
+    "url": "https://huggingface.co/papers/2611.41781",
+    "summary": "Sparse mixture-of-experts (MoE) architectures let language models grow to trillions of parameters while activating only 3-10% of them per token. Visual generators have not followed: most state-of-the-art models remain dense, and when experts are added while each token activates the same number of them, the gains eventually plateau. We call this the Sparsity Ceiling. The experts remain utilized, so routing collapse does not explain this plateau; instead, we argue that it stems from the semantical",
+    "published": "2026-11-29T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 3
+    }
+  },
+  {
+    "title": "PersonaFactory: Stylistic User Prompt Augmentation with Synthetic Persona Bank",
+    "url": "https://huggingface.co/papers/2611.34785",
+    "summary": "Large language models increasingly replace real people in the AI development pipeline, as they are used to generate training dialogues at scale and to drive alignment and evaluation. However, out-of-the-box models produce monolingual and stylistically flat texts as synthetic user prompts, failing to replicate the real user-AI communication mechanics. We present PersonaFactory, an end-to-end pipeline that generates detailed user personas and uses them to augment existing user prompts from their p",
     "published": "2026-11-24T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
-      "upvotes": 4
+      "upvotes": 2
     }
   },
   {
-    "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
-    "url": "https://huggingface.co/papers/2611.37957",
-    "summary": "As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they ordinarily use tools and communicate. Moreover, users often make requests through end-user harnesses, such as Hermes and OpenClaw, which change how models act. Therefore, a tool-use benchmark for such tasks must use realistic service interfa",
-    "published": "2026-11-26T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 16
-    }
-  },
-  {
-    "title": "Non-Expanding Gated Continued Fraction Architecture for Feedforward Layers in Language Models",
-    "url": "https://huggingface.co/papers/2611.26835",
-    "summary": "Recent work has shown that continued fraction inspired neural architectures (CoFrGeNets) can be highly parameter efficient yet performant for language modeling. In this work, we revisit continued fraction-based channel mixing with the goal of improving its performance and simplifying integration into standard pre-training protocols for language models. We achieve this by two simple yet critical contributions: i) we propose a novel non-expanding gated continued fraction inspired architectural com",
-    "published": "2026-11-22T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 5
-    }
-  },
-  {
-    "title": "FlowSurf4D: Dynamic Surface Reconstruction with Dense Correspondences from Multi-View Video",
-    "url": "https://huggingface.co/papers/2611.37461",
-    "summary": "Reconstructing a deforming surface from multi-view video that is both accurate in every frame and in dense correspondence over time remains an open problem. Existing methods trade one for the other: reconstructing every frame independently gives the most accurate surfaces but no correspondences, template-based methods come with correspondences by design but miss fine details and motions that the template does not capture, dynamic Gaussian methods track primitives that do not lie on a surface, an",
-    "published": "2026-11-26T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 0
-    }
-  },
-  {
-    "title": "Streaming Tax: Can Streaming VLMs Replace Their Offline Parents?",
-    "url": "https://huggingface.co/papers/2611.33474",
-    "summary": "Most vision-language models (VLMs) specialize in offline video understanding; in contrast, their post-trained versions, streaming VLMs, can perform live interactions. We investigate whether streaming VLMs can replace their offline parent models on offline tasks. Such replacement could reduce deployment costs and improve efficiency. We propose Streaming Tax to systematically evaluate streaming VLMs on offline tasks. Our exploration spans three core dimensions: understanding, trustworthiness, and ",
-    "published": "2026-11-23T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 1
-    }
-  },
-  {
-    "title": "TOUMAII: A 4.5M-Pair Tool-Calling Preference Dataset and Its Source-Agnostic Generator",
-    "url": "https://huggingface.co/papers/2611.26722",
-    "summary": "To autonomously execute multi-step tasks, enterprise agents must reliably interact with tools, call APIs, or query databases, making tool-calling a fundamental capability of AI models. Supervised fine-tuning (SFT) optimises for producing the correct call, but never contrasts it with a plausible incorrect one. In an environment where even a minor formatting error can invalidate a call and an incorrect decision can derail the interaction, direct preference optimisation (DPO) targets exactly this c",
-    "published": "2026-11-18T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 4
-    }
-  },
-  {
-    "title": "ArtReveal: Articulated Object Generation with Progressive Updates to Newly Revealed Structure",
-    "url": "https://huggingface.co/papers/2611.36394",
-    "summary": "Generating articulated 3D assets is essential for embodied agents, real-to-sim modeling, and AR/VR content creation. Humans guess how the parts of a closed object move and what is inside, and revise the guess as interaction reveals more. An agent needs the same, a model that generates an initial articulated asset from limited visual evidence and updates its geometry, appearance, and joints as new evidence arrives. Existing generators produce an asset once, and neither 3D inpainting nor multi-sta",
-    "published": "2026-11-25T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 1
-    }
-  },
-  {
-    "title": "CoSMo: A Compact Spectral Space of Body Motion in Video",
-    "url": "https://huggingface.co/papers/2611.33296",
-    "summary": "We introduce CoSMo, a compact spectral space of body motion in video, in which each motion is a single code that can be compared and edited without training, transferred to a new subject, interpolated, composed, scaled in intensity and detail, or sampled anew. Our encoder expresses how a clip's DINOv2 features change over time in a fixed temporal basis, the discrete cosine transform (DCT), and compresses this change into 384 numbers. Because each frequency band is the same cosine pattern in ever",
+    "title": "Beyond Random Starts: Amortized Initialization for Adversarial Attacks on Vision-Language Models",
+    "url": "https://huggingface.co/papers/2611.33414",
+    "summary": "Gradient-based transferable adversarial attacks achieve state-of-the-art attack success rates against black-box vision-language models (VLMs). However, they require hundreds of costly optimization steps for each image pair. One possible reason is that these attacks typically start from random perturbations that contain no information about the source or target image. In this work, we study whether amortized adversarial generation can provide better initializations for gradient-based attacks. By ",
     "published": "2026-11-23T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
@@ -133,10 +114,10 @@
     }
   },
   {
-    "title": "Platonic Representations under Lossy Observations: Reliability-Corrected Estimation of Cross-Modal Alignment",
-    "url": "https://huggingface.co/papers/2611.37526",
-    "summary": "Claims that models trained on different modalities converge to similar representations are usually tested by measuring the alignment between an image and a single caption of it. A single caption, however, conveys only part of a scene, and different captions of the same scene emphasize different details. This observation noise lowers measured alignment, and differences in how sensitive models are to it masquerade as representational differences. We propose a measurement model based on repeated ob",
-    "published": "2026-11-26T19:00:00.000Z",
+    "title": "RevGuard: Transactional, Version-Bound Contracts for LLM Document Editing",
+    "url": "https://huggingface.co/papers/2611.40161",
+    "summary": "Large language model (LLM) agents increasingly modify persistent shared artifacts, but natural-language instructions do not define safe write authority when a workspace changes between read and commit. We present RevGuard, a transactional layer that compiles instructions into immutable, version-bound edit contracts and commits only the exact previewed state. Across 144 episodes on licensed, compilable LaTeX repositories, every episode terminated and no injected fault committed. An LLM compiler p",
+    "published": "2026-11-28T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
@@ -144,10 +125,10 @@
     }
   },
   {
-    "title": "A Mutual Information Perspective on Combining Sample-Wise and Feature-Wise Contrastive Learning",
-    "url": "https://huggingface.co/papers/2611.37018",
-    "summary": "Contrastive representation learning typically contrasts corresponding samples across two views, as in InfoNCE. However, the mutual information bound of sample-wise InfoNCE is limited by the number of negative samples and does not explicitly discourage redundancy across features. To address these issues, we study sample-wise and feature-wise contrastive learning through a common mutual information formulation to understand how to combine them. Our analysis of the feature axis reveals an additiona",
-    "published": "2026-11-26T19:00:00.000Z",
+    "title": "Searching Ultra-Long Videos with Decision Models",
+    "url": "https://huggingface.co/papers/2611.33368",
+    "summary": "Understanding ultra-long videos requires retrieving sparse, query-relevant evidence from extensive video histories. Existing similarity-based retrieval methods are efficient, but they encode the question and the video content independently and thus often miss evidence whose relevance requires reasoning over both. Generative large language models (LLMs) can perform such reasoning, but they typically generate text over multiple rounds of search, which makes each query slow and costly. In this work",
+    "published": "2026-11-23T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
@@ -155,10 +136,10 @@
     }
   },
   {
-    "title": "Learning to Persist in Visual Search",
-    "url": "https://huggingface.co/papers/2611.36436",
-    "summary": "When learning to search for target objects in cluttered environments, vision-language models trained with standard reinforcement learning often make progress on easy problems but plateau on harder ones. We find that this plateau is due to models giving up or stopping prematurely after failed exploration, resulting in rollouts with no learning signal. We propose Persistent Exploration, a reinforcement learning method which guides models to continue exploring after unsuccessful attempts, using pri",
-    "published": "2026-11-25T19:00:00.000Z",
+    "title": "SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation",
+    "url": "https://huggingface.co/papers/2611.41420",
+    "summary": "Integrating context compaction techniques into agentic reinforcement learning (RL) allows large-language-model (LLM)-based agents to overcome the limit of the context window and to explore and learn more thoroughly on long-horizon tasks. However, current compaction-integrated agentic RL supervises trajectories only with sparse outcome rewards, which cannot tell whether a failed task results from errors or omissions in a summary or from incorrect decisions. This difficulty in credit assignment le",
+    "published": "2026-11-29T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
@@ -166,10 +147,43 @@
     }
   },
   {
-    "title": "FantasyEvo: Self-Evolving Harnesses for Physically Faithful Video Generation",
-    "url": "https://huggingface.co/papers/2611.37090",
-    "summary": "Video diffusion models (VDMs) generate visually convincing footage but routinely violate physical laws. Pairing them with reasoning agents that rewrite the prompt seems a natural fix, but existing physics-aware agents gain little: across three VDMs and two benchmarks, the best of them exceeds a hand-written rewriting template by at most 4.6 points and falls below it in three of six settings. We argue that what is missing is not more test-time reasoning but better communication with the VDM: the ",
-    "published": "2026-11-26T19:00:00.000Z",
+    "title": "Memryoshka: Adaptive-Fidelity Video Memory for Streaming VLMs",
+    "url": "https://huggingface.co/papers/2611.35456",
+    "summary": "Existing streaming VLM memory systems manage limited storage by selecting, merging, or discarding visual evidence, often retaining representations at fixed precision. We observe that visual tokens are highly compressible along their feature dimension with little loss in downstream accuracy. This reveals a key trade-off: under a fixed memory budget, preserving broader temporal coverage at lower fidelity may be preferable to retaining fewer observations at high precision. We introduce Memryoshka, ",
+    "published": "2026-11-25T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 13
+    }
+  },
+  {
+    "title": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+    "url": "https://huggingface.co/papers/2611.41862",
+    "summary": "Train-inference mismatch is a well-known problem that degrades reinforcement learning with verifiable rewards (RLVR) performance. This problem is currently framed as training the trainer with samples coming from an imperfect version of itself: a sampler optimized to meet some efficiency criteria. Therefore, current RLVR algorithms are designed to account for the discrepancy in the trainer's gradient due to the sampler's off-policy rollouts. In this paper, we reframe the problem: we argue that RL",
+    "published": "2026-11-29T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 12
+    }
+  },
+  {
+    "title": "Tracing the Scientific Discovery Capacity of LLMs to Their Training Data",
+    "url": "https://huggingface.co/papers/2611.03617",
+    "summary": "Large language models (LLMs) show growing promise for scientific discovery, yet basic questions remain about what enables reliable discovery. How can we trace the scientific discovery capacity of LLMs to their training data? We study this question as one of missing probability mass and develop a theoretical account in which monofacts---the facts observed once during training---set the discovery capacity. In materials science and regulatory genomics, we directly manipulate monofact rates in train",
+    "published": "2026-11-19T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 2
+    }
+  },
+  {
+    "title": "Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model",
+    "url": "https://huggingface.co/papers/2611.41771",
+    "summary": "Model-free reinforcement learning for perceptive legged locomotion queries the simulator up to billions of times to calculate state transitions at every time step. A world model is a learned, differentiable transition function that requires fewer simulator steps to learn, and model-based reinforcement learning uses it to reduce collection time. Typically, such a model would also have to predict the environment that the robot walks on and the resulting perceptive inputs for the policy. However, t",
+    "published": "2026-11-29T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
@@ -177,65 +191,21 @@
     }
   },
   {
-    "title": "Iris Content Guard: Conversation Review at Scale",
-    "url": "https://huggingface.co/papers/2611.36611",
-    "summary": "Teams that review logged conversations between users and AI assistants need a classifier that catches policy violations without flooding reviewers with safe content, at a cost low enough to run over large volumes of logs. We introduce Iris Content Guard (ICG), an open-weight safety classifier that scores user requests and assistant responses across 14 harm categories in a single forward pass, reading no policy prompt and generating no text. We built ICG by pruning an in-house mixture-of-experts ",
-    "published": "2026-11-25T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 5
-    }
-  },
-  {
-    "title": "Monitoring Activations for Real-Time Detection of Cyber Misuse",
-    "url": "https://huggingface.co/papers/2611.37857",
-    "summary": "A large language model (LLM) that helps a defender secure a system can also assist a user attempting to compromise it. To prevent harmful misuse of LLMs, monitors can be used to recognize when a user starts misusing it and when the LLM starts to provide harmful assistance. However, using a second LLM to check each step of an agentic interaction adds significant inference cost and latency often making this impractical. We introduce Iris Cyber Probe (ICP), a small recurrent classifier that reads t",
-    "published": "2026-11-26T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 5
-    }
-  },
-  {
-    "title": "VideoNPC: Agentic Navigation with Multimodal Memory and Predictive Control for Long-Video Understanding",
-    "url": "https://huggingface.co/papers/2611.35465",
-    "summary": "Agentic long-video understanding requires an agent to locate sparse, temporally distributed evidence to answer complex questions. Despite advances, existing video agents commonly rely on text-centric, flat memories and select actions myopically, without evaluating whether an action can reduce uncertainty in subsequent retrieval steps before executing it. In this paper, we propose VideoNPC, an agentic Navigation framework that includes a multimodal navigational memory with Predictive Control for ",
-    "published": "2026-11-25T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 2
-    }
-  },
-  {
-    "title": "Effects of Structural Reward Shaping on Biophysical Properties in RL-Trained Plasmid Generators",
-    "url": "https://huggingface.co/papers/2611.36185",
-    "summary": "We compare the efficacy and distributional effects of supervised fine-tuning (SFT) and reinforcement learning (RL) post-training for PlasmidGPT, a foundation model for whole-plasmid generation, using Group Relative Policy Optimization (GRPO) for the RL model. Using a biologically motivated reward function encoding functional annotations, length constraints, and repeat penalties, the RL model achieves a 71.6% quality-control pass rate across 8 prompts on 4,000 sequences, compared to 4.3% for the ",
-    "published": "2026-11-25T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 2
-    }
-  },
-  {
-    "title": "AliceAI-Foundation-80B-A3B-Base",
-    "url": "https://huggingface.co/papers/2611.34529",
-    "summary": "We present AliceAI-Foundation-80B-A3B-Base, a mixture-of-experts language model with 80 billion total parameters and approximately 3 billion active parameters per token, trained from scratch at Yandex and released under the Apache 2.0 license. The model combines Kimi Delta Attention with full attention, uses Attention Residuals, and is trained with Muon. Training comprises general pretraining on 17.5 trillion tokens, two context-extension stages, and a dedicated stage for reasoning and agentic i",
+    "title": "NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature",
+    "url": "https://huggingface.co/papers/2611.38050",
+    "summary": "Coding agents have progressed from writing single functions to resolving issues in real repositories and, most recently, to building entire repositories from natural-language requirements. As these repositories grow to the size of a production library, benchmarks face two challenges: specifying requirements that depend on one another, and measuring how much of a delivery works, which a whole-task verdict misses and a test pass rate can overstate. We present NL2Repo-Pro, a benchmark of 150 tasks ",
     "published": "2026-11-24T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
-      "upvotes": 10
+      "upvotes": 14
     }
   },
   {
-    "title": "HABI-12K: A Synthetic Indoor World Dataset",
-    "url": "https://huggingface.co/papers/2611.37118",
-    "summary": "We introduce HABI-12K, a large-scale synthetic dataset for scene-level 3D learning, comprising 12,081 indoor scenes across 15 major categories and 75 minor categories. The collection covers residential, commercial, and public spaces drawn from professionally authored interiors. To consolidate these environments, we convert scenes from heterogeneous sources, including 3ds Max and Unity, into a common Blender format, enabling consistent scene processing, rendering, and geometric annotation. An age",
-    "published": "2026-11-26T19:00:00.000Z",
+    "title": "Will It Render? Learned Attention Steering for Object Presence in Text-to-Video",
+    "url": "https://huggingface.co/papers/2611.40949",
+    "summary": "Text-to-video diffusion models generate increasingly realistic videos, yet often fail to render all objects requested by the prompt, particularly as the number of objects grows. Improving such fine-grained adherence through training requires substantial video supervision, motivating inference-time methods that steer intermediate diffusion latents. Existing approaches typically define hand-crafted objectives over cross-attention maps, relying on indirect attention statistics rather than whether t",
+    "published": "2026-11-29T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
@@ -243,21 +213,10 @@
     }
   },
   {
-    "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
-    "url": "https://huggingface.co/papers/2611.37942",
-    "summary": "It is now common to post-train large language models with reinforcement learning with verifiable rewards (RLVR), but its heavy memory use, and hence high cost, is an important bottleneck for RLVR research and a major expense in training frontier models. We introduce PocketRL, a low-cost, memory-efficient RLVR code base that trains a 7B model on a single RTX 5090 and a 27B model on only four, without CPU offloading. PocketRL combines two ideas. First, we project each layer's gradient and optimize",
-    "published": "2026-11-26T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 4
-    }
-  },
-  {
-    "title": "One Representation to Rule Them All -- Open-Vocabulary Change Detection from Text or Visual Examples",
-    "url": "https://huggingface.co/papers/2611.34430",
-    "summary": "Open-vocabulary change detection (OVCD) aims to localise user-specified changes without retraining for predefined categories. Existing approaches typically rely on textual descriptions and combine separate models for region proposal, semantic recognition, and temporal comparison. This limits how target concepts can be expressed and makes detection dependent on several intermediate predictions. We introduce OVTSID3, a training-free framework that unifies region grouping, concept identification, a",
-    "published": "2026-11-24T19:00:00.000Z",
+    "title": "SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches",
+    "url": "https://huggingface.co/papers/2611.35534",
+    "summary": "Recent speculative-decoding drafters such as EAGLE-3 and DFlash learn from the hidden states of the target model. Offline training computes and caches these hidden states once, and therefore needs 2-3x less GPU time than online training, which recomputes the hidden states at every step. For a standard training corpus, however, the BF16 cache takes 34-55 TB and does not fit on the local disk of an 8-GPU node. The cache can be compressed with methods developed for KV caches, but quantizers that sp",
+    "published": "2026-11-25T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
@@ -265,9 +224,53 @@
     }
   },
   {
-    "title": "Jojo4D: Bundle Adjustment Strikes Back in Dynamic Scenes",
-    "url": "https://huggingface.co/papers/2611.37946",
-    "summary": "Accurate 4D reconstruction from a few cameras offers a flexible way to reconstruct dynamic scenes for spatial measurement and robotic interaction. Cameras may be stationary, moving, or mixed, with unknown calibration, making joint recovery of camera parameters and evolving scene geometry in a shared coordinate frame essential. Recent feed-forward models make dense reconstruction from dynamic multi-camera video increasingly accessible, but plausible predictions alone do not ensure geometric consi",
+    "title": "Universal Procedural Boundary Decision Map: Constant-Storage Real-Time Edge Triage Across Heterogeneous Domains",
+    "url": "https://huggingface.co/papers/2609.25498",
+    "summary": "Real-time operational triage--API gateway gating, fraud filtering, robotics safety interlocks, and smart-contract circuit breakers--requires deterministic, strongly typed sub-10 ms verdicts, yet transformer language models incur multi-gigabyte VRAM footprints, stochastic drift, and heavy memory-movement overhead. We present WERR Map v3.0, a constant-storage procedural System-1 triage engine operationalizing Fractal Neural Synthesis (FNS v4.0) and Orbital Error Dynamics (OED v4.0) by replacing pe",
+    "published": "2026-11-28T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 2
+    }
+  },
+  {
+    "title": "Orbital Error Dynamics: Self-Organized Boundary Surfing, Heavy-Tailed Stochastic Escape, and Adaptive Gradient Gating in Zero-Storage Procedural Neural Synthesis",
+    "url": "https://huggingface.co/papers/2609.30115",
+    "summary": "Conventional neural networks store static weight tensors permanently in memory (O(W)) and optimize toward zero-loss equilibria (L -> 0), incurring severe memory-movement energy penalties, representation collapse, and fragility under streaming perturbations. Building upon Fractal Neural Synthesis (FNS v4.0, arXiv:2611.32393), we formalize Orbital Error Dynamics (OED v4.0), a non-equilibrium dynamical optimization and control framework that derives transient hidden weights on the fly from a 24-byt",
+    "published": "2026-11-28T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 2
+    }
+  },
+  {
+    "title": "MoTA: Moment-Tilted Attention for Looped Transformers",
+    "url": "https://huggingface.co/papers/2611.39477",
+    "summary": "Looped Transformers increase the computational depth of language models by repeatedly applying shared layers. However, standard looped Transformers rely on hidden-state updates to guide subsequent attention reads, leaving the next retrieval goal implicit. In this paper, we introduce Moment-Tilted Attention (MoTA), which uses the same attention weights to retrieve content and write a compact target for the next loop. To guide the next read, MoTA uses soft moment matching to move the attention-wei",
+    "published": "2026-11-28T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 2
+    }
+  },
+  {
+    "title": "Eureka: Lean Proofs as a Public Research Service",
+    "url": "https://huggingface.co/papers/2611.41292",
+    "summary": "Eureka is a public service that completes proofs in Lean. It runs an open-weight model, DeepSeek-V4.1-Flash, with no task-specific training, on research computing at the Texas Advanced Computing Center (TACC). A proof is returned after an independent checker confirms that the user's statements are unchanged and replays the proof in Lean's kernel. Across eight benchmarks in competition mathematics, graduate stochastic processes and program verification, Eureka proves 1,896 of 2,012 entries (94.2%",
+    "published": "2026-11-29T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 2
+    }
+  },
+  {
+    "title": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning",
+    "url": "https://huggingface.co/papers/2611.37149",
+    "summary": "Multi-agent collaboration has become an effective test-time paradigm for complex reasoning in vision-language models (VLMs), yet existing methods execute a fixed chain of agents on every input regardless of question difficulty. On easy multimodal questions, running additional agents causes overthinking and wastes tokens; on hard questions, passing unfinished flawed reasoning text across agents accumulates and propagates early visual errors. To overcome both limitations, we propose RELAY (Readout",
     "published": "2026-11-26T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
@@ -276,65 +279,54 @@
     }
   },
   {
-    "title": "Skeptic: Grounding Failure Diagnosis for Robot Skill Discovery",
-    "url": "https://huggingface.co/papers/2611.33560",
-    "summary": "Robot agents discover reusable skills by revising programs from execution feedback and retaining experience for later tasks. This process can fail when an agent treats an unsuccessful program as evidence that the task is physically impossible, ending exploration with revision budget remaining. We study this failure in Qwen3.8-27B and examine two decisions that shape skill discovery: I) how execution failures are diagnosed, and II) which lessons enter the shared skill library. Failure diagnosis r",
-    "published": "2026-11-24T19:00:00.000Z",
-    "source": "HuggingFace Papers",
-    "source_cat": "AI-研究",
-    "extra": {
-      "upvotes": 1
-    }
-  },
-  {
-    "title": "DMTP: A Better First Token for Block Drafting via MTP",
-    "url": "https://huggingface.co/papers/2611.37561",
-    "summary": "Speculative decoding accelerates Large Language Model (LLM) inference by verifying lightweight draft proposals in parallel. Parallel block drafters such as DFlash generate multiple candidates in a single pass, yet strict left-to-right verification discards the entire block whenever the first candidate is rejected. Conversely, native Multi-Token Prediction (MTP) modules trained alongside the target model offer strong first-token accuracy and out-of-distribution generalization, but incur serial la",
+    "title": "PRFT: Prefix Rejection Fine-Tuning for Multimodal Reasoning Distillation",
+    "url": "https://huggingface.co/papers/2611.37223",
+    "summary": "In multimodal reasoning distillation, post-training methods such as supervised fine-tuning (SFT) enable a student vision-language model (VLM) to learn stronger reasoning capabilities from a teacher model. However, on complex figures, teacher trajectories decouple visual deduction from text termination: the teacher resolves key visual cues early in the reasoning prefix, whereas fine-grained visual ambiguities trigger repetitive self-checking in the tail until hitting the token limit. Because stan",
     "published": "2026-11-26T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
-      "upvotes": 22
+      "upvotes": 2
     }
   },
   {
-    "title": "REE: A Scientific Research Entrance Exam for AI Agents",
-    "url": "https://huggingface.co/papers/2611.34646",
-    "summary": "Autonomous research agents are emerging as a promising approach to scientific problem-solving across disciplines, owing to their growing ability to improve a solution through repeated experiments. Evaluating this ability requires benchmarks that pose open-ended research problems and measure improvements over established scientific methods. We introduce REE (Research Entrance Exam), a benchmark that tests AI agents on scientific research. It consists of 100 open-ended research problems spanning f",
-    "published": "2026-11-24T19:00:00.000Z",
+    "title": "Mixture of Looped Modalities",
+    "url": "https://huggingface.co/papers/2611.41582",
+    "summary": "Multimodal transformers usually pass every token through the same blocks the same number of times. Mixture-of-Transformers relaxes this by giving each modality its own weights, yet all modalities still share one depth. Looped transformers make that depth adjustable at inference by reusing their blocks, but a looped multimodal core still advances every modality together. Combining the two, we introduce Mixture of Looped Modalities (MoLo), a generative transformer that unties depth across modaliti",
+    "published": "2026-11-29T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
-      "upvotes": 30
+      "upvotes": 2
     }
   },
   {
-    "title": "ReelCodeBench: Can Frontier LLMs Edit What They Rebuild?",
-    "url": "https://huggingface.co/papers/2611.36565",
-    "summary": "Large language models increasingly create visual content by writing code, and motion-graphics videos are a natural target: many are already produced as programs in HTML, SVG, Canvas, or Three.js. Code makes a video editable, yet no benchmark tests whether a model can recreate a video from pixels alone and then edit its own program on request. We introduce ReelCodeBench, a benchmark for code-based video reconstruction and editing. Given only a reference video, a model writes a program that reprod",
-    "published": "2026-11-25T19:00:00.000Z",
+    "title": "GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion",
+    "url": "https://huggingface.co/papers/2611.41506",
+    "summary": "Recent studies have demonstrated that pretrained visual encoders such as DINO can help to improve latent spaces for diffusion modeling. However, these approaches depend on an external representation model. We investigate whether diffusion transformers (DiTs) themselves can provide supervision for learning better latent spaces through VAE tuning. Prior work has shown that classifier-free guidance (CFG) can enhance internal DiT features, making them effective targets for representation alignment d",
+    "published": "2026-11-29T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
-      "upvotes": 7
+      "upvotes": 34
     }
   },
   {
-    "title": "A Mesh to Remember: Persistent Appearance for Interactive Video Worlds",
-    "url": "https://huggingface.co/papers/2611.32445",
-    "summary": "Video world models synthesize photorealistic observations in response to user actions but struggle to remain consistent over long interactions. Coding agents and text-to-3D models instead generate explicit 3D worlds whose geometry and state persist by construction, but whose appearance falls far short of photorealism. Recent methods combine the strengths of both by rendering such worlds into coarse proxies that guide a video model. However, since these proxies only specify where things are, the ",
-    "published": "2026-11-23T19:00:00.000Z",
+    "title": "Harness^2: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
+    "url": "https://huggingface.co/papers/2611.41846",
+    "summary": "Robot agents built on vision-language models (VLMs) now lead general manipulation benchmarks, yet they still fail at fine-grained manipulation, where success depends on millimeter alignment and stable contact. These agents improve by rewriting prompts, programs, and skill libraries around fixed models and generic tools, but what fine-grained tasks lack cannot be written: perception precise to the millimeter, and control fast and reliable enough for contact. These capabilities must be trained, an",
+    "published": "2026-11-29T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
-      "upvotes": 5
+      "upvotes": 13
     }
   },
   {
-    "title": "Ternix: Learning and Deploying Ternary Language Models with Shared Scaling",
-    "url": "https://huggingface.co/papers/2611.36480",
-    "summary": "Demand for running large language models (LLMs) on edge devices has continued to grow recently. CPU-centric deployment extends on-device intelligence to hardware without dedicated GPUs, as CPUs are the most ubiquitous processors across these systems. We present Ternix-9B, which jointly learns ternary connections and shared group and source scales across all text parameters through online distillation from Qwen3.5-9B. To improve CPU inference efficiency, we combine compact weight encoding, table-",
-    "published": "2026-11-25T19:00:00.000Z",
+    "title": "Long-horizon Compositional Manipulation via Meta-Network Dynamic Adaptation",
+    "url": "https://huggingface.co/papers/2611.37211",
+    "summary": "Vision-language-action (VLA) policies have greatly expanded the range of robotic manipulation behaviors learned from large-scale imitation data. However, adapting them to new long-horizon tasks remains challenging, as a single policy must identify, sequence, and execute multiple skills within a novel task composition. We introduce SPELL, a Skill-level Parameter Encoding framework for Long-horizon Learning that addresses this problem by composing task-specific adaptations directly in weight space",
+    "published": "2026-11-26T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
@@ -342,32 +334,65 @@
     }
   },
   {
-    "title": "Reconsolidatable Streaming 3D Reconstruction",
-    "url": "https://huggingface.co/papers/2611.36099",
-    "summary": "In this work, we enhance LingBot-Map with a reconsolidation mechanism, yielding LingBot-Map 2.0. Underlying this design is the observation that popular streaming reconstruction systems process each frame in a single pass, which often causes errors to accumulate over time. Instead, we adopt a hierarchical strategy in which the lower layers inherit the streaming capability of LingBot-Map, while the upper layers can switch between a streaming mode and a reconsolidation mode. The two modes share ide",
-    "published": "2026-11-25T19:00:00.000Z",
+    "title": "TeleMedBench: Evaluating Clinical Agents in Interactive Online Consultations",
+    "url": "https://huggingface.co/papers/2611.38796",
+    "summary": "Online medical consultations require clinical agents to gather evidence, address patient concerns, and coordinate care across multiple turns. We introduce TeleMedBench, a multi-turn, tool-use benchmark evaluating these capabilities across 996 cases: a public split of 579 cases from NEJM and BMJ case reports and MedEdPORTAL teaching materials (to be publicly released), and a private split of 417 de-identified real-world Chinese teleconsultations. Each case includes a structured patient script com",
+    "published": "2026-11-27T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
-      "upvotes": 9
+      "upvotes": 1
     }
   },
   {
-    "title": "RoboScope Kit: Unified Interfaces for Fast and Scalable Embodied-AI Evaluation",
-    "url": "https://huggingface.co/papers/2611.03850",
-    "summary": "Evaluating embodied-AI policies in closed loop across simulation benchmarks such as LIBERO and RoboTwin requires repeated integration, as each benchmark defines its own evaluator, observation layout, and action convention. Evaluation can also be slow: with a StarVLA checkpoint, the 5,000 episodes of RoboTwin Easy take 17.5 hours on four RTX PRO 5000 GPUs. Profiling the official StarVLA evaluators identifies two bottlenecks: alternating between one simulator and inference leaves the GPU at only 1",
-    "published": "2026-11-20T19:00:00.000Z",
+    "title": "Measure Then Revise: Budgeted Compute Routers From a Harness Self-Improvement Loop",
+    "url": "https://huggingface.co/papers/2611.39968",
+    "summary": "Automated harness self-improvement modifies the prompts and code surrounding a frozen language model. However, reported improvements often overlook generalization, inference costs, and evaluation noise. We investigate these limitations across 75 full-loop runs, 966 harnesses, and over 445,000 τ-bench conversations using unseen tasks and a 2times executor output-token budget. Prompt guidelines and execution guards produce little improvement on unseen tasks (-3.0 to 0.2 percentage points). In cont",
+    "published": "2026-11-28T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
-      "upvotes": 2
+      "upvotes": 4
     }
   },
   {
-    "title": "GUI-JEV: Grounded Action Selection for Fast GUI Automation",
-    "url": "https://huggingface.co/papers/2611.35786",
-    "summary": "Everyday type-free workflows, such as organizing files and adjusting settings, require interface understanding, progress tracking, and constraint-aware decisions. Strong GUI agents often rely on explicit reasoning for these decisions, adding decoding latency at each interaction. Yet type-free GUI execution uses fixed operation types and structured parameters. GUI-JEV turns this structured interface into single-pass grounded control, predicting executable action blocks without generating explicit",
-    "published": "2026-11-25T19:00:00.000Z",
+    "title": "HumanDec: Are System One Decision Models Better Predictors of Human Visual Choices?",
+    "url": "https://huggingface.co/papers/2611.41675",
+    "summary": "Adapting pretrained visual models to human behavior requires choosing an initialization and supervision that capture systematic errors. We ask whether System One decision models offer a transferable advantage over their base counterparts. Using two matched model pairs, we assess (1) starting performance, (2) the effect of human-choice training and (3) transfer from model-vs-human to ImageNet16H. With source-validation temperature calibration, decision checkpoints start ahead in human-choice nega",
+    "published": "2026-11-29T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 1
+    }
+  },
+  {
+    "title": "Clipstral: Image, Video, and Multilingual Text Embedder",
+    "url": "https://huggingface.co/papers/2611.40240",
+    "summary": "Embedding images, videos and text in a shared space enables retrieval, curation and zero-shot classification over large media collections. Real collections are heterogeneous, with images and videos across a wide range of resolutions and descriptions that can be long and multilingual. Yet, no compact open model excels at both retrieval and classification across this full range. We introduce Clipstral, a 1.2B open-weight dual encoder built for this setting. The vision tower is a vision transformer",
+    "published": "2026-11-29T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 10
+    }
+  },
+  {
+    "title": "What Compact MoE Models Reveal About Coding Harnesses",
+    "url": "https://huggingface.co/papers/2611.38385",
+    "summary": "Why does the same compact model solve a repository issue in one coding harness but fail in another? Similar scores can conceal different solved issues for the same coding model. We study model-harness cooperation by evaluating four compact open-weight mixture-of-experts models (Qwen3-Coder-30B-A3B, Nemotron-Nano-3-30B, gpt-oss-20b and Gemma-4-26B-A4B) on 413 SWE-bench-Live MultiLang issues using Codex CLI, OpenCode, mini-SWE-agent, SWE-agent and the DeepSeek harness. We describe all configuratio",
+    "published": "2026-11-27T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 3
+    }
+  },
+  {
+    "title": "Adversarial Procedural Modeling: Learning Programs for Building Interiors",
+    "url": "https://huggingface.co/papers/2611.40922",
+    "summary": "We propose Adversarial Procedural Modeling (APM): a framework in which a Generator Agent uses a language-model backend to write and revise a reusable probabilistic program rather than construct each 3D scene through individual placement instructions. The generator runtime executes the probabilistic program via an interpreter and can generate a wide variety of scenes through random sampling. A separate Discriminator Agent writes code that checks generated batches of 3D scenes against constraints ",
+    "published": "2026-11-29T19:00:00.000Z",
     "source": "HuggingFace Papers",
     "source_cat": "AI-研究",
     "extra": {
@@ -375,130 +400,153 @@
     }
   },
   {
+    "title": "Scaffold3D: SfM-Conditioned Pointmap Prediction for Multi-View 3D Reconstruction",
+    "url": "https://huggingface.co/papers/2611.41905",
+    "summary": "Feed-forward models make multi-view 3D reconstruction fast and robust, but their predictions often remain locally inaccurate and geometrically inconsistent across views. Structure-from-motion (SfM) offers a complementary geometric signal through camera poses and 3D points estimated by correspondence filtering and optimization. To propagate this globally consistent SfM scaffold into dense geometry, we introduce Scaffold3D, an SfM-conditioned reconstruction framework that injects image patch-align",
+    "published": "2026-11-29T19:00:00.000Z",
+    "source": "HuggingFace Papers",
+    "source_cat": "AI-研究",
+    "extra": {
+      "upvotes": 1
+    }
+  },
+  {
     "title": "elementalsouls/Claude-BugHunter",
     "url": "https://github.com/elementalsouls/Claude-BugHunter",
     "summary": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "1,516"
+      "stars_today": "1,587"
     }
   },
   {
     "title": "obra/superpowers",
     "url": "https://github.com/obra/superpowers",
     "summary": "An agentic skills framework &amp; software development methodology that works.",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "911"
+      "stars_today": "1,022"
     }
   },
   {
     "title": "HKUDS/CLI-Anything",
     "url": "https://github.com/HKUDS/CLI-Anything",
     "summary": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "723"
+      "stars_today": "618"
     }
   },
   {
     "title": "jingyaogong/minimind",
     "url": "https://github.com/jingyaogong/minimind",
     "summary": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "681"
+      "stars_today": "699"
     }
   },
   {
     "title": "cursor/plugins",
     "url": "https://github.com/cursor/plugins",
     "summary": "Cursor plugin specification and official plugins",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "247"
+      "stars_today": "228"
     }
   },
   {
     "title": "firecrawl/firecrawl",
     "url": "https://github.com/firecrawl/firecrawl",
     "summary": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "794"
+      "stars_today": "814"
     }
   },
   {
     "title": "nginx/nginx",
     "url": "https://github.com/nginx/nginx",
     "summary": "The official NGINX Open Source repository.",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "143"
+      "stars_today": "145"
     }
   },
   {
     "title": "openvinotoolkit/openvino",
     "url": "https://github.com/openvinotoolkit/openvino",
     "summary": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "143"
+      "stars_today": "164"
     }
   },
   {
     "title": "cathrynlavery/diagram-design",
     "url": "https://github.com/cathrynlavery/diagram-design",
-    "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "683"
+      "stars_today": "897"
     }
   },
   {
     "title": "mvanhorn/last30days-skill",
     "url": "https://github.com/mvanhorn/last30days-skill",
     "summary": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "763"
+      "stars_today": "757"
     }
   },
   {
     "title": "google-labs-code/stitch-skills",
     "url": "https://github.com/google-labs-code/stitch-skills",
     "summary": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
+    "source": "GitHub Trending",
+    "source_cat": "AI-开源",
+    "extra": {
+      "trending": true,
+      "stars_today": "465"
+    }
+  },
+  {
+    "title": "mjmirza/app-store-compliance",
+    "url": "https://github.com/mjmirza/app-store-compliance",
+    "summary": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
@@ -507,401 +555,425 @@
     }
   },
   {
-    "title": "mjmirza/app-store-compliance",
-    "url": "https://github.com/mjmirza/app-store-compliance",
-    "summary": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
-    "published": "2026-12-01T00:31:06.060580+00:00",
-    "source": "GitHub Trending",
-    "source_cat": "AI-开源",
-    "extra": {
-      "trending": true,
-      "stars_today": "538"
-    }
-  },
-  {
     "title": "Tracer-Cloud/opensre",
     "url": "https://github.com/Tracer-Cloud/opensre",
     "summary": "The open-source agent for CI/CD reliability.",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "320"
+      "stars_today": "314"
     }
   },
   {
     "title": "toeverything/AFFiNE",
     "url": "https://github.com/toeverything/AFFiNE",
     "summary": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "535"
+      "stars_today": "485"
     }
   },
   {
     "title": "XiaoYouChR/Ghost-Downloader-3",
     "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
     "summary": "The only downloader you need. 下载器的集大成者。",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "823"
+      "stars_today": "821"
     }
   },
   {
     "title": "zhouxiaoka/autoclip",
     "url": "https://github.com/zhouxiaoka/autoclip",
     "summary": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping &amp; MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "GitHub Trending",
     "source_cat": "AI-开源",
     "extra": {
       "trending": true,
-      "stars_today": "741"
+      "stars_today": "799"
     }
   },
   {
-    "title": "elkar84/openxcom-windows-strategy-game",
-    "url": "https://github.com/elkar84/openxcom-windows-strategy-game",
-    "summary": "Free open-source X-COM UFO Defense and Terror from the Deep remake with turn-based combat, tactical missions and mod support.",
-    "published": "2026-11-29T10:47:08Z",
+    "title": "Wangdev0/ebti",
+    "url": "https://github.com/Wangdev0/ebti",
+    "summary": "Open-source market event engine. Solana, Robinhood Chain, and file imports become one record: who, action, asset, time, and a proof you can recompute.",
+    "published": "2026-11-30T16:12:36Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 880,
-      "lang": "C++"
-    }
-  },
-  {
-    "title": "Kite725/doom-engine-windows",
-    "url": "https://github.com/Kite725/doom-engine-windows",
-    "summary": "Free open-source DOOM engine port for Windows with OpenGL, Vulkan rendering, advanced modding and scripting support.",
-    "published": "2026-11-29T11:15:25Z",
-    "source": "GitHub 升星repo",
-    "source_cat": "AI-开源",
-    "extra": {
-      "stars": 878,
-      "lang": "C++"
-    }
-  },
-  {
-    "title": "Delta-0126/unity-game-modding-framework",
-    "url": "https://github.com/Delta-0126/unity-game-modding-framework",
-    "summary": "Free open-source Unity game mod loader and plugin framework for Mono, IL2CPP, XNA and .NET games on Windows.",
-    "published": "2026-11-29T10:12:21Z",
-    "source": "GitHub 升星repo",
-    "source_cat": "AI-开源",
-    "extra": {
-      "stars": 868,
-      "lang": "C#"
-    }
-  },
-  {
-    "title": "Willow-01409/windows-handheld-gaming-companion",
-    "url": "https://github.com/Willow-01409/windows-handheld-gaming-companion",
-    "summary": "Free open-source Windows handheld gaming utility with gyro controls, gamepad mapping, controller profiles and performance tools.",
-    "published": "2026-11-29T10:55:34Z",
-    "source": "GitHub 升星repo",
-    "source_cat": "AI-开源",
-    "extra": {
-      "stars": 866,
-      "lang": "C#"
-    }
-  },
-  {
-    "title": "Wispbyte8777/unreal-engine-lua-modding-toolkit",
-    "url": "https://github.com/Wispbyte8777/unreal-engine-lua-modding-toolkit",
-    "summary": "Free Windows Unreal Engine 4/5 mod loader, Lua scripting framework, SDK generator and game debugging toolkit.",
-    "published": "2026-11-29T12:03:33Z",
-    "source": "GitHub 升星repo",
-    "source_cat": "AI-开源",
-    "extra": {
-      "stars": 865,
-      "lang": "C++"
-    }
-  },
-  {
-    "title": "umbra527/windows-multi-store-game-launcher",
-    "url": "https://github.com/umbra527/windows-multi-store-game-launcher",
-    "summary": "Free open-source Windows game launcher for Epic Games, GOG and Amazon Games libraries in one desktop app.",
-    "published": "2026-11-29T11:51:24Z",
-    "source": "GitHub 升星repo",
-    "source_cat": "AI-开源",
-    "extra": {
-      "stars": 864,
+      "stars": 1160,
       "lang": "TypeScript"
     }
   },
   {
-    "title": "quartzdev-13/universal-rgb-controller",
-    "url": "https://github.com/quartzdev-13/universal-rgb-controller",
-    "summary": "Free open-source RGB controller for Windows. Manage PC lighting, RGB devices, colors, effects and profiles in one app.",
-    "published": "2026-11-29T11:10:51Z",
+    "title": "EchoStretch/kstuff-ng",
+    "url": "https://github.com/EchoStretch/kstuff-ng",
+    "summary": "",
+    "published": "2026-11-30T01:52:39Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 861,
-      "lang": "C++"
+      "stars": 855,
+      "lang": "C"
     }
   },
   {
-    "title": "Forge2104/subnautica-multiplayer-mod",
-    "url": "https://github.com/Forge2104/subnautica-multiplayer-mod",
-    "summary": "Free open-source Subnautica multiplayer mod for cooperative underwater exploration, shared bases, vehicles and survival on Windows.",
-    "published": "2026-11-29T09:54:36Z",
+    "title": "stonemillkeystone33/nsp-box-emulator-x64",
+    "url": "https://github.com/stonemillkeystone33/nsp-box-emulator-x64",
+    "summary": "NSP Box, NSP Box Download Free Windows x64, NSP Box Pro Portable Studio Setup, Nsp Box Emulator",
+    "published": "2026-11-30T20:31:14Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 861,
-      "lang": "C#"
+      "stars": 677,
+      "lang": "Python"
     }
   },
   {
-    "title": "Ivory153/path-of-exile-build-planner",
-    "url": "https://github.com/Ivory153/path-of-exile-build-planner",
-    "summary": "Free offline Path of Exile build planner for skill trees, character stats, DPS calculations, items and theorycrafting on Windows.",
-    "published": "2026-11-29T10:28:23Z",
+    "title": "oatraven/pro-tools-audio-x64",
+    "url": "https://github.com/oatraven/pro-tools-audio-x64",
+    "summary": "Pro Tools Audio, Pro Tools Audio Windows, Pro Tools Audio, Pro Tools",
+    "published": "2026-11-30T07:12:27Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 859,
+      "stars": 669,
+      "lang": "Python"
+    }
+  },
+  {
+    "title": "AttilaHuff/roblox-executor-x64",
+    "url": "https://github.com/AttilaHuff/roblox-executor-x64",
+    "summary": "Roblox Executor, Roblox Roblox Executor PC, Roblox Keyless Luau Executor Cheat Hack, Roblox Executor Download",
+    "published": "2026-11-30T05:39:37Z",
+    "source": "GitHub 升星repo",
+    "source_cat": "AI-开源",
+    "extra": {
+      "stars": 635,
       "lang": "Lua"
     }
   },
   {
-    "title": "Nova0684/ffxiv-windows-launcher",
-    "url": "https://github.com/Nova0684/ffxiv-windows-launcher",
-    "summary": "Free open-source FFXIV launcher for Windows with faster login, auto-login, Discord integration and game enhancements.",
-    "published": "2026-11-29T10:34:54Z",
+    "title": "egretprairie62787/solana-bot-cli",
+    "url": "https://github.com/egretprairie62787/solana-bot-cli",
+    "summary": "Solana Bot Cli, Solana Bot Cli Windows, Solana Bot Cli, Solana",
+    "published": "2026-11-30T04:27:26Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 858,
-      "lang": "C#"
-    }
-  },
-  {
-    "title": "ghost075364/luau-windows-runtime",
-    "url": "https://github.com/ghost075364/luau-windows-runtime",
-    "summary": "Free standalone Luau runtime for Windows with async APIs, scripting tools, filesystem and networking support.",
-    "published": "2026-11-29T11:49:38Z",
-    "source": "GitHub 升星repo",
-    "source_cat": "AI-开源",
-    "extra": {
-      "stars": 857,
-      "lang": "Rust"
-    }
-  },
-  {
-    "title": "peak21/openttd-transport-tycoon-simulation",
-    "url": "https://github.com/peak21/openttd-transport-tycoon-simulation",
-    "summary": "Free open-source transport tycoon and business simulation game for Windows with trains, road vehicles, ships and aircraft.",
-    "published": "2026-11-29T11:23:02Z",
-    "source": "GitHub 升星repo",
-    "source_cat": "AI-开源",
-    "extra": {
-      "stars": 856,
-      "lang": "C++"
-    }
-  },
-  {
-    "title": "rowanbyte83/windows-volume-mixer",
-    "url": "https://github.com/rowanbyte83/windows-volume-mixer",
-    "summary": "Free Windows volume mixer to control app audio, manage playback devices, and customize sound settings.",
-    "published": "2026-11-29T12:01:56Z",
-    "source": "GitHub 升星repo",
-    "source_cat": "AI-开源",
-    "extra": {
-      "stars": 854,
-      "lang": "C#"
-    }
-  },
-  {
-    "title": "loop474/league-of-legends-client-toolkit",
-    "url": "https://github.com/loop474/league-of-legends-client-toolkit",
-    "summary": "Free open-source League of Legends client manager, LCU API toolkit, automation and desktop utilities for Windows.",
-    "published": "2026-11-29T12:05:18Z",
-    "source": "GitHub 升星repo",
-    "source_cat": "AI-开源",
-    "extra": {
-      "stars": 854,
+      "stars": 594,
       "lang": "TypeScript"
     }
   },
   {
-    "title": "vigil-47/unified-game-library-launcher",
-    "url": "https://github.com/vigil-47/unified-game-library-launcher",
-    "summary": "Free open-source Windows game library manager and launcher for PC games, emulators, and gaming platforms.",
-    "published": "2026-11-29T11:53:29Z",
+    "title": "antfu/img-auto-parallax",
+    "url": "https://github.com/antfu/img-auto-parallax",
+    "summary": "An drop-in WebComponent that brings any photo to life with depth and parallax effects, right on the device.",
+    "published": "2026-11-30T07:59:14Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 854,
-      "lang": "C#"
+      "stars": 580,
+      "lang": "TypeScript"
     }
   },
   {
-    "title": "willowlab1083/roblox-enhanced-launcher",
-    "url": "https://github.com/willowlab1083/roblox-enhanced-launcher",
-    "summary": "Free open-source Roblox launcher for Windows with custom settings, game mods, Discord Rich Presence and more.",
-    "published": "2026-11-29T11:43:15Z",
+    "title": "tantivyassembly/american-truck-simulator-companion-x64",
+    "url": "https://github.com/tantivyassembly/american-truck-simulator-companion-x64",
+    "summary": "American Truck Simulator Companion, American Truck Simulator Companion Windows, American Truck Simulator Companion, American Truck Simulator",
+    "published": "2026-11-30T07:06:23Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 854,
-      "lang": "C#"
+      "stars": 579,
+      "lang": "Python"
     }
   },
   {
-    "title": "xeno131747/unreal-engine-archive-explorer",
-    "url": "https://github.com/xeno131747/unreal-engine-archive-explorer",
-    "summary": "Free Windows Unreal Engine 4 & 5 archive viewer to browse PAK files, inspect game assets, preview 3D models and export textures.",
-    "published": "2026-11-29T11:55:07Z",
+    "title": "douglas3554/uniswap-v4-mev-bot",
+    "url": "https://github.com/douglas3554/uniswap-v4-mev-bot",
+    "summary": "Uniswap V4 Mev Bot, Uniswap V4 Mev Bot Windows, Uniswap V4 Mev Bot, Uniswap V4 MEV Bot",
+    "published": "2026-11-30T04:20:36Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 853,
-      "lang": "C#"
+      "stars": 579,
+      "lang": "TypeScript"
     }
   },
   {
-    "title": "zephyr-85/windows-dlss-fsr-xess-manager",
-    "url": "https://github.com/zephyr-85/windows-dlss-fsr-xess-manager",
-    "summary": "Free Windows GUI to download, manage, and swap NVIDIA DLSS, AMD FSR, and Intel XeSS game upscaling DLLs.",
-    "published": "2026-11-29T11:57:27Z",
+    "title": "statorwander4815/reaper-daw",
+    "url": "https://github.com/statorwander4815/reaper-daw",
+    "summary": "Reaper Daw, Reaper Daw Windows, Reaper Daw, Reaper",
+    "published": "2026-11-30T01:11:13Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 854,
-      "lang": "C#"
+      "stars": 541,
+      "lang": "Python"
     }
   },
   {
-    "title": "teakcode837/skyrim-together-multiplayer",
-    "url": "https://github.com/teakcode837/skyrim-together-multiplayer",
-    "summary": "Free open-source Skyrim multiplayer mod for Windows | Play Skyrim Special Edition online with friends",
-    "published": "2026-11-29T09:57:02Z",
+    "title": "rickhayashi296/codex-executor-luau",
+    "url": "https://github.com/rickhayashi296/codex-executor-luau",
+    "summary": "Codex Executor Luau, Codex Executor Luau Windows, Codex Executor Luau, Codex Executor",
+    "published": "2026-11-30T04:33:21Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 851,
+      "stars": 512,
+      "lang": "Lua"
+    }
+  },
+  {
+    "title": "uplandmiller/claude-code-cli-studio-x64",
+    "url": "https://github.com/uplandmiller/claude-code-cli-studio-x64",
+    "summary": "Claude Code CLI, Claude Code CLI Download Free Windows x64, Claude Code CLI Pro Portable Setup Studio Edition, Claude Code Cli",
+    "published": "2026-11-30T17:14:24Z",
+    "source": "GitHub 升星repo",
+    "source_cat": "AI-开源",
+    "extra": {
+      "stars": 507,
+      "lang": "Python"
+    }
+  },
+  {
+    "title": "mays69426/oobabooga-webui",
+    "url": "https://github.com/mays69426/oobabooga-webui",
+    "summary": "Oobabooga Webui, Oobabooga Webui Windows, Oobabooga Webui, Oobabooga",
+    "published": "2026-11-30T03:35:52Z",
+    "source": "GitHub 升星repo",
+    "source_cat": "AI-开源",
+    "extra": {
+      "stars": 497,
+      "lang": "Python"
+    }
+  },
+  {
+    "title": "Mata60/jupiter-trading-bot",
+    "url": "https://github.com/Mata60/jupiter-trading-bot",
+    "summary": "Jupiter Trading Bot, Jupiter Trading Bot Windows, Jupiter Trading Bot, Jupiter",
+    "published": "2026-11-30T04:19:01Z",
+    "source": "GitHub 升星repo",
+    "source_cat": "AI-开源",
+    "extra": {
+      "stars": 469,
+      "lang": "TypeScript"
+    }
+  },
+  {
+    "title": "owl663/minecraft-overlay-x64",
+    "url": "https://github.com/owl663/minecraft-overlay-x64",
+    "summary": "Minecraft Cheat, Minecraft Ghost Client Vape V4 Doomsday Hacked Client, Minecraft Cheat, Minecraft Cheats, Minecraft Hack, Minecraft Trainer, Minecraft Mod Menu, Minecraft ESP Aimbot Wallhack Overlay, Minecraft Overlay",
+    "published": "2026-11-30T05:50:37Z",
+    "source": "GitHub 升星repo",
+    "source_cat": "AI-开源",
+    "extra": {
+      "stars": 452,
       "lang": "C++"
     }
   },
   {
-    "title": "Ivory-73/cyberpunk-2077-modding-framework",
-    "url": "https://github.com/Ivory-73/cyberpunk-2077-modding-framework",
-    "summary": "Free Cyberpunk 2077 modding framework for Windows with Lua scripting, developer console, mod tools and game customization.",
-    "published": "2026-11-29T09:36:49Z",
+    "title": "finiteloop/truss",
+    "url": "https://github.com/finiteloop/truss",
+    "summary": "Truss is a programming language designed for agent-written software",
+    "published": "2026-11-30T05:06:40Z",
     "source": "GitHub 升星repo",
     "source_cat": "AI-开源",
     "extra": {
-      "stars": 851,
-      "lang": "C++"
+      "stars": 435,
+      "lang": "Rust"
     }
   },
   {
-    "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography (CIRG)",
-    "url": "https://cirg.org/statements/1/?dedupe",
-    "summary": "Article URL: https://cirg.org/statements/1/?dedupe Comments URL: https://news.ycombinator.com/item?id=50707834 Points: 206 # Comments: 132",
-    "published": "2026-11-30T22:55:32+00:00",
+    "title": "catherinehosseini/trellis-3d-cuda",
+    "url": "https://github.com/catherinehosseini/trellis-3d-cuda",
+    "summary": "Trellis 3D Cuda, Trellis 3D Cuda Windows, Trellis 3D Cuda, TRELLIS 3D",
+    "published": "2026-11-30T03:42:52Z",
+    "source": "GitHub 升星repo",
+    "source_cat": "AI-开源",
+    "extra": {
+      "stars": 423,
+      "lang": "Python"
+    }
+  },
+  {
+    "title": "plug650/geoserver-pro-x64",
+    "url": "https://github.com/plug650/geoserver-pro-x64",
+    "summary": "GeoServer, GeoServer Download Free Windows x64, GeoServer Pro Portable Studio Setup, Geoserver",
+    "published": "2026-11-30T20:19:01Z",
+    "source": "GitHub 升星repo",
+    "source_cat": "AI-开源",
+    "extra": {
+      "stars": 415,
+      "lang": "Python"
+    }
+  },
+  {
+    "title": "quiccheese/code-blocks-session-manager",
+    "url": "https://github.com/quiccheese/code-blocks-session-manager",
+    "summary": "Code::Blocks, Code::Blocks Download Free Windows x64, Code::Blocks Pro Portable Studio Setup, Code Blocks Session Manager",
+    "published": "2026-11-30T20:18:59Z",
+    "source": "GitHub 升星repo",
+    "source_cat": "AI-开源",
+    "extra": {
+      "stars": 409,
+      "lang": "Python"
+    }
+  },
+  {
+    "title": "kendrick4327/do-not-stop-script-x64",
+    "url": "https://github.com/kendrick4327/do-not-stop-script-x64",
+    "summary": "Do Not Stop. Do Not Stop Script, Do Not Stop Script, Do Not Stop., Do Not Stop Script",
+    "published": "2026-11-30T07:08:00Z",
+    "source": "GitHub 升星repo",
+    "source_cat": "AI-开源",
+    "extra": {
+      "stars": 392,
+      "lang": "Python"
+    }
+  },
+  {
+    "title": "Warren Buffett has died",
+    "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+    "summary": "https://berkshirehathaway.com/dec0126.pdfhttps://www.nbcnews.com/business/business-news/warren-buffet... Comments URL: https://news.ycombinator.com/item?id=50722317 Points: 581 # Comments: 227",
+    "published": "2026-12-01T23:04:12+00:00",
     "source": "Hacker News",
     "source_cat": "AI-社区",
     "extra": {}
   },
   {
-    "title": "Behringer shuts down its German development center after 37 Years",
-    "url": "https://synthanatomy.com/2026/11/behringer-shuts-down-its-german-development-center-after-37-years.html",
-    "summary": "Article URL: https://synthanatomy.com/2026/11/behringer-shuts-down-its-german-development-center-after-37-years.html Comments URL: https://news.ycombinator.com/item?id=50705876 Points: 208 # Comments: 119",
-    "published": "2026-11-30T20:35:08+00:00",
+    "title": "ATProto's private data protocol is now in beta",
+    "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+    "summary": "Article URL: https://atproto.com/blog/the-spaces-public-beta-is-now-live Comments URL: https://news.ycombinator.com/item?id=50719485 Points: 205 # Comments: 90",
+    "published": "2026-12-01T19:07:37+00:00",
     "source": "Hacker News",
     "source_cat": "AI-社区",
     "extra": {}
   },
   {
-    "title": "CrowdGPT – A Collaboratively Trained AI",
-    "url": "https://www.crowdgpt.net/",
-    "summary": "Article URL: https://www.crowdgpt.net/ Comments URL: https://news.ycombinator.com/item?id=50705136 Points: 270 # Comments: 106",
-    "published": "2026-11-30T19:48:01+00:00",
+    "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+    "url": "https://www.aboutamazon.com/amazon-ergo",
+    "summary": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-...https://huggingface.co/Amazon-FMR/Ergo, https://huggingface.co/collections/Amazon-FMR/amazon-ergo Comments URL: https://news.ycombinator.com/item?id=50718402 Points: 855 # Comments: 364",
+    "published": "2026-12-01T17:52:30+00:00",
     "source": "Hacker News",
     "source_cat": "AI-社区",
     "extra": {}
   },
   {
-    "title": "Philip Emanuel Weidmann, developer of Heretic, found dead",
-    "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/",
-    "summary": "Article URL: https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/ Comments URL: https://news.ycombinator.com/item?id=50704546 Points: 369 # Comments: 115",
-    "published": "2026-11-30T19:15:22+00:00",
+    "title": "Michael Caine has died",
+    "url": "https://deadline.com/2026/12/michael-caine-dead-2-1237237066/",
+    "summary": "https://www.bbc.com/news/live/cq99erdvv2v4thttps://www.theguardian.com/film/2026/dec/01/michael-caine-a...https://www.nytimes.com/2026/12/01/movies/michael-caine-dead..., https://archive.is/bTKjQ Comments URL: https://news.ycombinator.com/item?id=50717648 Points: 473 # Comments: 157",
+    "published": "2026-12-01T17:09:12+00:00",
     "source": "Hacker News",
     "source_cat": "AI-社区",
     "extra": {}
   },
   {
-    "title": "A 5090 has more transistors than existed on the planet in 1972",
-    "url": "https://piyh.github.io/transistor-history-vs-flagship-devices/",
-    "summary": "Article URL: https://piyh.github.io/transistor-history-vs-flagship-devices/ Comments URL: https://news.ycombinator.com/item?id=50703799 Points: 308 # Comments: 138",
-    "published": "2026-11-30T18:28:15+00:00",
+    "title": "Ty 1.0: Fast Python type checker and language server",
+    "url": "https://astral.sh/blog/ty-1.0",
+    "summary": "Article URL: https://astral.sh/blog/ty-1.0 Comments URL: https://news.ycombinator.com/item?id=50717444 Points: 399 # Comments: 96",
+    "published": "2026-12-01T16:55:20+00:00",
     "source": "Hacker News",
     "source_cat": "AI-社区",
     "extra": {}
   },
   {
-    "title": "Cryptanalytic result from Anthropic: paper title leaked",
-    "url": "https://twitter.com/justalexoki/status/2127397764250456277",
-    "summary": "See also https://www.theguardian.com/technology/2026/nov/30/anthropic...https://scottaaronson.blog/?p=10405 Comments URL: https://news.ycombinator.com/item?id=50701252 Points: 499 # Comments: 692",
-    "published": "2026-11-30T15:41:36+00:00",
+    "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+    "summary": "Article URL: https://www.requesty.ai/blog/claude-5-minute-prompt-cache Comments URL: https://news.ycombinator.com/item?id=50717029 Points: 320 # Comments: 141",
+    "published": "2026-12-01T16:27:59+00:00",
     "source": "Hacker News",
     "source_cat": "AI-社区",
     "extra": {}
   },
   {
-    "title": "We Must Pace the Frontier, Part 2",
-    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
-    "summary": "https://www.cnn.com/2026/11/30/tech/anthropic-pause-ai-model... Comments URL: https://news.ycombinator.com/item?id=50699609 Points: 337 # Comments: 665",
-    "published": "2026-11-30T13:35:52+00:00",
+    "title": "Cryptopocalypse",
+    "url": "https://www.argmin.net/p/cryptopocalypse",
+    "summary": "https://www.fastcompany.com/91650570/chaotic-rollout-anthrop... Comments URL: https://news.ycombinator.com/item?id=50716305 Points: 450 # Comments: 253",
+    "published": "2026-12-01T15:37:49+00:00",
     "source": "Hacker News",
     "source_cat": "AI-社区",
     "extra": {}
   },
   {
-    "title": "Uncovering Hidden TCP Throttling in the Linux Kernel",
-    "url": "https://www.cdn77.com/blog/debugging-nginx-linux-contribution",
-    "summary": "Article URL: https://www.cdn77.com/blog/debugging-nginx-linux-contribution Comments URL: https://news.ycombinator.com/item?id=50699391 Points: 303 # Comments: 35",
-    "published": "2026-11-30T13:15:32+00:00",
+    "title": "Micromorts – visualizing your chances of dying doing everyday activities",
+    "url": "https://hugo0.com/micromorts",
+    "summary": "Article URL: https://hugo0.com/micromorts Comments URL: https://news.ycombinator.com/item?id=50715275 Points: 292 # Comments: 157",
+    "published": "2026-12-01T14:13:59+00:00",
     "source": "Hacker News",
     "source_cat": "AI-社区",
     "extra": {}
   },
   {
-    "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
-    "url": "https://weights-as-code.pages.dev/",
-    "summary": "Article URL: https://weights-as-code.pages.dev/ Comments URL: https://news.ycombinator.com/item?id=50699217 Points: 471 # Comments: 153",
-    "published": "2026-11-30T13:00:19+00:00",
+    "title": "Goals don't work. Rely on your values",
+    "url": "https://adam.ci/train/goals-do-not-work/",
+    "summary": "Article URL: https://adam.ci/train/goals-do-not-work/ Comments URL: https://news.ycombinator.com/item?id=50713342 Points: 398 # Comments: 155",
+    "published": "2026-12-01T11:00:09+00:00",
     "source": "Hacker News",
     "source_cat": "AI-社区",
     "extra": {}
   },
   {
-    "title": "Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs",
-    "url": "https://github.com/QuixiAI/nvdriver",
-    "summary": "Article URL: https://github.com/QuixiAI/nvdriver Comments URL: https://news.ycombinator.com/item?id=50698903 Points: 775 # Comments: 387",
-    "published": "2026-11-30T12:24:47+00:00",
+    "title": "Advent of Code 2026",
+    "url": "https://adventofcode.com/",
+    "summary": "Article URL: https://adventofcode.com/ Comments URL: https://news.ycombinator.com/item?id=50698717 Points: 331 # Comments: 492",
+    "published": "2026-11-30T11:52:50+00:00",
     "source": "Hacker News",
     "source_cat": "AI-社区",
     "extra": {}
   },
   {
-    "title": "Roc version 0.1.0, eight years in the making",
-    "url": "https://rtfeldman.com/roc-0.1.0",
-    "summary": "Article URL: https://rtfeldman.com/roc-0.1.0 Comments URL: https://news.ycombinator.com/item?id=50698834 Points: 432 # Comments: 113",
-    "published": "2026-11-30T12:15:41+00:00",
-    "source": "Hacker News",
+    "title": "Large CSV imports in Datasette (Datasette Advent Day 1)",
+    "url": "https://simonwillison.net/2026/Dec/1/large-csv-imports-in-datasette-datasette-advent-day-1/",
+    "summary": "Large CSV imports in Datasette (Datasette Advent Day 1) My open source project Datasette has accumulated a lot of new features this year that I haven't done a great job in explaining. I've decided to fix that this December through an advent calendar format: every day up to Christmas I'll be publishing a short video demonstrating a new feature of Datasette or the wider Datasette plugin ecosystem. Today's covers a feature that I just landed in Datasette 1.0a46 a few hours ago: large CSV imports. Y",
+    "published": "2026-12-01T23:59:01+00:00",
+    "source": "Simon Willison",
+    "source_cat": "AI-社区",
+    "extra": {}
+  },
+  {
+    "title": "ty 1.0",
+    "url": "https://simonwillison.net/2026/Dec/1/ty/",
+    "summary": "ty 1.0 Astral's fast type checker for Python has hit 1.0, and they now \"recommend it for production use\". ty is now the default and most widely-deployed type checker at OpenAI, providing coverage for many millions of lines of critical Python. Internally, migrating to ty resulted in a median 24x speedup and 73% reduction in peak memory usage. It has built-in support for Django provided the django-types package is also installed. Via Hacker News Tags: django, python, openai, astral, ty",
+    "published": "2026-12-01T21:53:09+00:00",
+    "source": "Simon Willison",
+    "source_cat": "AI-社区",
+    "extra": {}
+  },
+  {
+    "title": "AT Protocol: The Spaces Public Beta is Now Live",
+    "url": "https://simonwillison.net/2026/Dec/1/at-protocol-spaces/",
+    "summary": "AT Protocol: The Spaces Public Beta is Now Live Huge new feature for AT Protocol, the open protocol standard and network used by Bluesky. Up until now everything you publish on AT Protocol has been public (and extensively mirrored across the public network). This new work introduces a model for private and selectively shared data: Spaces expands the open social internet by introducing a way to build applications that let anyone share data with any group of people, rather than the entire public i",
+    "published": "2026-12-01T20:48:54+00:00",
+    "source": "Simon Willison",
+    "source_cat": "AI-社区",
+    "extra": {}
+  },
+  {
+    "title": "Quoting Josh Dunsterville",
+    "url": "https://simonwillison.net/2026/Dec/1/josh-dunsterville/",
+    "summary": "Grok Build (previously Cursor, not to be confused with the previous Grok Build, now the Grok Build terminal) by SpaceXSI (previously SpaceXAI, previously xAI, aka XAI Corp, owner of X (previously Twitter) by X Corp) by SpaceX &mdash; Josh Dunsterville, responding to Cursor is now Grok Build Tags: grok, ai, cursor",
+    "published": "2026-12-01T16:10:18+00:00",
+    "source": "Simon Willison",
+    "source_cat": "AI-社区",
+    "extra": {}
+  },
+  {
+    "title": "datasette 1.0a45",
+    "url": "https://simonwillison.net/2026/Dec/1/datasette/",
+    "summary": "Release: datasette 1.0a45 This alpha introduces a major new feature: many-to-many relationship display and editing across both tables and row pages. The documentation has details and screenshots, or you can watch a demo video in the PR for the new feature. Here's what it looks like on a table: Tags: datasette",
+    "published": "2026-12-01T00:04:32+00:00",
+    "source": "Simon Willison",
     "source_cat": "AI-社区",
     "extra": {}
   },
@@ -915,9 +987,9 @@
     "extra": {}
   },
   {
-    "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
+    "title": "Lenny's Podcast: Coding is solved—now what do we do?",
     "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
-    "summary": "Lenny&#x27;s Podcast: Coding is solved—now what do we do? - Simon Willison I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April. We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around und",
+    "summary": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in April. We talked about what has changed in software engineering over the past twelve months thanks to widespread adoption of coding agents. At one point Lenny asked me if I think we will continue to need experienced engineers, and I said: There are so many skills here around understanding what's possible to build, what's a good idea to build, what are ",
     "published": "2026-11-29T23:58:09+00:00",
     "source": "Simon Willison",
     "source_cat": "AI-社区",
@@ -933,119 +1005,254 @@
     "extra": {}
   },
   {
-    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
-    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-    "summary": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to create a 2D image (or a 3D model, as discussed here previously), you're very likely to get a useful result, and you may even get one that's aesthetically impressive. Most importantly, because these images are defined using code you (or the model) can make further edits to them withou",
-    "published": "2026-11-28T17:45:40+00:00",
-    "source": "Simon Willison",
-    "source_cat": "AI-社区",
-    "extra": {}
-  },
-  {
-    "title": "datasette-charts-pie 0.1a0",
-    "url": "https://simonwillison.net/2026/Nov/28/datasette-charts-pie/",
-    "summary": "Release: datasette-charts-pie 0.1a0 I don't like pie charts or donut charts, so I left them out of datasette-charts - but then I needed to build a plugin to exercise the ability to add new chart types... and here we are! Here are live demos (in Datasette Lite) of Pie, Donut, Sunburst, Rose. Tags: datasette-charts, datasette, visualization",
-    "published": "2026-11-28T06:28:23+00:00",
-    "source": "Simon Willison",
-    "source_cat": "AI-社区",
-    "extra": {}
-  },
-  {
-    "title": "datasette-charts 0.5a0",
-    "url": "https://simonwillison.net/2026/Nov/28/datasette-charts/",
-    "summary": "Release: datasette-charts 0.5a0 After some extensive prototyping, I added three new chart types to Datasette Charts: Calendar heatmaps, where density of dates over a year is represented as a heatmap calendar. Box plots, capturing the variance of a numeric value by representing the quartiles, median, minimum and maximum values. Active over time, which detects start/end date pairs and uses them to determine how many records were active during different time periods. Here's a calendar heat map demo",
-    "published": "2026-11-28T02:50:55+00:00",
-    "source": "Simon Willison",
-    "source_cat": "AI-社区",
-    "extra": {}
-  },
-  {
-    "title": "请以我的名字呼唤我，从这一年的变化追问商业的下一程丨WISE2026圆满落幕",
-    "url": "https://www.qbitai.com/2026/11/513962.html",
-    "summary": "11月28日，WISE2026商业之王大会在北京亦庄收官。",
-    "published": "2026-11-30T14:43:33+00:00",
+    "title": "万台无人车集体变身老司机！九识世界模型+VLA上车，专治马路“鬼探头”",
+    "url": "https://www.qbitai.com/2026/12/514312.html",
+    "summary": "“造车不是主要瓶颈了”",
+    "published": "2026-12-01T15:03:19+00:00",
     "source": "量子位",
     "source_cat": "AI-中文",
     "extra": {}
   },
   {
-    "title": "70+机器人公司投出具身第一云：优化Ego视频位姿恢复，砍掉43%GPU用时",
-    "url": "https://www.qbitai.com/2026/11/513919.html",
-    "summary": "",
-    "published": "2026-11-30T08:52:41+00:00",
+    "title": "让怪兽在游戏中跳“闪身步”，总共分几步？",
+    "url": "https://www.qbitai.com/2026/12/514272.html",
+    "summary": "技术红利正在向建模之外的制作链条扩散。",
+    "published": "2026-12-01T13:33:08+00:00",
     "source": "量子位",
     "source_cat": "AI-中文",
     "extra": {}
   },
   {
-    "title": "百川智能携手国家超算济南中心助力山东医疗健康数智化升级",
-    "url": "https://www.qbitai.com/2026/11/513915.html",
-    "summary": "覆盖山东全省各级医疗卫生机构的省级医疗人工智能公共服务平台，正式迎来核心循证底座模型。",
-    "published": "2026-11-30T08:37:57+00:00",
+    "title": "自动驾驶大模型的六个问题，小米想明白了什么？深入解读小米自驾团队最新技术报告DriveFoundry",
+    "url": "https://www.qbitai.com/2026/12/514239.html",
+    "summary": "车上做决定和车下改模型，可以沿着同一条记录往回查",
+    "published": "2026-12-01T10:30:08+00:00",
     "source": "量子位",
     "source_cat": "AI-中文",
     "extra": {}
   },
   {
-    "title": "从”万物智行”迈向”智生万身”!2027中国AIoT 产业年会探索AIoT 3.0破局新路径",
-    "url": "https://www.qbitai.com/2026/11/513878.html",
-    "summary": "11月27日，由智次方·物联网智库主办的“2027中国AIoT产业年会暨创新私董会”在深圳柏悦酒店举行。",
-    "published": "2026-11-30T07:57:12+00:00",
+    "title": "阶跃发布全新旗舰Step 5，1T以下全球第一！5块钱直出《饥饿游戏》宣传片",
+    "url": "https://www.qbitai.com/2026/12/514193.html",
+    "summary": "用更少的Token，兑现更强的智能。",
+    "published": "2026-12-01T09:39:13+00:00",
     "source": "量子位",
     "source_cat": "AI-中文",
     "extra": {}
   },
   {
-    "title": "中国电信天翼云与无问芯穹合资公司揭牌，以国产推理引擎夯实国产AI算力底座",
-    "url": "https://www.qbitai.com/2026/11/513872.html",
-    "summary": "加速布局国产化推理服务新赛道",
-    "published": "2026-11-30T07:03:30+00:00",
+    "title": "把GPT-6.2级视觉能力塞进0.5B模型！百度开源新作卷疯了",
+    "url": "https://www.qbitai.com/2026/12/514133.html",
+    "summary": "梗图、论文、CAD工程图全能重绘，还能拆开改",
+    "published": "2026-12-01T09:25:58+00:00",
     "source": "量子位",
     "source_cat": "AI-中文",
     "extra": {}
   },
   {
-    "title": "物理智能进入Scaling时间！物原科技发布物理世界模拟器TensorOrbit，10秒生成AI自主进化训练场",
-    "url": "https://www.qbitai.com/2026/11/513865.html",
-    "summary": "无须传统仿真器或真机，练好后直接部署",
-    "published": "2026-11-30T06:34:16+00:00",
+    "title": "GitHub万星开发者批量入驻，B站加码亿级流量扶持AI开发者",
+    "url": "https://www.qbitai.com/2026/12/514127.html",
+    "summary": "12 月 1 日，哔哩哔哩宣布推出AI开源先锋计划",
+    "published": "2026-12-01T05:02:59+00:00",
     "source": "量子位",
     "source_cat": "AI-中文",
     "extra": {}
   },
   {
-    "title": "马斯克围观“Claude攻破RSA”，反转了",
-    "url": "https://www.qbitai.com/2026/11/513838.html",
-    "summary": "500万围观Claude“破RSA-2048”，结果A社又耍了把猴",
-    "published": "2026-11-30T06:06:27+00:00",
+    "title": "密码学突发大地震！Claude内部模型连发4篇论文，385个定理全部通过Lean验证",
+    "url": "https://www.qbitai.com/2026/12/514115.html",
+    "summary": "直接瞄准“后量子密码”，并非传闻中的RSA/ECC问题",
+    "published": "2026-12-01T04:01:15+00:00",
     "source": "量子位",
     "source_cat": "AI-中文",
     "extra": {}
   },
   {
-    "title": "刚刚，黎曼猜想「升级版」也被AI攻破！00后华人女生创业公司成果",
-    "url": "https://www.qbitai.com/2026/11/513824.html",
-    "summary": "AI在数学领域开无双了……",
-    "published": "2026-11-30T03:49:14+00:00",
+    "title": "让物理AI走进车间，亿脑万象工业大模型在联合国全球首发",
+    "url": "https://www.qbitai.com/2026/12/514071.html",
+    "summary": "当大模型开始理解材料、结构与工艺，制造业下一幕正在开场",
+    "published": "2026-12-01T03:45:57+00:00",
     "source": "量子位",
     "source_cat": "AI-中文",
     "extra": {}
   },
   {
-    "title": "范式智能开源Phai-A1/Phai-M1：权重上线Hugging Face与ModelScope",
-    "url": "https://www.qbitai.com/2026/11/513820.html",
-    "summary": "11 月 25 日，范式智能（前第四范式）宣布首批自研基础模型 Phai-A1、Phai-M1 正式开源",
-    "published": "2026-11-30T03:41:09+00:00",
+    "title": "赛场煮饺子、机器人求签卜卦，自变量这届具身黑客松有点超前…",
+    "url": "https://www.qbitai.com/2026/12/514038.html",
+    "summary": "不必从头训模型",
+    "published": "2026-12-01T00:40:23+00:00",
     "source": "量子位",
     "source_cat": "AI-中文",
     "extra": {}
   },
   {
-    "title": "3年20倍，自动驾驶卡车开始收「复利」",
-    "url": "https://www.qbitai.com/2026/11/513789.html",
-    "summary": "原生货运物理AI",
-    "published": "2026-11-30T00:41:41+00:00",
+    "title": "AI游戏狂飙后，我在武汉看到了游戏工业新的方向",
+    "url": "https://www.qbitai.com/2026/12/514008.html",
+    "summary": "全球AI前沿研究，又盯上了游戏",
+    "published": "2026-12-01T00:33:12+00:00",
     "source": "量子位",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "微软 Ignite 2026 回顾：Copilot 成为工作操作系统，智能体治理走向生产环境",
+    "url": "https://www.infoq.cn/article/pCC6pesrYxWGuG0xVO1N?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-02T08:00:00+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "AI 产品上线后，第一批用户从哪里来？",
+    "url": "https://www.infoq.cn/article/WEkGQwA9cG6yDsah7AIC?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T18:59:59+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "万人奔赴大会的台前幕后 ｜极客邦开放日",
+    "url": "https://www.infoq.cn/video/GfBmsU5Kv50Qv16b9BDx?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T16:55:05+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "中能拾贝刘勇：工业 AI 进入生产现场，知识工程要补上什么？",
+    "url": "https://www.infoq.cn/article/gQQWDPeW6fLWds9YVzhx?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T15:29:12+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "对话微软杨一帆：从执行任务到发现问题，自进化智能体还缺“科研品味”",
+    "url": "https://www.infoq.cn/article/v7090quJBfSSgYkqXKNU?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T15:02:17+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "AI4S 再进一步：中国中化事业部发布化工新材料大模型V1.0！首批上线四类科研智能体",
+    "url": "https://www.infoq.cn/article/a47C2qYLOfirbUfwthuW?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T14:11:12+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "用 AI 审合同，准确率达 91%，但Uber 却没有让 AI 取代律师",
+    "url": "https://www.infoq.cn/article/jPEVgYp84FdlYz3kpuTX?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T14:00:00+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "早咖啡｜直击亚马逊云科技 re:Invent 2026 高光时刻 Day 1",
+    "url": "https://www.infoq.cn/article/8jgQZPlA5o7NQmuxbEyg?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T13:48:03+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "阶跃发布新一代旗舰模型 Step 5！采用稀疏MoE架构，总参约600B",
+    "url": "https://www.infoq.cn/article/hL8iKSwtz4mQ1Vjf3T5W?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T13:45:08+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "模型学会了用户意图，还是记住了房源？Airbnb 的评估引发质疑",
+    "url": "https://www.infoq.cn/article/y4HX42UICFaJpPV1rkhE?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T13:00:00+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "支持 200 多项服务，CloudFormation 测试通过率却不到五分之一：AWS Emulator 能替代 LocalStack 吗？",
+    "url": "https://www.infoq.cn/article/IN2duNcU6q4e1E8pRv8Q?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T12:00:00+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "GitHub 能流畅打开百万行 PR 了，但人类审查 200 行就开始掉质量",
+    "url": "https://www.infoq.cn/article/2lD2HAAcxyIiD3tkx6KI?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T11:00:00+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "AI 应用背后的数据库架构与工程实践 | 腾讯云数据库 DBTalk",
+    "url": "https://www.infoq.cn/video/xrgF41ELEU6HJ4EtRko8?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T10:43:19+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "智能体系统的风险归因与防御｜AICon北京",
+    "url": "https://www.infoq.cn/article/1t8iBPzjiZ2yAixeRQt7?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T10:00:00+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "Cloudflare 的后量子 GeoKey Manager 进入封闭测试阶段，暂不支持基于属性加密",
+    "url": "https://www.infoq.cn/article/CYZFjG3K0zKY5Wb7CWf8?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T10:00:00+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "Rust 版本号迈入三位数，等了十年的Never类型终于落地",
+    "url": "https://www.infoq.cn/article/HpY0MsOXewp2AhGzWXyV?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T09:58:50+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": ".NET MAUI 11 默认改用 CoreCLR，Android x86 支持退场：升级要注意什么？",
+    "url": "https://www.infoq.cn/article/9hD4HayGOLc0XKS1kNQk?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T09:35:47+00:00",
+    "source": "InfoQ中国",
+    "source_cat": "AI-中文",
+    "extra": {}
+  },
+  {
+    "title": "当 Agent 开发的门槛越来越低，企业规模化应用的门槛在哪里？",
+    "url": "https://www.infoq.cn/article/KLWAP1ueDfRiiSuN23lX?utm_source=rss&utm_medium=article",
+    "summary": "点击查看原文>",
+    "published": "2026-12-01T09:00:00+00:00",
+    "source": "InfoQ中国",
     "source_cat": "AI-中文",
     "extra": {}
   },
@@ -1068,165 +1275,12 @@
     "extra": {}
   },
   {
-    "title": "年烧百万美元后的多 Agent 大撤退：为什么这位前谷歌架构师年初鼓吹“裁员 50%”，年底却亲手拆掉了 AI 工厂？",
-    "url": "https://www.infoq.cn/article/mlLu4wpVJpdb2YYXL84r?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T17:45:16+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "别再给老系统打补丁了！Shopify创始人：一年内，AI将把全球线上软件全部重写一遍",
-    "url": "https://www.infoq.cn/article/hfDHsMozwPqVzIWhC77s?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T15:34:59+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "被中国网友扒出“偷数据”，7.7 万星开源AI编程神器创始人当场破防：今晚就闭源！",
-    "url": "https://www.infoq.cn/article/l28ZwJrLFELAm0fsKxpH?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T15:18:38+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "让 AI Agent 学会数据可视化：15 条设计规则与实战经验 ｜ 技术实践",
-    "url": "https://www.infoq.cn/article/Xaz0JDCXJEyAdoCu2ahF?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T14:39:25+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "Agent如何跨Session持续工作？实测JiuwenAgentOS Hyper-Agent",
-    "url": "https://www.infoq.cn/article/RAa7xcRsVBzcQhxEMIVi?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T14:19:52+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "每个 Pod 一台虚拟机，亚马逊云科技用密度换隔离值得吗？",
-    "url": "https://www.infoq.cn/article/Oeojp7DL2UKxZQAvl450?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T14:00:00+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "Uno Platform 7.0 押注统一渲染：WebGPU 来了，原生渲染退场",
-    "url": "https://www.infoq.cn/article/xA1EeJY3z43WGUUWNKDW?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T13:00:00+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "禁止密码登录也不一定安全？OpenSSH 漏洞已遭实际利用",
-    "url": "https://www.infoq.cn/article/b0LGQxtxjwT0PQ2ETaCu?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T12:00:00+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "Shopify 推出 Remote Dev，协调 AI 驱动的移动应用开发",
-    "url": "https://www.infoq.cn/article/p1T4GMO9EiC6Lz1AKswu?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T11:00:00+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "Arm NSS 助力《无限暖暖》3.0 版本，开启更绚丽生动的移动游戏体验",
-    "url": "https://www.infoq.cn/article/mUVdzXxz31yQeu027alx?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T10:51:12+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "从微服务到智能体：分布式系统的下一次演进",
-    "url": "https://www.infoq.cn/article/et5NTZgD7ZSiBz6p3I59?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T10:12:33+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "从可信身份到可控访问：AI Agent 访问企业资源的身份、权限与审计实践｜AICon北京",
-    "url": "https://www.infoq.cn/article/YUzfNZZD8CZQqfJAGBl6?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T10:00:00+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "“笑死，谷歌亲自教你怎么蒸馏 Gemini”",
-    "url": "https://www.infoq.cn/article/fWwXzAiVBZ2l6vbb3CdR?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-30T09:53:42+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "估值430亿、明年1月量产：何小鹏详谈人形机器人何以反向颠覆车企",
-    "url": "https://www.infoq.cn/article/yBW8DMsxTdqOzpmqJCCZ?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-29T21:52:37+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "一个代理打通多种数据源：Snowflake DCP 跨环境数据库连接实战 ｜ 技术实践",
-    "url": "https://www.infoq.cn/article/lMhG6tQmOuc62XJVqEaZ?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-29T16:00:00+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "Agent 的快思考与慢思考：决策模型如何加速响应 ｜ 技术实践",
-    "url": "https://www.infoq.cn/article/K7VIeR6Zx9TtE019AlYH?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-29T12:00:00+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "Qwik 2.0 RC：替换 HTML 注释标记，实现更快的响应速度和无序流式传输",
-    "url": "https://www.infoq.cn/article/WoDauuU0C7iFk5XyWtsK?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-29T11:00:00+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
-    "extra": {}
-  },
-  {
-    "title": "Datadog 将生产环境实验能力引入 AI 智能体可观测性",
-    "url": "https://www.infoq.cn/article/xKUCY2MvJKSaJ4SkXkG7?utm_source=rss&utm_medium=article",
-    "summary": "点击查看原文>",
-    "published": "2026-11-29T10:00:00+00:00",
-    "source": "InfoQ中国",
-    "source_cat": "AI-中文",
+    "title": "Building secure AI agent infrastructure with OpenShell",
+    "url": "https://www.cncf.io/blog/2026/12/01/building-secure-ai-agent-infrastructure-with-openshell/",
+    "summary": "A rich AI ecosystem needs more than powerful models and agents. It needs a shared foundation where developers can build the security, infrastructure, and operational tools that AI applications depend on. Kubernetes gave the cloud ecosystem...",
+    "published": "2026-12-01T10:00:00+00:00",
+    "source": "CNCF Blog",
+    "source_cat": "基础设施",
     "extra": {}
   },
   {
@@ -1239,12 +1293,84 @@
     "extra": {}
   },
   {
-    "title": "Leaving vSphere behind: Rebuilding a 2,500-VM test lab on KubeVirt with KubeVirtBMC",
-    "url": "https://www.cncf.io/blog/2026/11/30/leaving-vsphere-behind-rebuilding-a-2500-vm-test-lab-on-kubevirt-with-kubevirtbmc/",
-    "summary": "One of KubeVirtBMC&#8217;s adopters rebuilt its 2,500-VM test lab on CNCF projects: Kubernetes as the platform, KubeVirt to run the VMs, and Metal3 to provision and manage them over IPMI, with cert-manager and Helm handling certificates...",
-    "published": "2026-11-30T12:30:00+00:00",
-    "source": "CNCF Blog",
-    "source_cat": "基础设施",
+    "title": "AWS builds for more ambitious agents",
+    "url": "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/",
+    "summary": "At re:Invent, AWS announced Amazon Ergo, AWS Greenlight, and new Bedrock, Graviton5, and Trainium capabilities to help customers run AI agents at scale with the right quality, cost, and control.",
+    "published": "2026-12-01T17:52:24+00:00",
+    "source": "AWS News",
+    "source_cat": "公有云",
+    "extra": {}
+  },
+  {
+    "title": "AWS is making a higher standard of security possible",
+    "url": "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/",
+    "summary": "At AWS re:Invent, AWS expanded AWS Continuum with new capabilities for software supply chain, threats, and agents, launched AWS Assurance, and added AWS WAF and Certificate Manager features, helping security teams use AI to set a higher standard of security.",
+    "published": "2026-12-01T16:32:44+00:00",
+    "source": "AWS News",
+    "source_cat": "公有云",
+    "extra": {}
+  },
+  {
+    "title": "AWS builds new paths from idea to app for developers",
+    "url": "https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/",
+    "summary": "AWS makes it easier for developers and their coding agents to go from idea to app, with the new AWS Amplify for modern web app deployment, shared Kiro Crew for teams, AWS Emulator, Lambda Web Functions, and more.",
+    "published": "2026-12-01T03:30:48+00:00",
+    "source": "AWS News",
+    "source_cat": "公有云",
+    "extra": {}
+  },
+  {
+    "title": "Google Cloud Next 2027 registration is officially open",
+    "url": "https://cloud.google.com/blog/topics/google-cloud-next/google-cloud-next-27-registration-is-open/",
+    "summary": "Google Cloud Next is heading back to Mandalay Bay Convention Center on April 13–15, 2027, and registration is live. If you lock in your ticket before January 28, 2027, you can get it for $1,099 USD, and get the earliest access to available hotels. With agentic transformation on practically every organization’s plan right now, Next is where you get the tools and skills to make it happen. Whether your laptop is already running out of room for Next stickers or you’ve never experienced the energy of",
+    "published": "2026-12-01T18:30:00+00:00",
+    "source": "Google Cloud",
+    "source_cat": "公有云",
+    "extra": {}
+  },
+  {
+    "title": "Process your PDFs for scalable search and analytics with BigQuery document AI",
+    "url": "https://cloud.google.com/blog/products/data-analytics/document-intelligence-in-bigquery-with-parse-chunk-and-search/",
+    "summary": "You can now build an end-to-end retrieval-augmented generation and document analytics pipeline over complex PDFs and documents in BigQuery using standard SQL. By combining layout-aware document parsing and chunking, background vector maintenance in autonomous embedding tables, and natural-language retrieval, you can turn raw files from Google Cloud Storage into searchable, analytics-ready tables that join directly with your structured business data. Why PDF and document parsing is the bottleneck",
+    "published": "2026-12-01T17:00:00+00:00",
+    "source": "Google Cloud",
+    "source_cat": "公有云",
+    "extra": {}
+  },
+  {
+    "title": "From borderless data to borderless context: context engineering for cross-cloud agents",
+    "url": "https://cloud.google.com/blog/products/data-analytics/from-borderless-data-to-borderless-context/",
+    "summary": "In our previous post, Cross-cloud conversational analytics made simple with open standards, we showed how Google Cloud's borderless Lakehouse lets you query Snowflake, Databricks and AWS Glue data in place from BigQuery. Once the data is reachable, the next step is to make sure that AI agents answer questions the same way your business does. We see that in many organizations, each team or domain defines its key metrics in the tools it already uses. In our example, the finance team defines revenu",
+    "published": "2026-12-01T17:00:00+00:00",
+    "source": "Google Cloud",
+    "source_cat": "公有云",
+    "extra": {}
+  },
+  {
+    "title": "Turn unstructured data into structured SQL insights with BigQuery AI.AGG (now GA)",
+    "url": "https://cloud.google.com/blog/products/data-analytics/extract-structured-insights-from-across-entire-tables-of-unstructured-data-with-bigquery-ai/",
+    "summary": "Since we first introduced AI.AGG() in Preview, data teams have used it to synthesize millions of rows of unstructured text and multimodal data directly in SQL, from distilling product feedback to investigating application logs. The AI.AGG() function in BigQuery recently reached general availability (GA). Alongside the GA release, we also rolled out one of the most requested capabilities from our preview users: custom structured output support. Combined with BigQuery's new token-based cost manage",
+    "published": "2026-12-01T17:00:00+00:00",
+    "source": "Google Cloud",
+    "source_cat": "公有云",
+    "extra": {}
+  },
+  {
+    "title": "Customers cite 319% ROI with Gemini in Google Security Operations",
+    "url": "https://cloud.google.com/blog/products/identity-security/customers-cite-319-percent-roi-with-gemini-in-google-security-operations/",
+    "summary": "The most time-consuming part of a security investigation usually happens before anyone makes a decision. Analysts look up indicators, jump between the SIEM, EDR, and cloud consoles to piece together what happened, and then write a final report once the case closes. This work falls on teams that are already stretched thin. Two new reports look at what happens when Gemini in Google Security Operations automates that manual legwork inside the SOC — enriching alerts, summarizing cases, and running a",
+    "published": "2026-12-01T17:00:00+00:00",
+    "source": "Google Cloud",
+    "source_cat": "公有云",
+    "extra": {}
+  },
+  {
+    "title": "Bridge app-to-network diagnostics with Network Services Monitoring",
+    "url": "https://cloud.google.com/blog/products/networking/network-services-monitoring-gke-network-diagnostics/",
+    "summary": "When a Google Kubernetes Engine (GKE) service drops connections or hits timeouts, triage often bounces between application owners and network admins. And as workloads evolve from static microservices to sidecarless service meshes and AI agents, correlating application signals with the underlying network only gets more important. We’re announcing the preview of Network Services Monitoring, which was first announced at Google Cloud Next ‘26. Built for GKE ambient networking, Network Services Monit",
+    "published": "2026-12-01T17:00:00+00:00",
+    "source": "Google Cloud",
+    "source_cat": "公有云",
     "extra": {}
   },
   {
@@ -1289,6 +1415,15 @@
     "summary": "When a distributed Ray job fails, the first question is rarely \"what happened?\" It's \"which layer did it happen in?\" A RayActorError in your training script might be a bug in your code, a worker Pod that Kubernetes evicted, or a failing GPU on the node underneath. Answering that question has traditionally meant context-switching between the Ray Dashboard, kubectl describe, Cloud Logging, and whatever node-level tooling your platform team set up. Over the past year, in collaboration with Anyscale",
     "published": "2026-11-30T08:00:00+00:00",
     "source": "Google Cloud",
+    "source_cat": "公有云",
+    "extra": {}
+  },
+  {
+    "title": "[Launched] Generally Available: Azure Database for MySQL Flexible Server in India South Central",
+    "url": "https://azure.microsoft.com/updates?id=582081",
+    "summary": "Azure Database for MySQL Flexible Server is now generally available in the new India South Central Azure region. Customers in India get a new in-country region to place managed MySQL workloads closer to their users, with more options for data residency an",
+    "published": "2026-12-01T17:26:20+00:00",
+    "source": "Azure Updates",
     "source_cat": "公有云",
     "extra": {}
   },
@@ -1341,7 +1476,7 @@
     "title": "Nov 9, 2026Introducing Claude Fable 5.2 and Claude Mythos 5.2Our most capable models for daunting technical work, Claude Fable 5.2 and Claud",
     "url": "https://www.anthropic.com/news/announcements",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1350,7 +1485,7 @@
     "title": "FeaturesSep 21, 2026The Situation ReportA rare Ebola strain is spreading in the DRC, with no confirmed vaccine. Global health organizations ",
     "url": "https://www.anthropic.com/news/features",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1359,7 +1494,7 @@
     "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and c",
     "url": "https://www.anthropic.com/news/ipo-close",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1368,7 +1503,7 @@
     "title": "Anthropic prices initial public offering Today Anthropic, PBC priced its initial public offering of its Class A common stock.AnnouncementsNo",
     "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1377,7 +1512,7 @@
     "title": "Anthropic launches roadshow for proposed initial public offeringToday Anthropic, PBC launched the roadshow for its proposed initial public o",
     "url": "https://www.anthropic.com/news/roadshow-launch",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1386,7 +1521,7 @@
     "title": "AI for Science expands to foundations and research institutionsWe’re highlighting 20 scientific foundations, institutions, and research grou",
     "url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1395,7 +1530,7 @@
     "title": "Expanding our partnership with GSA to bring Claude to all levels of governmentWe are expanding our partnership with the General Services Adm",
     "url": "https://www.anthropic.com/news/expanding-partnership-gsa",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1404,7 +1539,7 @@
     "title": "Anthropic files S-1 with the SEC for proposed initial public offeringToday, Anthropic, PBC filed a registration statement on Form S-1 with t",
     "url": "https://www.anthropic.com/news/s1-sec",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1413,7 +1548,7 @@
     "title": "Donating Agent Skills to the Agentic AI FoundationWe’re donating Agent Skills, the open standard that gives AI agents specialized knowledge ",
     "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1422,7 +1557,7 @@
     "title": "Open call for guest investigators in the life sciencesToday, we’re inviting members of the life sciences community to apply to work with us ",
     "url": "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1431,7 +1566,7 @@
     "title": "Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit TrustDr. Christopher Stubbs, an experimental physicist and former Dean of S",
     "url": "https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1440,7 +1575,7 @@
     "title": "Investing in the public benefitWe’re committing a portion of Anthropic’s shares to the Anthropic Public Benefit Fund, a new entity with a st",
     "url": "https://www.anthropic.com/news/public-benefit-fund",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1449,7 +1584,7 @@
     "title": "An update on independent evaluatorsTo evaluate the safety of our systems, Anthropic is giving employee-like access to a team from METR, a no",
     "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1458,7 +1593,7 @@
     "title": "Preparing for the 2026 US midtermsEarlier this year, we shared an update on our election safeguards. Here, we outline how we’ve continued to",
     "url": "https://www.anthropic.com/news/2026-us-midterms",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1467,7 +1602,7 @@
     "title": "Anthropic opens Singapore office and signs MOU with the Government of SingaporeAnthropic has opened an office in Singapore and signed an MOU",
     "url": "https://www.anthropic.com/news/singapore-office-opening",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1476,7 +1611,7 @@
     "title": "Strengthening our defenses against distillation attacksIllicit distillation allows model developers to copy frontier AI capabilities without",
     "url": "https://www.anthropic.com/news/distillation-defenses",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1485,7 +1620,7 @@
     "title": "Introducing the Anthropic Cyber MissionWe’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone ",
     "url": "https://www.anthropic.com/news/anthropic-cyber-mission",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1494,7 +1629,7 @@
     "title": "2026 Usage Policy updateWe’re publishing a new version of our Usage Policy. In this post, we summarize the changes we’ve made.PolicyOct 8, 2",
     "url": "https://www.anthropic.com/news/2026-usage-policy-update",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1503,7 +1638,7 @@
     "title": "Building on our commitment to American scientific discoveryAnthropic is committing $150 million over three years to the Genesis Mission, a f",
     "url": "https://www.anthropic.com/news/genesis-mission-commitment",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1512,7 +1647,7 @@
     "title": "Expanding the Cyber Verification ProgramWe’re launching a new, expanded version of our Cyber Verification Program, which makes advanced cybe",
     "url": "https://www.anthropic.com/news/cyber-verification-program",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1521,7 +1656,7 @@
     "title": "Anthropic invests $100 million to train 10,000 engineers and tackle the enterprise AI talent gapAnthropic is investing $100 million in Claud",
     "url": "https://www.anthropic.com/news/claude-frontier-academy",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1530,8 +1665,35 @@
     "title": "Barclays scales Claude to upgrade operations and improve client experience Barclays, the British universal bank, is expanding its strategic ",
     "url": "https://www.anthropic.com/news/barclays-scales-claude",
     "summary": "",
-    "published": "2026-12-01T00:31:06.060580+00:00",
+    "published": "2026-12-02T00:31:01.964678+00:00",
     "source": "Anthropic News",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "v1.4.286",
+    "url": "https://github.com/stablyai/orca/releases/tag/v1.4.286",
+    "summary": "Fixed workspace sidebar shifting on hover, smarter bots &amp; mobile polish ✨ This release builds on v1.4.285 with a fix for the workspace sidebar shifting on hover, clearer group chat bot controls, smoother mobile messaging, and localization fixes across connectors and agent tools. 🗂️ Fixed workspace sidebar shifting on hover: Kept the worktree sidebar scrollbar visible when overflowing with a thin rounded thumb, stopping rows from shifting when hovering over the sidebar. 🤖 Better bot routing &",
+    "published": "2026-12-01T22:41:22+00:00",
+    "source": "Orca",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "v1.4.285",
+    "url": "https://github.com/stablyai/orca/releases/tag/v1.4.285",
+    "summary": "Native file watcher, MCP support &amp; bot workflow polish ✨ This release builds on v1.4.284 with a native Rust file watcher turned on by default, MCP server support across Orca, faster chat switching, and improvements across bots, browser tabs, and mobile. ⚡ Native Rust file watcher by default: Orca now uses the native orca-sidecar file watcher across platforms for lower overhead and smoother watch recovery. 🧠 MCP servers &amp; shared Codex persistence: Add MCP servers directly in Orca, keep sh",
+    "published": "2026-12-01T11:43:49+00:00",
+    "source": "Orca",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "Orca Mobile Android android-v0.0.73",
+    "url": "https://github.com/stablyai/orca/releases/tag/android-v0.0.73",
+    "summary": "Thank you so much for using Orca and for your continued support! ❤️ The short version 0.0.73 builds on 0.0.72. For the big picture, read the 0.0.72 notes. This release adds: A redesigned phone app: Every list, bar, sheet and chat now uses one set of text sizes, spacing and motion. Agent questions and approvals share one answer card, and the terminal uses the chat composer's input. Faster: Terminal output, chat, the remote browser and encrypted connections are faster, and hidden screens do less w",
+    "published": "2026-12-01T13:28:01+00:00",
+    "source": "Orca",
     "source_cat": "AI-官方",
     "extra": {}
   },
@@ -1572,11 +1734,11 @@
     "extra": {}
   },
   {
-    "title": "v1.4.281",
-    "url": "https://github.com/stablyai/orca/releases/tag/v1.4.281",
-    "summary": "Even better agy support, app rail polish &amp; Phone app improvements ✨ 🚀 Even better agy support. Chats and terminals use the agy account you picked, even if an older version restores a previous sign-in. 🧭 UI polish across the app rail. Artifacts, Automations, Skills, Tasks and Plugins share a consistent page style. Turn on the app rail in Settings → Experimental → App Rail. 📱 Phone app improvements. Session tabs move into a sidebar, the browser gets a bottom bar, and pairing takes one tap. Ter",
-    "published": "2026-11-28T09:15:27+00:00",
-    "source": "Orca",
+    "title": "v2.1.334",
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+    "summary": "What's changed Added a search box to /model when the list has more than 25 models, matching names and model IDs; press ↓ for s and number keys (#99239) (#107237) Windows: Added /desktop and claude --desktop on Arm computers Added an Auto-compact window row to /config to see and change the size that /autocompact sets Self-hosted runner: Added --health-host 127.0.0.1 to the orchestrator, for its health and metrics pages Added placement: \"full\" and Client autoFocus so a mod's pane can fill the term",
+    "published": "2026-12-01T22:12:28+00:00",
+    "source": "Claude Code",
     "source_cat": "AI-官方",
     "extra": {}
   },
@@ -1590,19 +1752,73 @@
     "extra": {}
   },
   {
-    "title": "rust-v0.174.0-alpha.12",
-    "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.12",
-    "summary": "Release 0.174.0-alpha.12",
-    "published": "2026-12-01T00:32:26+00:00",
+    "title": "0.174.0-alpha.17",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.17",
+    "summary": "Release 0.174.0-alpha.17",
+    "published": "2026-12-01T22:06:34+00:00",
     "source": "Codex CLI",
     "source_cat": "AI-官方",
     "extra": {}
   },
   {
-    "title": "rust-v0.174.0-alpha.11",
+    "title": "0.174.0-alpha.16",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.16",
+    "summary": "Release 0.174.0-alpha.16",
+    "published": "2026-12-01T19:35:19+00:00",
+    "source": "Codex CLI",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "0.174.0-alpha.15",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.15",
+    "summary": "Release 0.174.0-alpha.15",
+    "published": "2026-12-01T17:28:43+00:00",
+    "source": "Codex CLI",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "0.174.0-alpha.14",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.14",
+    "summary": "Release 0.174.0-alpha.14",
+    "published": "2026-12-01T08:14:24+00:00",
+    "source": "Codex CLI",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "0.174.0-alpha.13",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.13",
+    "summary": "Release 0.174.0-alpha.13",
+    "published": "2026-12-01T05:46:36+00:00",
+    "source": "Codex CLI",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "0.174.0-alpha.12",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.12",
+    "summary": "Release 0.174.0-alpha.12",
+    "published": "2026-12-01T03:36:29+00:00",
+    "source": "Codex CLI",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "0.174.0-alpha.11",
     "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0-alpha.11",
     "summary": "Release 0.174.0-alpha.11",
-    "published": "2026-12-01T00:15:46+00:00",
+    "published": "2026-12-01T01:27:01+00:00",
+    "source": "Codex CLI",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "0.173.0-alpha.4.1",
+    "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0-alpha.4.1",
+    "summary": "Release 0.173.0-alpha.4.1",
+    "published": "2026-12-01T16:49:34+00:00",
     "source": "Codex CLI",
     "source_cat": "AI-官方",
     "extra": {}
@@ -1622,6 +1838,24 @@
     "summary": "Highlights Automations in Desktop: Open Automations from the sidebar or Home to view scheduled and event-driven automations across your servers, see which session each one wakes, and pause, resume, or delete them. (#66393, #66899) 11 New Themes and Contrast Calibration: Desktop adds Modus, Alabaster, VS Code, Cyberdream, Poimandres, Oxocarbon, Sakura, Espresso, Witch Hazel, E-Ink, and Dune, and calibrates all 35 existing non-default themes for WCAG 2.2 contrast. (#66521, #66528, #66531) OpenMono",
     "published": "2026-11-29T19:38:33+00:00",
     "source": "OpenCode",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "Release v0.73.0-nightly.20261201.g60f8082b1",
+    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0-nightly.20261201.g60f8082b1",
+    "summary": "Full Changelog: v0.73.0-nightly.20261130.g60f8082b1...v0.73.0-nightly.20261201.g60f8082b1",
+    "published": "2026-12-01T01:36:53+00:00",
+    "source": "Gemini CLI",
+    "source_cat": "AI-官方",
+    "extra": {}
+  },
+  {
+    "title": "Release v0.72.0-preview.1",
+    "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0-preview.1",
+    "summary": "What's Changed fix(patch): cherry-pick 14459de to release/v0.72.0-preview.0-pr-30390 to patch version v0.72.0-preview.0 and create version 0.72.0-preview.1 by @gemini-cli-robot in #30565 Full Changelog: v0.72.0-preview.0...v0.72.0-preview.1",
+    "published": "2026-12-01T20:12:13+00:00",
+    "source": "Gemini CLI",
     "source_cat": "AI-官方",
     "extra": {}
   },
@@ -1757,15 +1991,6 @@
     "summary": "Go SDK v0.8.4",
     "published": "2026-11-30T14:19:03+00:00",
     "source": "microsandbox",
-    "source_cat": "AI-官方",
-    "extra": {}
-  },
-  {
-    "title": "gVisor 20261123.2",
-    "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261123.2",
-    "summary": "gVisor release 20261123.2 Binaries are also available from the apt repository and the release bucket; see Installation. Changes since release-20261123.1 [release/20261123] Cherry-pick from master (#18055) (de7dc4736) Full changelog: release-20261123.1...release-20261123.2",
-    "published": "2026-11-28T23:22:15+00:00",
-    "source": "gVisor",
     "source_cat": "AI-官方",
     "extra": {}
   }
