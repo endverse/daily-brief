@@ -1,33 +1,33 @@
 {
- "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：2026 年 12 月 2 日 · 星期三(如 2026年09月19日 · 星期六)、072(如 001)、/Users/endverse/daily_brief_cover.png(封面绝对路径)、1. **亚马逊开源 1.1T 参数 MoE 模型 Ergo：55B 激活、1M 上下文，Bedrock 上 400 token/s、$1/$3**\nAmazon Frontier Model Research 发布 Ergo，总参 1.1 万亿、每 token 激活 55B，256 个路由专家每 token 取 8 个加 1 个共享专家，1M token 上下文、128K 最长输出，以 Amazon Ergo Open-Weights License 开放权重，MXFP4 版本下载 626GB。官方基准 DeepSWE 74.2、FrontierSWE v2 31.5、Terminal-Bench 4.0 46.2、内部 FMR-Bench AI SWE 65.4，在自建 holdback 评测（零售到芯片设计的真实 Amazon 业务问题）上排所有开源权重模型第一，且评测数据未进训练。Bedrock 上 400+ 输出 token/s，价格 $1/百万输入、$0.03/百万缓存输入、$3/百万输出；Turbo 模式可到 2200 token/s，目前限量预览、定价未公布。SGLang 与 vLLM 第一天即支持，跑在 AWS Nitro 上并提供零数据留存。\n\n2. **Uber 合同修订智能体：审查时间降 20%、决策准确率 91%，关键是把「律师历史决策」而非规则库喂给 RAG**\nUber 法务的合同修订 agent 集成在 Word 里，识别外部合作方的修改、判断意图、与法律政策比对，给出接受/拒绝/改写建议并附理由，平均合同审查时间缩短 20% 以上，AI 建议准确率 91%，最终仍由律师批准。第一代 2024 年初开发、2025 年试点，最初只从法律操作手册做 RAG，在语义检索准确率、谈判语气、以及示例未覆盖的场景上表现差；改法是加一层反馈闭环，记录律师的决策、推理过程与最终改后文本，让检索对象从「条款文本」变成「同类条款过去怎么处理」。运行时先用相似度+元数据把数千条历史交互压到约 20 个候选，再用第二个模型做相关性过滤，按可配置的 365 天半衰期做指数衰减加权，兼顾旧例与近期决策。(🔥今日重点：有序号加粗小标题+摘要,整块)、🧠 **模型与研究** — Claude 内部研究版连发 4 篇格密码论文\n🧩 **Agent & Skill** — 微软亚研杨一帆\n🧭 **Agent 工具链** — Claude Code v2.1.334\n🏖️ **沙箱与运行时** — CNCF Sandbox 新项目 OpenShell\n🛠️ **AI 工程落地** — 中能拾贝刘勇\n📊 **产品与商业** — OpenAI 与 AWS 在 re:Invent 扩大合作\n💡 **观点与好文** — Simon Willison 再上 Lenny 播客\n🤖 **🤖☸️ K8s × AI** — 微软 Ignite 2026\n☸️ **云原生周边** — GKE 网络诊断进预览(📌今日看点：各板块 emoji+加粗标签+一句,整块)、共2条重点 + 13条精选（9个板块）+ 6条快讯 · 数据源覆盖72小时(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、https://endverse.github.io/daily-brief/2026/2026-12-02.html(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
- "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
- "header": {
-  "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026 年 12 月 2 日 · 星期三 · 第072期",
-  "template": "indigo",
-  "icon": "myai_colorful"
- },
- "cover_image": "/Users/endverse/daily_brief_cover.png",
- "blocks": [
-  {
-   "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **亚马逊开源 1.1T 参数 MoE 模型 Ergo：55B 激活、1M 上下文，Bedrock 上 400 token/s、$1/$3**\nAmazon Frontier Model Research 发布 Ergo，总参 1.1 万亿、每 token 激活 55B，256 个路由专家每 token 取 8 个加 1 个共享专家，1M token 上下文、128K 最长输出，以 Amazon Ergo Open-Weights License 开放权重，MXFP4 版本下载 626GB。官方基准 DeepSWE 74.2、FrontierSWE v2 31.5、Terminal-Bench 4.0 46.2、内部 FMR-Bench AI SWE 65.4，在自建 holdback 评测（零售到芯片设计的真实 Amazon 业务问题）上排所有开源权重模型第一，且评测数据未进训练。Bedrock 上 400+ 输出 token/s，价格 $1/百万输入、$0.03/百万缓存输入、$3/百万输出；Turbo 模式可到 2200 token/s，目前限量预览、定价未公布。SGLang 与 vLLM 第一天即支持，跑在 AWS Nitro 上并提供零数据留存。\n\n2. **Uber 合同修订智能体：审查时间降 20%、决策准确率 91%，关键是把「律师历史决策」而非规则库喂给 RAG**\nUber 法务的合同修订 agent 集成在 Word 里，识别外部合作方的修改、判断意图、与法律政策比对，给出接受/拒绝/改写建议并附理由，平均合同审查时间缩短 20% 以上，AI 建议准确率 91%，最终仍由律师批准。第一代 2024 年初开发、2025 年试点，最初只从法律操作手册做 RAG，在语义检索准确率、谈判语气、以及示例未覆盖的场景上表现差；改法是加一层反馈闭环，记录律师的决策、推理过程与最终改后文本，让检索对象从「条款文本」变成「同类条款过去怎么处理」。运行时先用相似度+元数据把数千条历史交互压到约 20 个候选，再用第二个模型做相关性过滤，按可配置的 365 天半衰期做指数衰减加权，兼顾旧例与近期决策。"
+  "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：{date}(如 2026年09月19日 · 星期六)、{issue}(如 001)、{cover}(封面绝对路径)、{highlights}(🔥今日重点：有序号加粗小标题+摘要,整块)、{glance}(📌今日看点：各板块 emoji+加粗标签+一句,整块)、{count_line}(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、{page_url}(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
+  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
+  "header": {
+    "title": "📰 AI & 基础设施早报",
+    "subtitle": "2026 年 12 月 5 日 · 星期六 · 第073期",
+    "template": "indigo",
+    "icon": "myai_colorful"
   },
-  {
-   "type": "hr"
+  "cover_image": "/Users/endverse/daily_brief_cover.png",
+  "blocks": [
+    {
+      "type": "markdown",
+      "content": "**🔥 今日重点**\n\n1. **openJiuwen 企业版：多副本 agent 运行时 + 资源池化，邮储银行生产大范围上线**\nopenJiuwen 把单机版 JiuwenSwarm 的企业形态改成「共享资源池 + 按需分配」：新增 agent-runtime 运行时服务，向下统一调度集群物理资源，向上支撑多智能体协作，多租户按副本隔离，并落地高可用多副本、灰度配置与全链路审计。\n\n2. **Agent Sandbox v1.0.13：Sandbox 状态条件持久化，WarmPool 抢占与路由鉴权收口**\nkubernetes-sigs/agent-sandbox 发布 v1.0.13，把 Sandbox 的 PodScheduled 与 Finished 两个 condition 改成持久化：没有 Pod 时不再删掉条件，而是报 status=False/reason=PodAbsent，过期报 SandboxExpired；Finished 一旦置位就不再移除，挂起期间也保留，因此 SandboxClaim 的 ttlSecondsAfterFinished 会在挂起期间继续倒计时、可能把已完成的 Sandbox 连同 PVC 删掉。"
+    },
+    {
+      "type": "hr"
+    },
+    {
+      "type": "markdown",
+      "content": "**📌 今日看点**\n\n🧠 **模型与研究**：MedGemma 2 转正，Gemma 4 基座支持工具调用\n🧩 **Agent & Skill**：EvoMap 用「经验基因」让 35 万 agent 共享失败记录\n🧭 **Agent 工具链**：Claude Code 可装 git 插件，OpenCode 修 MCP 断连\n🏖️ **沙箱与运行时**：CRI-O 停用容器级 restore，检查点信任边界收口\n🛠️ **AI 工程落地**：Sierra 复用 Codex harness，一周跑通内部平台\n📊 **产品与商业**：Lambda 支持 GPU，单环境 48 并发共享模型\n💡 **观点与好文**：前 OpenAI 研究员谈两家架构与后训练真相\n🛡️ **安全与治理**：九家厂商联名支持 NIST PQC 迁移\n🤖☸️ **K8s × AI**：GKE 用 Lustre 共享 KV cache，TCO 降 50%\n☸️ **K8s 核心技术**：GKE 5000 节点自助扩容；Istio 修两枚 High CVE\n🌐 **云原生周边**：OTel 多副本重复写计数器的生产修法"
+    },
+    {
+      "type": "grey",
+      "content": "共 2 条重点 + 11 个板块 19 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
+    }
+  ],
+  "button": {
+    "text": "📖 阅读今日早报全文",
+    "url": "https://endverse.github.io/daily-brief/2026/2026-12-05.html"
   },
-  {
-   "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧠 **模型与研究** — Claude 内部研究版连发 4 篇格密码论文\n🧩 **Agent & Skill** — 微软亚研杨一帆\n🧭 **Agent 工具链** — Claude Code v2.1.334\n🏖️ **沙箱与运行时** — CNCF Sandbox 新项目 OpenShell\n🛠️ **AI 工程落地** — 中能拾贝刘勇\n📊 **产品与商业** — OpenAI 与 AWS 在 re:Invent 扩大合作\n💡 **观点与好文** — Simon Willison 再上 Lenny 播客\n🤖 **🤖☸️ K8s × AI** — 微软 Ignite 2026\n☸️ **云原生周边** — GKE 网络诊断进预览"
-  },
-  {
-   "type": "grey",
-   "content": "共2条重点 + 13条精选（9个板块）+ 6条快讯 · 数据源覆盖72小时"
-  }
- ],
- "button": {
-  "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-02.html"
- },
- "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
+  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
