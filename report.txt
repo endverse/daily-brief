@@ -1,28 +1,28 @@
 ======================================================================
-处理报告  (原始 240 条)
+处理报告  (原始 221 条)
 ======================================================================
 
-① 过滤: 保留 196 条, 过滤掉 44 条
+① 过滤: 保留 188 条, 过滤掉 33 条
    过滤掉的样例(非AI相关):
      ✗ [GitHub Trending] bitcoin/bitcoin
-     ✗ [GitHub Trending] thesysdev/openui
-     ✗ [GitHub Trending] andrewyng/openworker
-     ✗ [GitHub Trending] Universidade-Livre/ciencia-da-computacao
-     ✗ [GitHub Trending] ravindu644/Droidspaces-OSS
      ✗ [GitHub Trending] cursor/plugins
-     ✗ [GitHub 升星repo] RX-003/g1-multiline-research
+     ✗ [GitHub Trending] thesysdev/openui
+     ✗ [GitHub Trending] figma/mcp-server-guide
+     ✗ [GitHub Trending] ArnasDon/wacrm
+     ✗ [GitHub 升星repo] gamingwithhomie/larp
+     ✗ [GitHub 升星repo] GTA-Vl-Port-PC/.github
      ✗ [GitHub 升星repo] DimitriFourny/vibeOS
 
-② 去重: 196 → 165 条 (同批合并 3, 跨天历史去重 28)
+② 去重: 188 → 161 条 (同批合并 4, 跨天历史去重 23)
    跨天去重(此前已发过，跳过):
      ⏭️  [GitHub Trending] ChromeDevTools/chrome-devtools-mcp
+     ⏭️  [Orca] v1.4.291
      ⏭️  [Orca] v1.4.290
      ⏭️  [Orca] v1.4.289
      ⏭️  [Orca] v1.4.288
-     ⏭️  [Orca] v1.4.287
      ⏭️  [Claude Code] v2.1.337
      ⏭️  [Claude Code] v2.1.336
-     ⏭️  [Claude Code] v2.1.335
+     ⏭️  [Codex CLI] rust-v0.176.0-alpha.22
    跨源合并的事件:
      ⇉ Diffusion-Based View Synthesis Revisited  ← ['HuggingFace Papers', 'arXiv cs.AI']
      ⇉ LiteCa: Memory-Efficient Feature Caching  ← ['HuggingFace Papers', 'arXiv cs.AI']
@@ -30,19 +30,18 @@
 
 ③ 分类分布:
    【AI 板块】
-     - 模型与研究: 105 条 (含🔧开源 1)
-     - Agent 工具链: 7 条 (含🔧开源 3)
-     - AI 工程落地: 15 条 (含🔧开源 3)
-     - Agent & Skill: 17 条 (含🔧开源 7)
-     - 产品与商业: 5 条
-     - 安全与治理: 7 条
+     - 模型与研究: 108 条 (含🔧开源 5)
+     - Agent 工具链: 9 条 (含🔧开源 4)
+     - AI 工程落地: 13 条 (含🔧开源 4)
+     - Agent & Skill: 17 条 (含🔧开源 5)
+     - 安全与治理: 3 条
      - 观点与好文: 1 条
      - 沙箱与运行时: 1 条
+     - 产品与商业: 4 条
      - 平台政策与风控: 1 条
    【基础设施】
      - K8s 核心: 3 条
-     - 云原生周边: 1 条
-     - K8s × AI: 2 条
+     - K8s × AI: 1 条
 
 ④ 🔥今日重点 (阈值≥13, 最多2条): 选中 2 条
      🔥 [19分] Anthropic launches roadshow for proposed initial public
