@@ -3,7 +3,7 @@
   "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
   "header": {
     "title": "📰 AI & 基础设施早报",
-    "subtitle": "2026 年 12 月 5 日 · 星期六 · 第073期",
+    "subtitle": "2026 年 12 月 6 日 · 星期日 · 第074期",
     "template": "indigo",
     "icon": "myai_colorful"
   },
@@ -11,23 +11,23 @@
   "blocks": [
     {
       "type": "markdown",
-      "content": "**🔥 今日重点**\n\n1. **openJiuwen 企业版：多副本 agent 运行时 + 资源池化，邮储银行生产大范围上线**\nopenJiuwen 把单机版 JiuwenSwarm 的企业形态改成「共享资源池 + 按需分配」：新增 agent-runtime 运行时服务，向下统一调度集群物理资源，向上支撑多智能体协作，多租户按副本隔离，并落地高可用多副本、灰度配置与全链路审计。\n\n2. **Agent Sandbox v1.0.13：Sandbox 状态条件持久化，WarmPool 抢占与路由鉴权收口**\nkubernetes-sigs/agent-sandbox 发布 v1.0.13，把 Sandbox 的 PodScheduled 与 Finished 两个 condition 改成持久化：没有 Pod 时不再删掉条件，而是报 status=False/reason=PodAbsent，过期报 SandboxExpired；Finished 一旦置位就不再移除，挂起期间也保留，因此 SandboxClaim 的 ttlSecondsAfterFinished 会在挂起期间继续倒计时、可能把已完成的 Sandbox 连同 PVC 删掉。"
+      "content": "**🔥 今日重点**\n\n1. **Google 发布 Agent Compute Engine：把凭据留在沙箱外，空闲微虚拟机挂起等唤醒**\n谷歌发布托管服务 Agent Compute Engine（ACE），在隔离微虚拟机里运行 AI agent，并带检查点能力可挂起、恢复执行环境。\n\n2. **OpenAI 12 月起把 ChatGPT 与 Codex 的额度合并成一份 token 配额**\nOpenAI 帮助中心文档（3 天前更新）确认：从 12 月起，Plus、Pro、Business 套餐的用量额度在 ChatGPT 与 Codex 之间共用，计量单位从「消息条数」改成 token。"
     },
     {
       "type": "hr"
     },
     {
       "type": "markdown",
-      "content": "**📌 今日看点**\n\n🧠 **模型与研究**：MedGemma 2 转正，Gemma 4 基座支持工具调用\n🧩 **Agent & Skill**：EvoMap 用「经验基因」让 35 万 agent 共享失败记录\n🧭 **Agent 工具链**：Claude Code 可装 git 插件，OpenCode 修 MCP 断连\n🏖️ **沙箱与运行时**：CRI-O 停用容器级 restore，检查点信任边界收口\n🛠️ **AI 工程落地**：Sierra 复用 Codex harness，一周跑通内部平台\n📊 **产品与商业**：Lambda 支持 GPU，单环境 48 并发共享模型\n💡 **观点与好文**：前 OpenAI 研究员谈两家架构与后训练真相\n🛡️ **安全与治理**：九家厂商联名支持 NIST PQC 迁移\n🤖☸️ **K8s × AI**：GKE 用 Lustre 共享 KV cache，TCO 降 50%\n☸️ **K8s 核心技术**：GKE 5000 节点自助扩容；Istio 修两枚 High CVE\n🌐 **云原生周边**：OTel 多副本重复写计数器的生产修法"
+      "content": "**📌 今日看点**\n\n🧠 **模型与研究**：Qwen4-35B-A3B 与 Amazon Ergo 当天进 vLLM\n🧩 **Agent & Skill**：Datasette Agent 给 SQLite 加分析助手\n🧭 **Agent 工具链**：Claude Code 336、Orca 自动换号、opencode 改 hook\n🏖️ **沙箱与运行时**：microsandbox 开出 0.9 候选线，无 release 说明\n🛠️ **AI 工程落地**：金融 SAR 多 agent 与杭擎具身智能复盘\n📜 **平台政策与风控**：ChatGPT 与 Codex 12 月起合并 token 额度\n🛡️ **安全与治理**：Claude Code 把密钥写进 settings.local\n🤖☸️ **K8s × AI**：Kueue 0.20.9 修 DRA 评估与 fairshare 抢占\n☸️ **K8s 核心技术**：Istio 1.31.5 修 CVSS 8.6；Cilium 1.21-pre.5"
     },
     {
       "type": "grey",
-      "content": "共 2 条重点 + 11 个板块 19 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
+      "content": "共 2 条重点 + 9 个板块 16 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
     }
   ],
   "button": {
     "text": "📖 阅读今日早报全文",
-    "url": "https://endverse.github.io/daily-brief/2026/2026-12-05.html"
+    "url": "https://endverse.github.io/daily-brief/2026/2026-12-06.html"
   },
   "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
