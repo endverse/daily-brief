@@ -3,7 +3,7 @@
   "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
   "header": {
     "title": "📰 AI & 基础设施早报",
-    "subtitle": "2026 年 12 月 6 日 · 星期日 · 第074期",
+    "subtitle": "2026 年 12 月 7 日 · 星期一 · 第075期",
     "template": "indigo",
     "icon": "myai_colorful"
   },
@@ -11,23 +11,23 @@
   "blocks": [
     {
       "type": "markdown",
-      "content": "**🔥 今日重点**\n\n1. **Google 发布 Agent Compute Engine：把凭据留在沙箱外，空闲微虚拟机挂起等唤醒**\n谷歌发布托管服务 Agent Compute Engine（ACE），在隔离微虚拟机里运行 AI agent，并带检查点能力可挂起、恢复执行环境。\n\n2. **OpenAI 12 月起把 ChatGPT 与 Codex 的额度合并成一份 token 配额**\nOpenAI 帮助中心文档（3 天前更新）确认：从 12 月起，Plus、Pro、Business 套餐的用量额度在 ChatGPT 与 Codex 之间共用，计量单位从「消息条数」改成 token。"
+      "content": "**🔥 今日重点**\n\n1. **MSRA 的 Freehand 把 Agent 脚手架拆到只剩一个 bash：同模型下分数高 5.1%，单任务成本砍 49%**\n静态前缀只要约 0.35K token、只给一个 bash 工具和一份模型可自编辑的记忆；三个前沿模型、五个基准、11 组对比下来，平均比 Codex / Claude Code / Gemini CLI 的官方 harness 高 5.1% 分，单任务成本从 7.34 降到 3.73，同机复测还快 17%~62%。消融显示增益来自「卸掉写死的工作流提示与专用工具」。项目 MIT、已上 PyPI，但无内置沙箱与审批。\n\n2. **Claude Code 加「代码模式」：模型改写成 JavaScript 编排工具调用，大任务 token 少 37%、成本低 19%**\n模型不再逐次调用 Bash/Read/Edit，而是写一段 JavaScript 并行编排内置工具，只回传需要的输出；需 v2.1.323+ 与环境变量开启，支持范围排除 -p、Agent SDK、VS Code、桌面端、Bedrock 与网关。实测上下文减 20%~25%、大任务 token 减 37%、成本降 19% 但不更快。注意权限语义变了：自动模式下钩子只审整段脚本，且看不到运行时算出的值。"
     },
     {
       "type": "hr"
     },
     {
       "type": "markdown",
-      "content": "**📌 今日看点**\n\n🧠 **模型与研究**：Qwen4-35B-A3B 与 Amazon Ergo 当天进 vLLM\n🧩 **Agent & Skill**：Datasette Agent 给 SQLite 加分析助手\n🧭 **Agent 工具链**：Claude Code 336、Orca 自动换号、opencode 改 hook\n🏖️ **沙箱与运行时**：microsandbox 开出 0.9 候选线，无 release 说明\n🛠️ **AI 工程落地**：金融 SAR 多 agent 与杭擎具身智能复盘\n📜 **平台政策与风控**：ChatGPT 与 Codex 12 月起合并 token 额度\n🛡️ **安全与治理**：Claude Code 把密钥写进 settings.local\n🤖☸️ **K8s × AI**：Kueue 0.20.9 修 DRA 评估与 fairshare 抢占\n☸️ **K8s 核心技术**：Istio 1.31.5 修 CVSS 8.6；Cilium 1.21-pre.5"
+      "content": "**📌 今日看点**\n\n🧠 **模型与研究**：Anthropic 公开 loss 曲线；面壁 15B 端侧拿奥数金牌\n🧩 **Agent & Skill**：agent 记忆的苦涩教训：少写规则，多留原始轨迹\n🧭 **Agent 工具链**：Orca 292 多仓库当单项目，Gemini CLI 回归\n🏖️ **沙箱与运行时**：OpenSandbox 暂停快 46%，流式输出不再撑爆沙箱\n🛠️ **AI 工程落地**：Vercel Board 让多 agent 共享任务租约\n💡 **观点与好文**：本地模型已够用；LLM 界面的十几种坏味道\n🛡️ **安全与治理**：MCP servers 一次修 32 个公告，5 个 critical\n🤖☸️ **K8s × AI**：LWS 1.1 灰度与 ComputeDomains；KAI 加 NUMA\n☸️ **K8s 核心技术**：containerd 2.3.8 修拉取误杀与 push 挂死"
     },
     {
       "type": "grey",
-      "content": "共 2 条重点 + 9 个板块 16 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
+      "content": "共 2 条重点 + 9 个板块 15 条精选 + 3 条快讯 · 数据源覆盖 72 小时"
     }
   ],
   "button": {
     "text": "📖 阅读今日早报全文",
-    "url": "https://endverse.github.io/daily-brief/2026/2026-12-06.html"
+    "url": "https://endverse.github.io/daily-brief/2026/2026-12-07.html"
   },
   "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
