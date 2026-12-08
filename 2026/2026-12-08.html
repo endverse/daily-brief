@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI &amp; 基础设施早报 · 2026 年 12 月 8 日 · 星期二</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15130f; --paper:#e9e2d6; --red:#d7382f; --sub:#6d6459;
+    --line:#c9bfae; --card:#f3eee3; --tagbg:#e4dccc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{background:#d8cfbe}
+  body{color:var(--ink);font-family:"Noto Serif SC","Songti SC",SimSun,serif;
+    line-height:1.8;font-size:16px;
+    background:radial-gradient(circle at 30% 12%, rgba(255,255,255,.28), transparent 30%),
+      linear-gradient(135deg, rgba(21,19,15,.035) 0 1px, transparent 1px 8px),var(--paper);
+    padding:0 0 70px;}
+  .paper{max-width:680px;margin:0 auto;
+    background:radial-gradient(circle at 70% 8%, rgba(255,255,255,.22), transparent 34%),var(--paper);
+    box-shadow:0 0 40px rgba(21,19,15,.12);min-height:100vh}
+  .masthead{padding:30px 28px 22px;border-bottom:3px double var(--ink)}
+  .brandbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .issue-badge{background:var(--red);color:#fff;padding:3px 10px;font-weight:700;
+    letter-spacing:1px;border-radius:2px}
+  .title{font-size:46px;font-weight:900;letter-spacing:3px;line-height:1.15;margin:14px 0 6px;text-align:center}
+  .title .amp{color:var(--red)}
+  .dateline{text-align:center;font-size:13px;letter-spacing:4px;color:var(--sub);
+    display:flex;align-items:center;justify-content:center;gap:12px}
+  .dateline::before,.dateline::after{content:"";height:1px;width:40px;background:var(--line)}
+  .hint{text-align:center;font-size:12px;color:var(--sub);padding:12px 28px 0;letter-spacing:1px}
+  .hint b{color:var(--red)}
+  .lead{padding:20px 28px;font-size:15px;color:#3a352d;border-bottom:1px dashed var(--line);position:relative}
+  .lead .q{font-size:52px;color:var(--red);font-weight:900;line-height:0;
+    position:relative;top:14px;margin-right:4px;font-family:Georgia,serif}
+  .hot{padding:24px 28px;border-bottom:1px dashed var(--line);
+    background:linear-gradient(180deg,rgba(215,56,47,.05),transparent)}
+  .hot-kicker{display:inline-block;background:var(--ink);color:var(--paper);
+    font-size:12px;letter-spacing:3px;padding:4px 12px;font-weight:700;margin-bottom:14px}
+  .hot h2{font-size:26px;font-weight:900;line-height:1.35;margin-bottom:10px}
+  .hot h2 a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--red)}
+  .hot p{font-size:15px;color:#3a352d;margin-bottom:8px}
+  .hot .note{font-size:14px;color:var(--sub);border-left:3px solid var(--red);padding-left:12px;margin-top:10px}
+  .section{padding:22px 28px 6px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .sec-emoji{font-size:20px}
+  .sec-title{font-size:21px;font-weight:900;letter-spacing:1px}
+  .sec-en{margin-left:auto;font-size:11px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .board-label{text-align:center;font-size:13px;letter-spacing:6px;color:var(--red);
+    font-weight:700;padding:26px 0 4px;text-transform:uppercase}
+  .board-label span{border-bottom:2px solid var(--red);padding-bottom:4px}
+  .item{padding:15px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px}
+  .item:last-child{border-bottom:none}
+  .num{font-size:22px;font-weight:900;color:var(--red);line-height:1.2;min-width:30px;font-family:Georgia,serif}
+  .item-body{flex:1;min-width:0}
+  .item h3{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:5px}
+  .item h3 a{color:var(--ink);text-decoration:none}
+  .item h3 a:hover{color:var(--red)}
+  .item p{font-size:14.5px;color:#4a453c;margin-bottom:8px}
+  /* ==== 点击展开：决策导向详情（grid-rows 丝滑动画） ==== */
+  .expand{position:relative;cursor:pointer;border-radius:4px;transition:background .25s ease;padding:2px 6px;margin:0 -6px}
+  .expand:hover{background:rgba(215,56,47,.05)}
+  .expand p{font-size:14.5px;color:#4a453c;margin-bottom:0}
+  .brief-text{overflow:hidden;transition:opacity .3s ease,max-height .4s ease}
+  .detail-wrap{display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease .04s}
+  .detail-wrap>.detail-inner{overflow:hidden;min-height:0}
+  .expand.open .detail-wrap{grid-template-rows:1fr;opacity:1}
+  .expand.open .brief-text{opacity:0;max-height:0;margin:0}
+  .detail-text{font-size:14.5px;padding-top:2px}
+  .dt-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line)}
+  .dt-row:last-child{border-bottom:none}
+  .dt-key{flex-shrink:0;width:88px;font-weight:700;color:var(--red);font-size:13px;letter-spacing:1px}
+  .dt-val{flex:1;font-size:14px;color:#3a352d;line-height:1.7}
+  .toggle{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--red);
+    letter-spacing:1px;font-weight:500;user-select:none;margin-top:6px}
+  .toggle .chev{transition:transform .35s cubic-bezier(.22,.61,.36,1);display:inline-block}
+  .expand.open .toggle .chev{transform:rotate(180deg)}
+  .expand.open .toggle .lbl-more{display:none}
+  .toggle .lbl-less{display:none}
+  .expand.open .toggle .lbl-less{display:inline}
+  .meta{font-size:12px;color:var(--sub);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .tag{background:var(--tagbg);color:#6a5f4d;padding:2px 9px;border-radius:2px;font-size:11px;letter-spacing:1px}
+  .tag.oss{background:#dfe8d8;color:#4a6b3a}
+  .src{color:var(--red);text-decoration:none;font-weight:500}
+  .src::after{content:" ↗";font-size:10px}
+  .flash{padding:20px 28px}
+  .flash-title{font-size:15px;font-weight:900;letter-spacing:2px;margin-bottom:10px;color:var(--sub)}
+  .flash ul{list-style:none}
+  .flash li{font-size:14px;padding:7px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px}
+  .flash li::before{content:"▪";color:var(--red);flex-shrink:0}
+  .flash li a{color:var(--ink);text-decoration:none}
+  .flash li a:hover{color:var(--red);text-decoration:underline}
+  .footer{padding:28px;text-align:center;border-top:3px double var(--ink);margin-top:14px}
+  .footer .logo{font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+  .footer .logo .amp{color:var(--red)}
+  .footer p{font-size:12px;color:var(--sub);letter-spacing:1px;line-height:1.9}
+  @media (max-width:480px){.title{font-size:36px}.hot h2{font-size:22px}
+    .section,.masthead,.lead,.hot,.flash{padding-left:20px;padding-right:20px}.dt-key{width:72px}}
+</style>
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="brandbar"><span>DAILY</span><span class="issue-badge">第 076 期</span></div>
+    <h1 class="title">AI &amp; 基础设施早报</h1>
+    <div class="dateline">2026 年 12 月 8 日 · 星期二</div>
+  </header>
+  <div class="hint">👆 点击任意条目<b>摘要区域</b>，展开「值不值得深入」的三维判断；再次点击收起</div>
+  <div class="lead"><span class="q">“</span>今天的重心落在「谁来决定 agent 的动作」上。Anthropic 把代码评审做成了产品：Claude Ship 的 Code Review 转正，PR Steward 处理失败的 CI 与冲突，Claude Approvals 用仓库里的 approvals.yml 决定谁签几个席位——连 bot 开出的 PR 能否无人批准就合并都写进了配置。工程侧，阿里云/Qoder 的挑战赛把 AI 编码放回真实交付上考：一个团队 AI 生成代码占比过九成，但 21 天的交付里编码加本地验证不到 1% 周期费。运行时侧两条硬数字：vLLM 把 colocated RL 里 sleep 的 GPU 占用从 16,730 MiB 压到 3 MiB，E2B 靠宿主调参把单台 Vera 服务器的加载沙箱从 320 抬到 1,550。K8s 侧 containerd 2.4.3 收紧了默认 AppArmor；平台政策今日无变更。</div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://www.infoq.cn/article/6yQc86C4VHFyKslcfzOg?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">Anthropic 推出 Claude Ship：Code Review 转正，审批策略交给仓库里的 approvals.yml</a></h2>
+    <p>Claude Ship 是一组面向 Claude Team / Enterprise 的 agent：Code Review 已 GA，可审查 PR、核实发现的问题并发布评论，管理员能按仓库选 Quick / Standard / Deep 三档；PR Steward（beta）不批准也不合并，只处理失败的 CI、合并冲突和评审反馈，Anthropic 建议先用 Manual 模式——要有写权限的人在评论里 @claude steward 才会动，也可以在 Claude Code 里跑 /ship 建 PR、评审并处理失败的检查。Claude Approvals（beta）由默认分支上的 .claude/approvals.yml（version: 1）驱动，每条规则写路径匹配、需要几个人工审批席位、以及 Claude 是 approves / comments / blocks；建议先开 mode: observe 只报告裁决结果，只有 GitHub 把该检查设为必需时才拦合并。几个容易被忽略的边界：作者本人可以占一个审批席位，所以 seats: 1 可能等于没人看；seats: 0 可以让机器人开的 PR 无人批准就合并；策略从默认分支读，改这个文件的 PR 仍按已合并的规则裁决。按 token 计费，不支持零数据保留、HIPAA 配置与客户托管密钥。Anthropic 自己把它描述成「更聪明的 CODEOWNERS」。</p>
+    <div class="note">新闻要点：Code Review GA；PR Steward 与 Claude Approvals 仍为 beta；策略文件 .claude/approvals.yml 定义路径 → 席位 + 裁决（approves/comments/blocks），observe 模式只报告；/ship 在 Claude Code 内串起建 PR、评审、修 CI；按 token 计费，无 ZDR/HIPAA/CMK。</div>
+  </div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://www.infoq.cn/article/jKU9MO29OZJRYs9HGfLs?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">阿里云/Qoder「码上有解」：25 支队 20 小时，把 AI 编码放到真实交付上考</a></h2>
+    <p>12 月 2–3 日，阿里云、Qoder 与 InfoQ 合办的开发者挑战赛在「码上 2027」期间举行：REBUILD / DELIVER / RECOVER 三赛道分别考旧资产激活、工程全流程交付、系统自主修复，25 支队伍必须在 20 小时内以 Qoder 为核心工具做出可运行成果。冠军「有点疯狂」改造一个真实的 macOS OTIO 审片播放器：审阅者对某一帧写批注并发送，agent 在同一工程里改时间线，人在播放器内回看核对，「全程不离开播放器」；Qoder 的自动任务每 10 分钟扫一次可认领缺陷，QBot 把需求与缺陷整理成 GitHub Issue 再派给 agent。亚军做 COBOL 老账务系统到 Go 的等价迁移：从原系统抽业务规则、生成候选实现，用自研与开源用例对照，再靠故障注入检验验证机制本身。最值得记的是开幕式上阿里控股研发基础设施负责人许晓斌给的数字：某团队 AI 生成代码占比已超九成，但在一个约 21 天的交付案例里，编码与本地验证耗时不到整体周期的 1%，时间花在联调、审批、灰度观察和合规检查上。</p>
+    <div class="note">新闻要点：3 赛道 25 队 20 小时，Qoder 为核心工具；冠军案例是审片播放器内的 agent 闭环（帧级批注 → 同工程改时间线 → 播放器内复核），并配 10 分钟一轮的缺陷轮询与 QBot 派单；关键数据是「生成代码 &gt;90%，编码+本地验证 &lt;1% 交付周期」。</div>
+  </div>
+  <div class="board-label"><span>🤖 AI 板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧠</span><span class="sec-title">🧠 模型与研究</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://www.qbitai.com/2026/12/515669.html" target="_blank" rel="noopener">InfiX-V1：209B 总参 / 14B 激活、百万美元级预训练，23 项基准平均 80.59</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>InfiX 团队发布 InfiX-V1：209B 总参数、14B 激活参数，预训练成本压到百万美元级——对比一线基座动辄数千万美元；在覆盖语言推理、知识、数学与代码的 23 项中英文基准上平均 80.59 分，官方称直逼总参数量数倍于己的旗舰模型。按单位算力智能产出（IPC）算，2.54 是对比模型最优水平的 8 倍；在上海交大 Benchleaking 报告的泄漏口径下，它的泄漏率是同类最低。创始人杨红霞（原阿里达摩院 M6 负责人）的落点不是「又一个 DeepSeek」，而是让企业能在本地训练、评测、部署并持续更新自己的模型，摆脱对少数 API 的深度依赖。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">209B/14B 的稀疏结构 + 百万美元级预训练 + 23 项基准 80.59、IPC 2.54，走的是「低成本可自建」路线。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">企业想真正拥有模型能力，但自建基座的前期成本把绝大多数公司挡在门外。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">对「能不能本地拥有一套模型能力」这个问题有参考价值，但 80.59 是自家口径的均分、IPC 的定义也由自家给出；要判断值不值得投入，还得看权重是否开放、许可证与推理成本。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.qbitai.com/2026/12/515669.html" target="_blank" rel="noopener">量子位</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="item-body">
+        <h3><a href="https://www.qbitai.com/2026/12/515661.html" target="_blank" rel="noopener">脸谱心智发 LoopBench 回环基准，并给 looped 模型定中文命名：总参数 / 激活 / 回环参数 / 循环次数</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>12 月 6 日，脸谱心智（FaceMind）发布面向回环（looped）架构的公开基准 LoopBench，同步给出中文术语与型号命名规范：把 looped 译作「回环」以区别于沿时间步传隐状态的「循环」，因为前者是把共享参数的 block 沿深度反复施加，参数不变、计算变深。型号写法 35B-A3B-L3B×8 读作总参数 35B、单轮激活 3B、回环参数 3B、循环 8 次，配套口诀「A 是空间上少算，L 是深度上多算，B 只属于参数，× 只属于圈数」。配套的大规模回环 DiT 视频模型 Dragon-1.0 即将发布，官方称部分视频任务已逼近头部闭源模型、全程国产算力训练；另有 Dragon Jev 把回环思想延伸到预测式表征学习。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">给 looped 架构一套可比的公开榜单与可读的型号刻度（总参/激活/回环参数/圈数），让不同 loop 次数的模型能放同一张表比较。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">looped 模型在中文语境里长期被混进「循环神经网络」，参数与算力怎么读没有统一说法，跨模型对比基本靠猜。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">榜单本身是厂商主导，参考价值取决于是否公开评测协议与权重；但命名规范有实用价值——以后看到 B 与 × 能立刻知道是参数还是圈数。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.qbitai.com/2026/12/515661.html" target="_blank" rel="noopener">量子位</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/YMwVAaCbZMqtCQU1Qfez?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">谷歌给 MaxText 加四种上下文并行：TPU 上 1400 万 token，4M 以内 MFU 70%</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>谷歌在开源 JAX 训练框架 MaxText 0.2.4 里集成了四种上下文并行策略：All-Gather、All-to-All（Ulysses）、P2P（Ring Attention）与 A2A+P2P（USP），把序列切到多芯片、只在芯片之间传 KV，而不是每块芯片存整段序列。在 Llama 3.1 8B 与自家 TPU 上实测：TPU 5p 在 400 万 token 以内 MFU 达 70%，5p 与 TPU 7 都支持最长 1400 万 token，600 万以内 MFU 约 50%；P2P 在 TPU 7 上 48.7% MFU、在 5p 上 37.1%。结论很直白：超长上下文首选 P2P（Ring Attention），KV 放得下时 All-Gather 是标准基线；长序列训练先撞的是注意力内存而不是算力。下一步是支持滑动窗口+全局注意力混合、GDN/KDA 这类线性注意力，以及按模型与上下文长度给 TPU 出配置方案。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">四种 context-parallel 实现及各自适用边界，附带 MFU 与最大序列长度的实测数字（14M token、70%/50% MFU）。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">超长上下文训练时激活与 KV 线性增长、注意力平方增长，单卡放不下；只做推理侧优化解决不了训练瓶颈。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">做长上下文训练的平台团队值得读：它给的是「哪个策略在什么长度下划算」的经验规则，而不是又一篇并行综述。前提是有 TPU 或等价互联，GPU 集群上要换等价实现。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.infoq.cn/article/YMwVAaCbZMqtCQU1Qfez?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧩</span><span class="sec-title">🧩 Agent &amp; Skill</span></div>
+    <div class="item">
+      <div class="num">04</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">Milletcode v0.11.0：把 Claude Code 等 CLI agent 收进一个自托管 Web 工作台</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>开源的多 Agent 调度平台 Milletcode 发布 v0.11.0：一个自托管 Web 工作台，把 Claude Code、SmartCode 等 CLI 编码智能体以及本地与远程项目统一接进浏览器，覆盖项目发现、任务下达、实时输出、人工审批、文件管理与结果验收。接入方式是「发现路径」：配一个本地或远程目录，平台扫描其直接子目录，含 README.md 或 .git 的即识别为项目并以卡片展示。作者明确划了边界：这里的「调度」只做 agent、项目、会话与运行环境的统一接入、任务分派和过程管理，不定义自动拆任务、也不管 agent 之间的通信协议，目标是让团队同时用不同 CLI、模型、账号和网关时不被单一工具绑定。它要解决的四个具体痛点：本地与远程项目两套操作方式、长任务只能盯终端、删文件改配置要人工批、对话结束不等于交付完成。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">自托管 Web 面板统一接入多 CLI agent + 本地/远程项目，带实时输出、人工审批闸门、文件浏览与 Git 变更验收。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">团队高频用 agent 后，任务散落在不同终端，跑到一半分不清是在跑、等审批还是已经挂了；验收也没有统一入口。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">适合已经同时用 Claude Code / Codex / 其他 CLI 的团队做「收口」，不必换 agent。门槛是自己运维一个 Web 服务，且 v0.11 仍是早期版本，审批与权限模型要自己核。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">05</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/6yQc86C4VHFyKslcfzOg?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">微软 Foundry 让 agent 从生产流量里自我改进：优化器出候选配置，人批准才上线</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>微软在 Ignite 上给 Microsoft Foundry 加了持续改进闭环：生产洞察把反复出现的故障聚类并给修复方案排序（已 GA），智能体优化器按团队定义的标准评估托管 agent，围绕系统指令、技能、工具描述和模型选择生成候选配置并排序，交开发者审批后部署最优版本。工程文章里有个反直觉结论：负责读失败轨迹、诊断为何得分低的 reflector 模型，对优化结果的影响大于 agent 自身用的模型——换个更强的诊断模型，比在 gpt-4o 与 gpt-4.1-mini 之间切换 agent 更有效。成本方面微软称用模型路由器最多省 65%；调用方式是 azd ai agent eval init / eval run / optimize apply --candidate。海湾航空（Gulf Air）是首批案例：11 月 9 日上线的运营分析应用带一个语音与一个聊天 agent，经 API 与 Postgres MCP server 查数据，上线前生成了约 1 万道候选评估题、每批 100 道跑评测，最后一轮 400 题；官方未公布准确率、延迟或成本改善数字。多个实践者强调的边界：优化器的改动必须经人工批准才进生产，评估与发布分开，并给高风险动作保留小规模黄金数据集。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">把生产追踪、专家标注、评估分数汇进优化器，自动产出系统指令/工具描述/模型选择的候选配置，配 azd 命令行与分阶段发布。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">agent 上线后效果漂移没人管：手工改 prompt 全靠猜，改完也不知道是变好还是变坏。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">思路（诊断模型 &gt; 生成模型、评估与发布分离、黄金集 + 回归集）可以直接搬到自建体系；但整套能力绑定 Foundry 与 Azure 订阅，且优化器、追踪标注等多项目前仍是预览。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.infoq.cn/article/6yQc86C4VHFyKslcfzOg?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧭</span><span class="sec-title">🧭 Agent 工具链</span></div>
+    <div class="item">
+      <div class="num">06</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener">Claude Code v2.1.339：跨账号续聊要先确认，Code Mode 接上 Remote Control 与 /fork</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>v2.1.339 把「账号边界」做成了显式确认：当一个会话要在与开始时不同的账号或组织上继续，终端会先弹窗给三个选择——退出、切换登录、或在副本里继续，并加了「不再询问」和 CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 开关。能力上：Bedrock、Vertex 与 Foundry 的 /model 列表加入 Haiku 5.5；Code Mode 支持 Remote Control、/background 与 /fork，远程控制会话里能看运行中命令的实时输出；Mods 的 $.model.complete / $.model.stream 增加 messages、tools 与 from（从缓存前缀续接对话）。修复项里有几条直接影响账单与工作流：暂停或恢复后的第一条消息偶尔被发两次、并重复计入用量；/btw 之后下一条消息会把整段对话重新计费（改为跟随 promptCacheTtl）；定时任务在恢复/重启后漏跑、或在 */11、*/55 分钟上多跑；混排 CRLF/LF 的文件被逐行改写；中/日/韩文在权限提示里输入的文字丢失。另外加了 auto mode 内置安全检查即将下线的告警——直连或经网关、拿不到服务端替代检查的会话会看到。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">跨账号/组织续聊的确认与禁用开关、Haiku 5.5 上 Bedrock/Vertex/Foundry、Code Mode 接 Remote Control 与 /fork，外加一批计费与缓存修复。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">共享账号或多账号切换时容易在错误的组织上续聊并算错额度；暂停恢复后的重复消息会白扣额度。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">这一版对「一个账号额度耗尽就换号」的用法（Orca 的自动换号、多人共用机器）是必需的护栏，值得升级；Haiku 5.5 上云厂商端点则影响成本结构。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">07</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/stablyai/orca/releases/tag/v1.4.296" target="_blank" rel="noopener">Orca v1.4.296：Claude 会话里用 / 调 MCP 上的 Skills，bot 可绑定项目</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Orca v1.4.296 在 Claude 聊天里输入 / 就能从 HTTP MCP server 挑 skill（要求 Claude Code 2.1.248+），把 MCP 上的能力直接当斜杠命令用；创建 bot 时可绑定项目，bot 面板常显项目上下文，bot 聊天还能用 bot 作用域的 MCP server，Agent Activity 按「需要你 → 未读 → 在跑」排序。工程侧：Pi 会话在 Orca 重启或升级后自动重连（空闲、回复中、扩展对话框都原地续上）；Rust 终端宿主脱离 Experimental 默认开启，起不来会自动回退；macOS 触控板双/三指滑动做前进后退。修复集中在多 agent 兼容：Codex 压缩会话、Antigravity MCP server、OpenCode 与 Claude 的 token 统计、Windows 下的 Hermes、Grok 退出码；工作区从旧 base 创建时会明确告知。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">Claude 会话内调用 MCP skills、bot 绑定项目与 bot 级 MCP、Rust 终端宿主默认开启、重启不打断 Pi 会话。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">多 agent 工作台里，skill/MCP 能力散在各处，bot 也不知道自己属于哪个项目；升级 Orca 经常把长会话打断。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">如果你已经在用 Orca 做多 agent 并行，这一版值得更——尤其是重启不丢会话和 token 统计修复；但仍是日更节奏，自动换号这类实验特性建议留在 beta 之外。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/stablyai/orca/releases/tag/v1.4.296" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🏖️</span><span class="sec-title">🏖️ 沙箱与运行时</span></div>
+    <div class="item">
+      <div class="num">08</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/gvisor/gvisor/releases/tag/release-20261130.0" target="_blank" rel="noopener">gVisor 20261130.0：--oci-seccomp 默认开启，加 Landlock ABI v1 规则集</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>这个周更把 --oci-seccomp 设为默认开启：OCI 镜像自带的 seccomp 过滤现在默认生效，并支持 SECCOMP_RET_KILL_THREAD 与 KILL_PROCESS。vfs/kernel/syscalls 落地 Landlock ABI v1 的 ruleset、domain 与系统调用，给沙箱内的文件访问再加一层内核侧限制；gofer 增加宿主文件系统的只读与文件连接级别，runsc 会记录并跟踪 sentry 的 host fs 过滤级别、对挂载加约束。网络侧：netgofer 在 passt 模式下收窄 seccomp allowlist，netstack 不再给 UDP 挑已被占用的临时端口，并修了 TCP lingering close 的收尾；systrap 用 PTRACE_O_TRACEFORK 找新 stub 进程 PID、修线程栈复用与 arm64 futex 的伪唤醒。`runsc checkpoint` 现在会等沙箱真正停下再拍，避免拍出半个快照。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">默认接管 OCI seccomp、Landlock ABI v1 文件访问限制、gofer 分级的宿主文件权限、checkpoint 前等待停止。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">agent 跑不可信代码时，沙箱需要「应用自带策略 + 运行时兜底」两层；过去 OCI seccomp 默认不生效，等于少了一层。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">做多租户 agent 执行面的应该跟：默认策略变化会影响既有镜像行为（原本被忽略的 seccomp profile 现在真生效），升级前要在测试集群跑一遍，别在生产直接滚。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/gvisor/gvisor/releases/tag/release-20261130.0" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">09</div>
+      <div class="item-body">
+        <h3><a href="https://e2b.dev/resources/nvidia-vera-brings-faster-compute-to-e2b-sandboxes" target="_blank" rel="noopener">E2B 在单台双路 NVIDIA Vera 上跑 1,550 个已加载沙箱：调宿主参数把 320 抬到 1,550</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>E2B 公布预生产测试：在单台双路 NVIDIA Vera 服务器上，混合负载下每个沙箱循环做一次 CPU 突发、一次 10 MiB 磁盘写和一次暂停，十分之一持续运行；四轮调优后该机在测试的延迟与错误目标内维持 1,400–1,550 个已加载沙箱，1,550 时命令往返延迟 p95 为 255 毫秒；若所有沙箱都持续跑，同一台只到 550。硬件侧 Vera 的单线程算力是 AMD EPYC 9B45 参考平台的 1.5 倍、内存填充吞吐 3.6 倍。真正有信息量的是调参过程：默认宿主配置只撑 320 个沙箱，解决网络邻居调优后到 1,000 个（仍卡在 1,024 设备上限），把 admission caps 与设备/网络参数全部调完才到 1,550——同一台机器，配置差异带来近 5 倍密度。E2B 明确说这是预生产测试，不代表生产容量，也未定义「已加载」的判定口径。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">单机加载沙箱密度的实测：1,400–1,550（混合负载）、550（全持续跑）、p95 255ms，以及从 320 到 1,550 的调参路径。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">沙箱常驻是成本大头：密度上不去，就只能靠多开机或让会话闲置。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">和「按会话多路复用 + 空闲挂起」的方案直接相关：密度越高，热池可以留得越大，挂起/恢复的触发阈值就能设得更晚。但数字来自厂商自测，且强依赖 Vera 与调优后的宿主参数，别直接当采购容量用。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://e2b.dev/resources/nvidia-vera-brings-faster-compute-to-e2b-sandboxes" target="_blank" rel="noopener">E2B</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🛠️</span><span class="sec-title">🛠️ AI 工程落地</span></div>
+    <div class="item">
+      <div class="num">10</div>
+      <div class="item-body">
+        <h3><a href="https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/" target="_blank" rel="noopener">Google 给无代码 BigQuery data agent 补上 AgentOps：配置进 Git，Cloud Build 逐环境晋升</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Conversational Analytics 在 BigQuery GA 后，分析师能在 Studio 里几分钟做出并发布 data agent，但把这类无代码 agent 推到企业级要多环境复制，手点必然漂移。给出的 AgentOps 蓝图是：用 Conversational Analytics API 把已发布 agent 的配置（system instructions、verified example queries、glossary 术语、BigQuery 知识源）导出成 config.json 提交到 Git，于是有了版本历史、PR 评审与一键回滚。Cloud Build 在合并 PR 到 stage/main 时触发部署：读版本化配置、保留指令与语义元数据、把 BigQuery 表引用重映射到目标项目，再以编程方式创建或更新 agent，并在 Agent Registry 注册供多 agent 发现，形成 DEV → STG → PRD 的晋升链。文章同时给了可运行的 Python 导出与晋升脚本，强调这是演示级代码、生产要参考其开源仓库。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">把 data agent 的指令、示例查询、术语表、知识源导出为 Git 里的 JSON，用 Cloud Build 做校验与跨项目晋升，并注册到 Agent Registry。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">低代码 agent 一旦进入生产，没有版本控制就会出现环境间配置漂移、未评审的 prompt 改动与权限不一致。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">如果内部已经在批量化做数据类 agent，这套「配置即代码」的骨架可以直接借；但它绑定 BigQuery Conversational Analytics 与 Cloud Build，非 GCP 栈要自己找等价物。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/" target="_blank" rel="noopener">Google Cloud</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">11</div>
+      <div class="item-body">
+        <h3><a href="https://www.cncf.io/blog/2026/12/07/choosing-a-vendor-neutral-ai-coding-harness/" target="_blank" rel="noopener">CNCF TAG DevEx 评了 8 个编码 harness：vendor-neutral 不是一个 yes/no</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>CNCF TAG Developer Experience 与社区贡献者做了一次编码 harness 的横向评估，样本是 Claude Code、Codex、OpenCode、Pi、Goose CLI、Cline、Cursor CLI 与 Copilot CLI。核心结论：不能因为「开源」或「支持多家模型」就判定厂商中立——一个闭源 harness 可能支持多家模型并实现开放约定，一个开源 harness 也可能深度依赖单一 provider，甚至把沙箱这类能力留给外部工具。拆开的评估维度包括：模型接收到什么上下文、能执行哪些工具、有什么权限、能否在 CI 或其他自动化里无人值守运行，以及多模型/多 provider 的可替换性。动机很具体：CNCF 维护者与贡献者拿到的 AI 工具补贴与模型访问权限并不一致，harness 只有支持多 provider，贡献者的工具链才不会随订阅变化而被锁死。作者明确说这是快照、不排名。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">给出可复用的五维评估框架（上下文、工具、权限、无人值守/CI、provider 可替换性），并用它对齐 8 个主流 CLI harness。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">开源社区在选编码 agent 时，容易被「开源即中立」误导，结果把维护流程绑到单一厂商的订阅与模型上。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">做平台选型时这份维度表比结论有用，尤其「能否无人值守跑 CI」和「权限边界」两条；缺点是快照性质，工具迭代一周就变，值得留的是方法。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.cncf.io/blog/2026/12/07/choosing-a-vendor-neutral-ai-coding-harness/" target="_blank" rel="noopener">CNCF</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🛡️</span><span class="sec-title">🛡️ 安全与治理</span></div>
+    <div class="item">
+      <div class="num">12</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">蚂蚁链开源纯哈希 zkVM zkDTVM：单块证明 3.7 秒，一张 RTX 5090 做到以太坊实时证明</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>12 月 6 日，蚂蚁数科旗下蚂蚁链开源零知识证明虚拟机 zkDTVM：基于 RISC-V、把 GPU 当首要设计约束（而非事后替换几个热点内核），走纯哈希密码学路线，不依赖椭圆曲线等代数结构，安全假设更简、更易审计。硬数字：在以太坊基金会 EthProofs 统一硬件与可复现规则下，单区块证明时间压到 3.7 秒，打破此前 4.2 秒纪录；是首个在单张消费级 RTX 5090 上达到以太坊实时证明标准的 zkVM；128 位安全强度下证明体积小于 250KB，验证方只需 32 字节验证密钥，可在普通终端甚至浏览器里毫秒级验证。背景是 AI 辅助的量子算法研究正在压缩 RSA/ECC 的时间表——Anthropic 近期公布的 Claude 辅助发现就是触发点之一，纯哈希路线因此重新成为前沿防御焦点。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">纯哈希 zkVM：3.7 秒/区块、消费级 5090 实时证明、&lt;250KB 证明、32 字节验证密钥。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">后量子迁移的难点不是理论而是工程：纯哈希方案过去证明体积大、生成慢、硬件贵，落不了地。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">对可信 AI 推理与隐私计算这条线有参考价值：把抗量子级别的证明压进单张消费卡，意味着成本可行。局限是场景仍在区块链/隐私证明侧，通用计算证明的适配要另算。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="board-label"><span>☸️ 基础设施板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🤖</span><span class="sec-title">🤖☸️ K8s × AI</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu" target="_blank" rel="noopener">vLLM 把整张 GPU 睡干净：colocated RL 里 sleep 占用从 16,730 MiB 压到 3 MiB</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>vLLM 与 NVIDIA、阿里云合作解决 colocated RL 的老问题：rollout 之间 vLLM 要睡，但睡着的 vLLM 留在 GPU 上的每一字节都是训练器拿不到的内存。在 GB300 单节点、DeepSeek-V4.1-Flash DP4EP4（驱动 610）上，level-1 sleep（权重留宿主内存、丢 KV cache）期间最忙 GPU 的占用从 16,730 MiB 降到 3 MiB，首次循环之后 sleep 3–6 秒、wake 4–7 秒，精度不变。已合入 main 的关键改动：API server 不再创建 CUDA context（单这一项就省 3,410 MiB，且只压在 GPU0）、host 权重备份改用 cudaHostAlloc 并锁定、graph pool 释放、NCCL suspend、单机 TP 的 CUDACheckpointExecutor；DP+EP 的 checkpoint 仍需 fork 补丁与未合并的 NCCL PR。对比重启：重启要重新加载权重 135–175 秒、重捕 118 个 CUDA graph 79–118 秒（每卡 9 GiB），而 wake 只要 2–7 秒且保留 graph。在 46B dense 模型上用 FSDP2 训练时，vLLM 只要留在 12.6 GiB 以内就能放下 micro-batch 2，值 6–7% 吞吐；再省下去收益不足 1%。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">把 sleep 的残留内存压到 3 MiB：去掉 API server 的 CUDA context、host 备份改 pinned、graph pool 释放、NCCL suspend，再用驱动级 checkpoint 把剩余驱动态搬到宿主。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">GPU 共享场景下，推理进程「睡了但仍占显存」直接吃掉训练 batch size，过去只能二选一：重启换内存，或缩小 batch。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">做 GPU 共享/共置（K8s 上 RL、推理与训练混跑）的应该跟这篇：它给的是逐项内存账本与对应 PR，能直接对上你们的碎片化问题。门槛是要 DP+EP 的完整路径还得等 NCCL PR 合入。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://vllm.ai/blog/2026-12-07-sleep-whole-gpu" target="_blank" rel="noopener">vLLM Blog</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">☸️</span><span class="sec-title">☸️ K8s 核心技术</span></div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/containerd/containerd/releases/tag/v2.4.3" target="_blank" rel="noopener">containerd 2.4.3：解包时不再误判拉取无进度，默认 AppArmor 拒 AF_ALG/AF_VSOCK</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>2.4.3 修了几处会直接卡住节点的行为：镜像拉取在解包层时被误判「无进度」而取消（CRI）、从没配 pull 能力的 registry host 拉取、鉴权失败时 push 无限挂起、content copy 把 &quot;-1&quot; 当未知大小拒绝。安全侧收紧默认 AppArmor profile：拒绝 AF_ALG 与 AF_VSOCK socket；同时修了 profile 叠加时同容器内进程之间的信号与 ptrace 被误拒的问题——两个方向一起动，说明默认策略被重新校准过。运行时还有：runc shim 删除进程时 task 状态查询超时、shim State 调用超时时 task 从 list/get 里消失；rootless + tmpfs root 在 Linux 6.6+ 上的 overlay 删除/重命名失败。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">CRI 拉取误取消、push 挂死、content 大小判断的修复，外加默认 AppArmor 拒绝 AF_ALG/AF_VSOCK 与叠加 profile 的误拒修复。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">节点上「拉一半失败」和「push 卡住」类故障很难归因，往往被当成网络问题排半天；默认 AppArmor 又常在升级后打出意外的 deny。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">生产集群值得排期升：这批都是低频但致命的路径。升级前在预发跑一遍带 AppArmor 的 workload，确认没有依赖 AF_ALG/AF_VSOCK 的（如部分加解密/加速组件）。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/containerd/containerd/releases/tag/v2.4.3" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="flash">
+    <div class="flash-title">⚡ 快讯速览</div>
+    <ul>
+      <li><a href="https://github.com/kubernetes/kubernetes/releases/tag/v1.39.0-alpha.0" target="_blank" rel="noopener">Kubernetes v1.39.0-alpha.0：1.39 周期首个 alpha</a></li>
+      <li><a href="https://github.com/Project-HAMi/HAMi/releases/tag/v2.11.1" target="_blank" rel="noopener">HAMi v2.11.1：Hygon 资源名可配，HAMi-core 跟进 vLLM CI</a></li>
+      <li><a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1" target="_blank" rel="noopener">Gemini CLI v0.72.1：往 v0.72.0 上 cherry-pick 一个修复</a></li>
+      <li><a href="https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.38" target="_blank" rel="noopener">Codex 0.176.0-alpha.38：0.176 线同日连发多个 alpha</a></li>
+      <li><a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc2" target="_blank" rel="noopener">vLLM v0.35.0rc2：修 XPU 上 Qwen3-30B 与 V1 KV connector 路径</a></li>
+    </ul>
+  </div>
+  <footer class="footer">
+    <div class="logo">AI &amp; 基础设施早报</div>
+    <p>由 Hermes 自动汇编 · 每日 08:30 更新</p>
+  </footer>
+</div>
+<script>
+function toggleExpand(el){ el.classList.toggle('open'); }
+</script>
+</body>
+</html>
