@@ -1,50 +1,54 @@
 {
  "brand": "AI & 基础设施早报",
+ "date_label": "2026 年 12 月 09 日 · 星期三",
  "kicker": "DAILY",
- "date_label": "2026 年 12 月 8 日 · 星期二",
- "issue": 76,
- "hint": "👆 点击任意条目<b>摘要区域</b>，展开「值不值得深入」的三维判断；再次点击收起",
- "lead": "今天的重心落在「谁来决定 agent 的动作」上。Anthropic 把代码评审做成了产品：Claude Ship 的 Code Review 转正，PR Steward 处理失败的 CI 与冲突，Claude Approvals 用仓库里的 approvals.yml 决定谁签几个席位——连 bot 开出的 PR 能否无人批准就合并都写进了配置。工程侧，阿里云/Qoder 的挑战赛把 AI 编码放回真实交付上考：一个团队 AI 生成代码占比过九成，但 21 天的交付里编码加本地验证不到 1% 周期费。运行时侧两条硬数字：vLLM 把 colocated RL 里 sleep 的 GPU 占用从 16,730 MiB 压到 3 MiB，E2B 靠宿主调参把单台 Vera 服务器的加载沙箱从 320 抬到 1,550。K8s 侧 containerd 2.4.3 收紧了默认 AppArmor；平台政策今日无变更。",
+ "issue": 77,
+ "hint": "👆 点击任意条目摘要区域，展开「值不值得深入」的判断",
+ "lead": "今天最值得看的是「agent 怎么被装进工程流程」：AWS 把内部的软件工厂开源成一套可运行架构，Google 公开了用双向单测换取评审信任的修 bug agent，Hugging Face 则证明把模型塞进真实 harness 里训比改框架更划算。工具链这边 Claude Code 转攻企业治理、OpenCode 补多模态与原生客户端；沙箱只有 gVisor 一条硬更新，但「免特权跑 systemd」对做执行环境的人分量不轻。政策面 Anthropic 在 12 月 8 日换版，新增禁止研发密码学攻击的条款。",
+ "footer": "由 Hermes 自动汇编 · 每日 08:30 更新",
  "highlights": [
   {
-   "title": "Anthropic 推出 Claude Ship：Code Review 转正，审批策略交给仓库里的 approvals.yml",
-   "url": "https://www.infoq.cn/article/6yQc86C4VHFyKslcfzOg?utm_source=rss&utm_medium=article",
-   "source": "InfoQ",
-   "summary": "Claude Ship 是一组面向 Claude Team / Enterprise 的 agent：Code Review 已 GA，可审查 PR、核实发现的问题并发布评论，管理员能按仓库选 Quick / Standard / Deep 三档；PR Steward（beta）不批准也不合并，只处理失败的 CI、合并冲突和评审反馈，Anthropic 建议先用 Manual 模式——要有写权限的人在评论里 @claude steward 才会动，也可以在 Claude Code 里跑 /ship 建 PR、评审并处理失败的检查。Claude Approvals（beta）由默认分支上的 .claude/approvals.yml（version: 1）驱动，每条规则写路径匹配、需要几个人工审批席位、以及 Claude 是 approves / comments / blocks；建议先开 mode: observe 只报告裁决结果，只有 GitHub 把该检查设为必需时才拦合并。几个容易被忽略的边界：作者本人可以占一个审批席位，所以 seats: 1 可能等于没人看；seats: 0 可以让机器人开的 PR 无人批准就合并；策略从默认分支读，改这个文件的 PR 仍按已合并的规则裁决。按 token 计费，不支持零数据保留、HIPAA 配置与客户托管密钥。Anthropic 自己把它描述成「更聪明的 CODEOWNERS」。",
-   "note": "新闻要点：Code Review GA；PR Steward 与 Claude Approvals 仍为 beta；策略文件 .claude/approvals.yml 定义路径 → 席位 + 裁决（approves/comments/blocks），observe 模式只报告；/ship 在 Claude Code 内串起建 PR、评审、修 CI；按 token 计费，无 ZDR/HIPAA/CMK。",
+   "title": "AWS 开源 Strands Factory：把分诊、修 bug、审 PR 拆成一套可跑起来的「软件工厂」",
+   "url": "https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&utm_medium=article",
+   "summary": "亚马逊云科技 Strands 团队把内部做法整理成 Strands Factory 参考架构开源，基于 Strands Harness 与 Harness SDK，跑在客户自己 AWS 账户的 Bedrock AgentCore Runtime 上。它接 issue 分诊、复现漏洞、写修复、审 PR、依赖升级、起草发布说明，部分任务按定时跑；入口包括 GitHub @提及、GitHub Actions、Slack、Web UI、CLI 和支持 ACP/MCP 的编辑器，会话按 issue、PR、Slack 话题分别持久化。安全边界是这套设计里最硬的部分：凭证、会话、记忆留在不可执行 shell 的 agent 运行时里，模型生成的命令只在带 shell、git 和 40 GiB 持久卷的沙箱里执行，没有沙箱就拒绝启动。在 GitHub 上它按外部贡献者处理——fork 提 PR、合并前必须人工批准、写操作受白名单限制。编排器没有固定工作流图，自己决定何时派生子 agent、用哪个模型档位；子 agent 拿全新上下文和简短简报，停止后由持同样工具的评审者复核，最多退回三次。项目目前标注为实验阶段。",
+   "note": "要点：技能 = 执行流程 + 角色定义 + 写着验收标准的 GOALS.md；代码评审不只读 diff，怀疑有问题时会先在 base 与 head 上做同样的验证再下结论；Strands 这条 AgentCore 路径不是硬限制，Rust 版 Harness/SDK 可打包进任意环境（AWS 的 Morgan Willis 明确回复可跑 Lambda）。",
+   "tag": "案例",
+   "source": "InfoQ中国",
+   "oss": true,
    "detail": [
     {
      "key": "能做什么",
-     "value": "把「评审—修 CI—按路径要求人工签批」三段做成套餐内的 agent，决策写进仓库里的 YAML，而不是散在 GitHub 分支保护设置里。"
+     "value": "开源的是一套可运行的参考架构，不是库：AgentCore Runtime 跑 agent、沙箱跑命令、AgentCore Memory 存团队与个人记忆、GitHub 身份受限、技能里写死验收标准。"
     },
     {
      "key": "解决什么痛点",
-     "value": "AI 写代码之后，瓶颈从生成转到验收：谁批、批几个、bot 的 PR 能不能自动过。现成工具只发评论，不接管审批策略。"
+     "value": "自建 agent 流水线时最难的不是写 prompt，而是「让 agent 有权限干活但不能乱来」——它把凭证与执行面拆成两层，并用外部贡献者模型把写权限关进 PR 流程。"
     },
     {
      "key": "值不值得",
-     "value": "值得看的是它的策略模型而不是功能清单：seats 与 approves 的组合直接决定「无人值守合并」是否会溜过去。团队若真要用，先 observe 跑两周，把 merge 锁到最新 commit SHA，别让 Steward 在你评审后又推一版。"
+     "value": "如果你在给公司搭内部 coding agent/自动化流水线，这套两级隔离 + 技能验收标准 + 三次退回的评审回路是可直接借鉴的结构；注意它是参考架构且实验阶段，落地要自己补审计与配额。"
     }
    ]
   },
   {
-   "title": "阿里云/Qoder「码上有解」：25 支队 20 小时，把 AI 编码放到真实交付上考",
-   "url": "https://www.infoq.cn/article/jKU9MO29OZJRYs9HGfLs?utm_source=rss&utm_medium=article",
-   "source": "InfoQ",
-   "summary": "12 月 2–3 日，阿里云、Qoder 与 InfoQ 合办的开发者挑战赛在「码上 2027」期间举行：REBUILD / DELIVER / RECOVER 三赛道分别考旧资产激活、工程全流程交付、系统自主修复，25 支队伍必须在 20 小时内以 Qoder 为核心工具做出可运行成果。冠军「有点疯狂」改造一个真实的 macOS OTIO 审片播放器：审阅者对某一帧写批注并发送，agent 在同一工程里改时间线，人在播放器内回看核对，「全程不离开播放器」；Qoder 的自动任务每 10 分钟扫一次可认领缺陷，QBot 把需求与缺陷整理成 GitHub Issue 再派给 agent。亚军做 COBOL 老账务系统到 Go 的等价迁移：从原系统抽业务规则、生成候选实现，用自研与开源用例对照，再靠故障注入检验验证机制本身。最值得记的是开幕式上阿里控股研发基础设施负责人许晓斌给的数字：某团队 AI 生成代码占比已超九成，但在一个约 21 天的交付案例里，编码与本地验证耗时不到整体周期的 1%，时间花在联调、审批、灰度观察和合规检查上。",
-   "note": "新闻要点：3 赛道 25 队 20 小时，Qoder 为核心工具；冠军案例是审片播放器内的 agent 闭环（帧级批注 → 同工程改时间线 → 播放器内复核），并配 10 分钟一轮的缺陷轮询与 QBot 派单；关键数据是「生成代码 >90%，编码+本地验证 <1% 交付周期」。",
+   "title": "Anthropic 12 月 8 日新版 Usage Policy：新增「禁止研发密码学攻击」",
+   "url": "https://www.anthropic.com/legal/aup",
+   "summary": "Anthropic 的 Usage Policy 在 2026 年 12 月 8 日换版（上一版 11 月 12 日生效），新增一节「Do Not Develop Cryptographic Attacks」：禁止用 Claude 开发新的或改良的、破解现实系统中广泛部署加密的方法（含遗留与已弃用方案），也禁止开发求解这些加密所依赖数学问题的新方法。豁免写得很明确——学习、教学、解释已发表工作，使用或实现加密，设计新的加密方案，以及无关的数学研究，都不在禁止范围。配套护栏已上线 Claude Opus 5.5、Fable 5.2、Mythos 5.2，命中请求会被标记为 cryptanalysis；官方称预计影响不到 Opus 会话的 0.006%。这条对所有用户生效，包括 Cyber Verification Program 的成员。官方同时承认会误伤：新加密方案设计、以及与之重叠的数论与计算复杂性研究可能被拦，鼓励通过 Claude Code 的反馈通道报误判。",
+   "note": "要点：与上一版（11-12 生效）逐条对比，正文唯一新增就是这一节；Resell/proxy、绕过封号另开账号、用消费订阅转售 API 这些「平台滥用」条款在 11 月版里已经存在，不是这次新增。",
+   "tag": "政策",
+   "source": "Anthropic",
    "detail": [
     {
      "key": "能做什么",
-     "value": "给出三个可复用的工程形态：把审批/审阅意见直接接进 agent 执行流；用对照组用例 + 故障注入验证迁移等价性；用定时扫描 + Issue 派单把 agent 串成流水。"
+     "value": "政策文本新增一条通用禁令 + 三款模型上的实时护栏，命中即打 cryptanalysis 标记；豁免覆盖教学、实现加密、设计新方案与无关数学研究。"
     },
     {
      "key": "解决什么痛点",
-     "value": "AI 编码工具已经能把写代码这件事做快，但企业交付周期没同步缩短，卡在跨工具转述、验证与审批上。"
+     "value": "以前「让模型帮忙审加密实现、找协议弱点」处在灰色地带，现在被明确划成两类：可以审实现和找 bug，不可以产出新的破译方法。做安全评审、密码学工程、agent 自动化代码审计的团队需要重写任务边界。"
     },
     {
      "key": "值不值得",
-     "value": "值得读的是它把「提效」落到环节而不是百分比：真正能抄的是审阅闭环与等价性验证的做法。局限也明显——20 小时赛制下的作品，离生产化的权限、审计、回滚还差一截。"
+     "value": "对普通业务开发基本无感；但如果你把 agent 用在安全审计或密码学相关代码上，要预期偶发误杀，并把「解释已发表攻击」与「研发新攻击」在 prompt 与流程上分开写，避免整段任务被护栏打断。"
     }
    ]
   }
@@ -54,285 +58,368 @@
    "label": "🤖 AI 板块",
    "categories": [
     {
-     "label": "🧠 模型与研究",
-     "title": "🧠 模型与研究",
      "emoji": "🧠",
+     "title": "模型与研究",
+     "en": "Models & Research",
      "items": [
       {
-       "title": "InfiX-V1：209B 总参 / 14B 激活、百万美元级预训练，23 项基准平均 80.59",
-       "url": "https://www.qbitai.com/2026/12/515669.html",
-       "source": "量子位",
-       "summary": "InfiX 团队发布 InfiX-V1：209B 总参数、14B 激活参数，预训练成本压到百万美元级——对比一线基座动辄数千万美元；在覆盖语言推理、知识、数学与代码的 23 项中英文基准上平均 80.59 分，官方称直逼总参数量数倍于己的旗舰模型。按单位算力智能产出（IPC）算，2.54 是对比模型最优水平的 8 倍；在上海交大 Benchleaking 报告的泄漏口径下，它的泄漏率是同类最低。创始人杨红霞（原阿里达摩院 M6 负责人）的落点不是「又一个 DeepSeek」，而是让企业能在本地训练、评测、部署并持续更新自己的模型，摆脱对少数 API 的深度依赖。",
+       "title": "MiniMax-M4：2.74T 总参 / 66B 激活的开源多模态 MoE，KV cache 直接下沉到 SSD",
+       "url": "https://huggingface.co/papers/2612.11484",
+       "summary": "MiniMax 放出 M4：开源权重、原生多模态 MoE，2.74T 总参数、每 token 激活 66B、1M token 上下文。省算力的手段有三处值得记：MSA2（MiniMax Sparse Attention 2）配合 MFlashKV，把运行时 KV cache 直接卸载到 SSD 而不显著牺牲延迟，正面解 HBM 容量瓶颈；训练上先 scale-out 到多个集群由领域专家并行训专用模型，再用多教师 on-policy 蒸馏（MOPD）合回一个统一模型。官方给出的落点是长程编码与 agent 任务上的竞争力，以及在昇腾 950DT 上的推理效率。",
+       "tag": "开源模型",
+       "source": "HuggingFace Papers",
+       "oss": true,
        "detail": [
         {
          "key": "能做什么",
-         "value": "209B/14B 的稀疏结构 + 百万美元级预训练 + 23 项基准 80.59、IPC 2.54，走的是「低成本可自建」路线。"
+         "value": "2.74T/66B 激活 + 1M 上下文的开源多模态 MoE；MSA2 + MFlashKV 让 KV cache 落 SSD；MOPD 把多个领域专家模型蒸馏成一个。"
         },
         {
          "key": "解决什么痛点",
-         "value": "企业想真正拥有模型能力，但自建基座的前期成本把绝大多数公司挡在门外。"
+         "value": "长上下文推理的显存墙：1M 上下文下 KV cache 吃满 HBM，只能靠加卡；把 KV 放 SSD 是不加卡换吞吐的一条路，代价是延迟与 SSD 寿命。"
         },
         {
          "key": "值不值得",
-         "value": "对「能不能本地拥有一套模型能力」这个问题有参考价值，但 80.59 是自家口径的均分、IPC 的定义也由自家给出；要判断值不值得投入，还得看权重是否开放、许可证与推理成本。"
+         "value": "关心「单机能不能扛长上下文」的话值得读它的 KV 卸载与稀疏注意力细节；但 2.74T 的权重不是自建集群能碰的，实际价值在架构思路与蒸馏方法论，不在拿来即用。"
         }
        ]
       },
       {
-       "title": "脸谱心智发 LoopBench 回环基准，并给 looped 模型定中文命名：总参数 / 激活 / 回环参数 / 循环次数",
-       "url": "https://www.qbitai.com/2026/12/515661.html",
-       "source": "量子位",
-       "summary": "12 月 6 日，脸谱心智（FaceMind）发布面向回环（looped）架构的公开基准 LoopBench，同步给出中文术语与型号命名规范：把 looped 译作「回环」以区别于沿时间步传隐状态的「循环」，因为前者是把共享参数的 block 沿深度反复施加，参数不变、计算变深。型号写法 35B-A3B-L3B×8 读作总参数 35B、单轮激活 3B、回环参数 3B、循环 8 次，配套口诀「A 是空间上少算，L 是深度上多算，B 只属于参数，× 只属于圈数」。配套的大规模回环 DiT 视频模型 Dragon-1.0 即将发布，官方称部分视频任务已逼近头部闭源模型、全程国产算力训练；另有 Dragon Jev 把回环思想延伸到预测式表征学习。",
+       "title": "Finance Last Exam：28 个长程金融任务、89 道红线门，8 个前沿模型硬门后全部跌破 40 分",
+       "url": "https://huggingface.co/papers/2612.10511",
+       "summary": "新基准 Finance Last Exam 由买方大基金、投行、咨询、资管与保险的资深从业者共同出题，覆盖 PE 与基本面研究、投行、资管与风险、战略咨询与商业尽调、保险精算五个方向，横跨七个全球与中国市场。规模是 28 个长程任务、1346 个原子检查，其中 89 个是硬红线门；每个任务由一句简短派单加详细 playbook 组成，跑在 1-587 个文件的离线数据室里，检查项按五个能力维度和「机械/判断」两种模式打标。评分用三家族盲评陪审团（净偏差 <0.5pp，3 个黄金包 14 道门上零误杀）。结果是硬门把 Brief 得分从 49.8 压到 27.6，8 个模型没有一个达到 40/100。",
+       "tag": "基准",
+       "source": "HuggingFace Papers",
        "detail": [
         {
          "key": "能做什么",
-         "value": "给 looped 架构一套可比的公开榜单与可读的型号刻度（总参/激活/回环参数/圈数），让不同 loop 次数的模型能放同一张表比较。"
+         "value": "把机构里的真实作业（尽调、估值、精算）拆成可机检的长程任务，带 89 道「答案错了就直接判死」的红线门，并区分机械核对与判断类检查。"
         },
         {
          "key": "解决什么痛点",
-         "value": "looped 模型在中文语境里长期被混进「循环神经网络」，参数与算力怎么读没有统一说法，跨模型对比基本靠猜。"
+         "value": "通用金融 QA 基准已经被刷饱和，看不出模型能不能在真实工作里交付；这个基准的价值是证明「能答对题」和「能交付一份可被资深评审接受的作业」之间差着 20 分以上。"
         },
         {
          "key": "值不值得",
-         "value": "榜单本身是厂商主导，参考价值取决于是否公开评测协议与权重；但命名规范有实用价值——以后看到 B 与 × 能立刻知道是参数还是圈数。"
-        }
-       ]
-      },
-      {
-       "title": "谷歌给 MaxText 加四种上下文并行：TPU 上 1400 万 token，4M 以内 MFU 70%",
-       "url": "https://www.infoq.cn/article/YMwVAaCbZMqtCQU1Qfez?utm_source=rss&utm_medium=article",
-       "source": "InfoQ",
-       "summary": "谷歌在开源 JAX 训练框架 MaxText 0.2.4 里集成了四种上下文并行策略：All-Gather、All-to-All（Ulysses）、P2P（Ring Attention）与 A2A+P2P（USP），把序列切到多芯片、只在芯片之间传 KV，而不是每块芯片存整段序列。在 Llama 3.1 8B 与自家 TPU 上实测：TPU 5p 在 400 万 token 以内 MFU 达 70%，5p 与 TPU 7 都支持最长 1400 万 token，600 万以内 MFU 约 50%；P2P 在 TPU 7 上 48.7% MFU、在 5p 上 37.1%。结论很直白：超长上下文首选 P2P（Ring Attention），KV 放得下时 All-Gather 是标准基线；长序列训练先撞的是注意力内存而不是算力。下一步是支持滑动窗口+全局注意力混合、GDN/KDA 这类线性注意力，以及按模型与上下文长度给 TPU 出配置方案。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "四种 context-parallel 实现及各自适用边界，附带 MFU 与最大序列长度的实测数字（14M token、70%/50% MFU）。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "超长上下文训练时激活与 KV 线性增长、注意力平方增长，单卡放不下；只做推理侧优化解决不了训练瓶颈。"
-        },
-        {
-         "key": "值不值得",
-         "value": "做长上下文训练的平台团队值得读：它给的是「哪个策略在什么长度下划算」的经验规则，而不是又一篇并行综述。前提是有 TPU 或等价互联，GPU 集群上要换等价实现。"
+         "value": "做量化/金融方向 agent 的话，这是目前最贴近真实作业的评测口径，值得看它的 rubric 设计（红线门怎么定、判断类怎么判）；不必指望模型现在就能过。"
         }
        ]
       }
      ]
     },
     {
-     "label": "🧩 Agent & Skill",
-     "title": "🧩 Agent & Skill",
      "emoji": "🧩",
+     "title": "Agent & Skill",
+     "en": "Agents & Skills",
      "items": [
       {
-       "title": "Milletcode v0.11.0：把 Claude Code 等 CLI agent 收进一个自托管 Web 工作台",
-       "url": "https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ?utm_source=rss&utm_medium=article",
-       "source": "InfoQ",
-       "summary": "开源的多 Agent 调度平台 Milletcode 发布 v0.11.0：一个自托管 Web 工作台，把 Claude Code、SmartCode 等 CLI 编码智能体以及本地与远程项目统一接进浏览器，覆盖项目发现、任务下达、实时输出、人工审批、文件管理与结果验收。接入方式是「发现路径」：配一个本地或远程目录，平台扫描其直接子目录，含 README.md 或 .git 的即识别为项目并以卡片展示。作者明确划了边界：这里的「调度」只做 agent、项目、会话与运行环境的统一接入、任务分派和过程管理，不定义自动拆任务、也不管 agent 之间的通信协议，目标是让团队同时用不同 CLI、模型、账号和网关时不被单一工具绑定。它要解决的四个具体痛点：本地与远程项目两套操作方式、长任务只能盯终端、删文件改配置要人工批、对话结束不等于交付完成。",
+       "title": "DejaVuBench：跑 600 万到 3500 万 token 的长任务流，现有 agent 记忆机制被判「不可靠」",
+       "url": "https://huggingface.co/papers/2612.10884",
+       "summary": "DejaVuBench 造了六套超长程任务（数据科学、金融与 API 工作流、运维工单、算法优化、软件工程），单次运行会处理 600 万到 3500 万新 token，远超 1M 上下文，中途还插入策略变更与无关打断。研究比较了两种经验迁移：跨同类任务流的持续学习，和同一任务重复尝试的自我改进；在九个前沿与开源模型上把 in-context learning 与外部记忆系统对打。结论很直接：被评估的记忆机制对长任务流都不可靠——成功率随随机种子大幅波动，保留的经验差异会跨运行持续放大；外部记忆能降低探索成本，但不稳定提升成功率；记忆式自我改进也不保证有效，收益取决于模型能力与验证器反馈的细度。",
+       "tag": "基准",
+       "source": "HuggingFace Papers",
        "detail": [
         {
          "key": "能做什么",
-         "value": "自托管 Web 面板统一接入多 CLI agent + 本地/远程项目，带实时输出、人工审批闸门、文件浏览与 Git 变更验收。"
+         "value": "六套 6-35M token 的超长任务流，中途插入策略变化与无关中断，同时测持续学习与自我改进，横跨九个模型比较 in-context 与外部记忆。"
         },
         {
          "key": "解决什么痛点",
-         "value": "团队高频用 agent 后，任务散落在不同终端，跑到一半分不清是在跑、等审批还是已经挂了；验收也没有统一入口。"
+         "value": "「给 agent 加个记忆库就能越用越聪明」是目前最流行的叙事之一，但这个大规模实验显示收益不稳定、方差大，甚至会因保留的错误经验拖累后续运行。"
         },
         {
          "key": "值不值得",
-         "value": "适合已经同时用 Claude Code / Codex / 其他 CLI 的团队做「收口」，不必换 agent。门槛是自己运维一个 Web 服务，且 v0.11 仍是早期版本，审批与权限模型要自己核。"
+         "value": "如果你在设计长期运行的 agent（定时任务、值班、持续改代码），这份结论比任何记忆方案都该先读——先确认你的验证器反馈够细，再谈记忆；否则记忆只会放大噪声。"
         }
        ]
       },
       {
-       "title": "微软 Foundry 让 agent 从生产流量里自我改进：优化器出候选配置，人批准才上线",
-       "url": "https://www.infoq.cn/article/6yQc86C4VHFyKslcfzOg?utm_source=rss&utm_medium=article",
-       "source": "InfoQ",
-       "summary": "微软在 Ignite 上给 Microsoft Foundry 加了持续改进闭环：生产洞察把反复出现的故障聚类并给修复方案排序（已 GA），智能体优化器按团队定义的标准评估托管 agent，围绕系统指令、技能、工具描述和模型选择生成候选配置并排序，交开发者审批后部署最优版本。工程文章里有个反直觉结论：负责读失败轨迹、诊断为何得分低的 reflector 模型，对优化结果的影响大于 agent 自身用的模型——换个更强的诊断模型，比在 gpt-4o 与 gpt-4.1-mini 之间切换 agent 更有效。成本方面微软称用模型路由器最多省 65%；调用方式是 azd ai agent eval init / eval run / optimize apply --candidate。海湾航空（Gulf Air）是首批案例：11 月 9 日上线的运营分析应用带一个语音与一个聊天 agent，经 API 与 Postgres MCP server 查数据，上线前生成了约 1 万道候选评估题、每批 100 道跑评测，最后一轮 400 题；官方未公布准确率、延迟或成本改善数字。多个实践者强调的边界：优化器的改动必须经人工批准才进生产，评估与发布分开，并给高风险动作保留小规模黄金数据集。",
+       "title": "Hugging Face 把 RL 训练塞进真实 harness：Qwen3.8-27B 在 Pi 里 pass@1 从 39% 到 55%，token 还少一半",
+       "url": "https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA?utm_source=rss&utm_medium=article",
+       "summary": "Hugging Face 公开了一套可复现的 harness 适配器训练方案：基础模型冻结，只在特定 agent 框架（harness）里用 RL 训小型 LoRA，跑的是真实发布的 harness 而不是重写的 agent 循环，训练信号取自 harness 与 vLLM 之间记录的 token。Qwen3.8-27B 在 Pi 里跑 Terminal-Bench 2.1，pass@1 从 39% 提到 55%，每题 token 从约 2.9K 降到 1.5K，原因是工具调用更少、首次尝试就成；SWE-bench Pro 最难的 51 个任务上从 39.2% 提到 64.7%，每个适配器在两块 B200 上训练。发布物包括 Pi、OpenCode、Hermes Agent 三套适配器、一个 rank-96 超级适配器（三个 rank-32 拼接后强度减半）、GGUF 版本与训练任务。团队也明确警告不要跨 harness 比分数，因为 Pi 默认做上下文压缩而另两个不做。",
+       "tag": "训练方法",
+       "source": "InfoQ中国",
+       "oss": true,
        "detail": [
         {
          "key": "能做什么",
-         "value": "把生产追踪、专家标注、评估分数汇进优化器，自动产出系统指令/工具描述/模型选择的候选配置，配 azd 命令行与分阶段发布。"
+         "value": "在未修改的生产 harness 里做 RL，只训 rank-32 LoRA，把「模型 + 框架」当成一个整体优化；合并超级适配器时要把权重强度减半，否则输出过于简略反而掉点。"
         },
         {
          "key": "解决什么痛点",
-         "value": "agent 上线后效果漂移没人管：手工改 prompt 全靠猜，改完也不知道是变好还是变坏。"
+         "value": "通用模型放进具体 agent 框架后准确率与 token 效率都会掉：工具调用格式、上下文压缩策略、系统提示都是框架特有的，微调模型而不是改框架才治本。"
         },
         {
          "key": "值不值得",
-         "value": "思路（诊断模型 > 生成模型、评估与发布分离、黄金集 + 回归集）可以直接搬到自建体系；但整套能力绑定 Foundry 与 Azure 订阅，且优化器、追踪标注等多项目前仍是预览。"
+         "value": "如果你在固定一个 agent 框架（Claude Code/Codex/OpenCode 这类）跑业务，这条路线意味着可以用 27B 级开源模型 + 小适配器逼近闭源效果；代价是要有 B200 级训练资源和真实的交互轨迹数据。"
+        }
+       ]
+      },
+      {
+       "title": "Strands Evals 给 Skills 加了三个评估器：选没选对、有没有照着做、到底加载没加载",
+       "url": "https://www.infoq.cn/article/jKXQiuzE2GiZ8U5cklHE?utm_source=rss&utm_medium=article",
+       "summary": "Skills 把流程、工具绑定与护栏封装成可复用单元，但也带来一种传统的输出指标抓不到的失败：agent 选对了 Skill 却跳过其中若干指令，最终照样给出流畅合理的答案。Strands Evals SDK 与 Bedrock AgentCore Evaluations 因此新增面向 Skills 的评估器：Skill Selection Accuracy 对每个被调用的 Skill 判「是否适合当前任务」并给二元结果；Skill Instruction Following 依据各规定步骤的执行证据给五级评分；Strands Evals 另有一个确定性检查 Skill Invoked，判断指定名称的 Skill 是否真的被加载。评估输入是执行轨迹或 OpenTelemetry Trace，因此可以和现有的可观测链路复用。",
+       "tag": "评估",
+       "source": "InfoQ中国",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "三个评估器分别管路由（选对没）、遵循（照做了没）与加载（确定性检查），输入是 trajectory 或 OTel trace，输出二元/五级评分。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "Skill 体系的失败是静默的：答案看起来对，但流程没走、护栏没用上。只看最终回答质量的评测完全发现不了，这类问题在合规检查、发票核对这种场景里是致命的。"
+        },
+        {
+         "key": "值不值得",
+         "value": "如果你在维护一套 skill 库（内部规范、PR 流程、脱敏流程），这三个维度基本就是把「skill 有没有生效」变成可回归的指标；接 OTel 就能挂到现有看板上，值得直接抄指标定义。"
         }
        ]
       }
      ]
     },
     {
-     "label": "🧭 Agent 工具链",
-     "title": "🧭 Agent 工具链",
      "emoji": "🧭",
+     "title": "Agent 工具链",
+     "en": "Agent Toolchain",
      "items": [
       {
-       "title": "Claude Code v2.1.339：跨账号续聊要先确认，Code Mode 接上 Remote Control 与 /fork",
-       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
-       "source": "GitHub",
-       "oss": true,
-       "summary": "v2.1.339 把「账号边界」做成了显式确认：当一个会话要在与开始时不同的账号或组织上继续，终端会先弹窗给三个选择——退出、切换登录、或在副本里继续，并加了「不再询问」和 CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 开关。能力上：Bedrock、Vertex 与 Foundry 的 /model 列表加入 Haiku 5.5；Code Mode 支持 Remote Control、/background 与 /fork，远程控制会话里能看运行中命令的实时输出；Mods 的 $.model.complete / $.model.stream 增加 messages、tools 与 from（从缓存前缀续接对话）。修复项里有几条直接影响账单与工作流：暂停或恢复后的第一条消息偶尔被发两次、并重复计入用量；/btw 之后下一条消息会把整段对话重新计费（改为跟随 promptCacheTtl）；定时任务在恢复/重启后漏跑、或在 */11、*/55 分钟上多跑；混排 CRLF/LF 的文件被逐行改写；中/日/韩文在权限提示里输入的文字丢失。另外加了 auto mode 内置安全检查即将下线的告警——直连或经网关、拿不到服务端替代检查的会话会看到。",
+       "title": "Claude Code v2.1.340：企业侧收口——配额档位可锁、网关校验组织配置、审计带 IP 与 UA",
+       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+       "summary": "这一版重心明显从「多给能力」转向「企业可控」。managed settings 新增 lockedEffortLevel，管理员可以锁死组织的推理档位；用 Vertex AI 且在 Anthropic 企业管理员控制台纳管的组织，可以在 /login 里直接用 Google 登录，不必再配自己的 gcloud 凭证。Gateway 侧新增 managed.require_loaded_settings——没加载组织配置的客户端请求直接拒；审计事件里补上登录事件和每个请求的 IP 与 user agent。修复清单里有几条实打实的：Code Mode 读写文件超过 20 秒会中断的问题改成最多等 5 分钟；被杀的 grep/diff 不再被误报成「无匹配」；Intel Linux 容器在 Apple 芯片 Mac 上崩溃已修；远程 MCP 慢响应后工具不再永久不可用。另有前瞻提醒：4 个设置项 Claude Desktop 将在 2026 年 12 月 17 日停止接受（如 chatTabEnabled），启动时会告警。",
+       "tag": "版本",
+       "source": "GitHub Release",
        "detail": [
         {
          "key": "能做什么",
-         "value": "跨账号/组织续聊的确认与禁用开关、Haiku 5.5 上 Bedrock/Vertex/Foundry、Code Mode 接 Remote Control 与 /fork，外加一批计费与缓存修复。"
+         "value": "托管设置锁推理档位、Gateway 强制加载组织配置、审计补 IP/UA 与登录事件；同时修了一批 Code Mode 与 MCP 的超时与假失败问题。"
         },
         {
          "key": "解决什么痛点",
-         "value": "共享账号或多账号切换时容易在错误的组织上续聊并算错额度；暂停恢复后的重复消息会白扣额度。"
+         "value": "企业落地 Claude Code 的卡点一直在治理面：谁用了什么档位、请求从哪来、有没有绕过组织策略。这一版把这三件事变成可配置项与审计字段。"
         },
         {
          "key": "值不值得",
-         "value": "这一版对「一个账号额度耗尽就换号」的用法（Orca 的自动换号、多人共用机器）是必需的护栏，值得升级；Haiku 5.5 上云厂商端点则影响成本结构。"
+         "value": "如果你在给团队推 Claude Code，lockedEffortLevel + require_loaded_settings 是控制成本与合规的两个开关；注意 12-17 的 Desktop 设置项废弃，会打到用 chatTabEnabled 的托管配置。"
         }
        ]
       },
       {
-       "title": "Orca v1.4.296：Claude 会话里用 / 调 MCP 上的 Skills，bot 可绑定项目",
-       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.296",
-       "source": "GitHub",
-       "oss": true,
-       "summary": "Orca v1.4.296 在 Claude 聊天里输入 / 就能从 HTTP MCP server 挑 skill（要求 Claude Code 2.1.248+），把 MCP 上的能力直接当斜杠命令用；创建 bot 时可绑定项目，bot 面板常显项目上下文，bot 聊天还能用 bot 作用域的 MCP server，Agent Activity 按「需要你 → 未读 → 在跑」排序。工程侧：Pi 会话在 Orca 重启或升级后自动重连（空闲、回复中、扩展对话框都原地续上）；Rust 终端宿主脱离 Experimental 默认开启，起不来会自动回退；macOS 触控板双/三指滑动做前进后退。修复集中在多 agent 兼容：Codex 压缩会话、Antigravity MCP server、OpenCode 与 Claude 的 token 统计、Windows 下的 Hermes、Grok 退出码；工作区从旧 base 创建时会明确告知。",
+       "title": "OpenCode v2.4.6：read 工具能直接读 15 种音视频，媒体超限自动裁剪而不是整轮失败",
+       "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.6",
+       "summary": "v2.4.6 把多模态输入做实了：read 工具在 Gemini 原生路由（generate-content 与 interactions）上可直接读 15 种受支持的音频与视频格式，配滚动媒体预算（从 60 MiB/4 段降到 30 MiB/2 段）和按体积估算的压缩 token。更实用的是自动恢复：供应商以「附件太多」或「请求体过大」拒绝时，会话会先裁掉较早的内联媒体再回退到压缩，而不是整轮报错；带密码的 PDF 在发送前就被拦下。Code Mode 新增 classify 工具（有决策模型时可用），JS 引擎 psychoscript 从 0.11.0 升到 0.15.0。企业侧新增 managed policy，可拒绝 experimental.server.pair，从而关掉配对链接、配对会话、非 loopback 请求与远程隧道，只保留本地访问。破坏性变更：移除了实验性 model_speeds 开关与 /speed、/fast 命令。",
+       "tag": "版本",
+       "source": "GitHub Release",
        "detail": [
         {
          "key": "能做什么",
-         "value": "Claude 会话内调用 MCP skills、bot 绑定项目与 bot 级 MCP、Rust 终端宿主默认开启、重启不打断 Pi 会话。"
+         "value": "15 种音视频内联读取 + 滚动预算；媒体/体积超限自动裁剪恢复；classify 决策工具；企业策略可整体关闭远程配对。"
         },
         {
          "key": "解决什么痛点",
-         "value": "多 agent 工作台里，skill/MCP 能力散在各处，bot 也不知道自己属于哪个项目；升级 Orca 经常把长会话打断。"
+         "value": "agent 处理长会话时最常见的硬失败就是「附件太多/请求太大」直接中断，以及把音视频先转文本再喂的低效链路。"
         },
         {
          "key": "值不值得",
-         "value": "如果你已经在用 Orca 做多 agent 并行，这一版值得更——尤其是重启不丢会话和 token 统计修复；但仍是日更节奏，自动换号这类实验特性建议留在 beta 之外。"
+         "value": "做多模态 agent 或需要企业内网只允许本地访问的话，这一版的两项（媒体预算恢复、pair 策略）都值得跟；但 v2.4.x 迭代极快，升级前先看 breaking：/speed 系列已删。"
+        }
+       ]
+      },
+      {
+       "title": "opencode-native 0.1.0-preview.3：Rust 重写的 TUI，25k 条消息的会话按 Home 毫秒级跳顶",
+       "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.3",
+       "summary": "OpenCode 放出了 Rust 重写的终端客户端 opencode-native，外观与操作跟原 TUI 一致，复用同一个 server（下载包内自带），可以理解为把 Node 侧的前端换成原生二进制。preview.3 的重点全在内存与响应：活动会话只保留滑动窗口式的历史分页，不再把整份 transcript 读进内存，25k 条消息的会话按 Home 能毫秒级跳到开头且内存不尖峰；后台标签与未查看的子 agent transcript 会被驱逐，多标签重负载下静止内存压到 100MB 以下。另外做了零帧空闲流式、提示历史里的图片改为落盘而非内联 base64、导出与复制 transcript 移到 UI 线程外。目前只在 Linux x64 实际验证过，macOS/Windows/arm64 是同样方式构建但未实测，也没有 Alpine 等 musl 构建。",
+       "tag": "预览",
+       "source": "GitHub Release",
+       "oss": true,
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "Rust TUI 复用同一 server；滑动窗口历史 + 后台标签驱逐，静止内存 <100MB；图片落盘、导出离主线程。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "长会话 agent 的桌面端普遍越用越卡：内存随 transcript 线性增长，多标签与子 agent 一起开就爆。"
+        },
+        {
+         "key": "值不值得",
+         "value": "如果你每天在超长会话里翻历史，这个预览版的收益很直观；但它是 preview 且只在 Linux x64 验证过，生产环境先别切。"
+        }
+       ]
+      },
+      {
+       "title": "Orca v1.4.299：账号用量条进设置页，WSL 项目一键搬回 WSL 主机",
+       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.299",
+       "summary": "Orca 这一天连发三版（297/298/299），合并看是三件事：保存的 Claude 与 Codex 账号卡片在设置里直接显示用量条，读数过期可手动刷新，账号能就地改名，额度用尽时「Use reset」的表现跨 agent 统一；自动切换账号前会先校验登录是否还有效，登出状态会被记住直到该账号重新登录。Windows 侧可以把 \\\\wsl.localhost 下的项目搬到 WSL 主机，并修复此前阻断搬迁的 worktree 链接，这对 WSL 上跑 agent 的人是刚需。Antigravity 回复中途发的消息会立即送达并落在 agent 读取的位置，步骤列表也像 Claude/Codex 一样显示成 Tasks 卡片。另外 floating workspace 支持完整标签行与分屏，文件浏览器可用 Cmd+F 搜索。",
+       "tag": "版本",
+       "source": "GitHub Release",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "多账号用量可视化 + 切换前校验 + 登出状态记忆；WSL 项目搬迁与 worktree 链接修复；Antigravity 中途插话即时生效。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "多账号（个人/团队/多个订阅）并行跑 agent 时，最容易踩的是「切到一个已失效的登录」和「不知道哪个账号还剩多少额度」。"
+        },
+        {
+         "key": "值不值得",
+         "value": "如果你同时挂多个 Claude/Codex 账号跑不同项目，用量条与切换校验能省掉不少试错；WSL 那条只影响 Windows 用户。"
         }
        ]
       }
      ]
     },
     {
-     "label": "🏖️ 沙箱与运行时",
-     "title": "🏖️ 沙箱与运行时",
      "emoji": "🏖️",
+     "title": "沙箱与运行时",
+     "en": "Sandboxes & Runtimes",
      "items": [
       {
-       "title": "gVisor 20261130.0：--oci-seccomp 默认开启，加 Landlock ABI v1 规则集",
-       "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0",
-       "source": "GitHub",
+       "title": "gVisor 20261207.0：systemd 容器不再需要 --privileged，沙箱启动拆成 6 个阶段可测",
+       "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261207.0",
+       "summary": "这一版最实用的一条是「不带 --privileged 也能跑 systemd 容器」——以往要在 gVisor 里跑 systemd 基本等于放弃隔离，只能开特权模式，现在这条限制去掉了，对把 agent 执行环境做成「完整 Linux 系统」的做法是直接利好。网络与调度侧也有一批硬改动：runsc 的启动基准 BenchmarkSandboxBoot 改走 CLI 并把启动拆成 6 个阶段分别上报，便于定位慢在哪；为页表更新预留 KVM vCPU；overlay 的 copy-up 上层文件改以 O_RDWR 打开以便 mmap；overlay 在目录同步、回溯读与 workdir 上校验创建者 domain；netgofer 打开宿主 FIFO 用 O_NONBLOCK；整个网络栈切到 netip 类型。GPU 侧补登了 NVIDIA 驱动 580.196.11，另外修了 fdbased dispatcher 的幂等释放与宿主包环的解映射。",
+       "tag": "版本",
+       "source": "GitHub Release",
        "oss": true,
-       "summary": "这个周更把 --oci-seccomp 设为默认开启：OCI 镜像自带的 seccomp 过滤现在默认生效，并支持 SECCOMP_RET_KILL_THREAD 与 KILL_PROCESS。vfs/kernel/syscalls 落地 Landlock ABI v1 的 ruleset、domain 与系统调用，给沙箱内的文件访问再加一层内核侧限制；gofer 增加宿主文件系统的只读与文件连接级别，runsc 会记录并跟踪 sentry 的 host fs 过滤级别、对挂载加约束。网络侧：netgofer 在 passt 模式下收窄 seccomp allowlist，netstack 不再给 UDP 挑已被占用的临时端口，并修了 TCP lingering close 的收尾；systrap 用 PTRACE_O_TRACEFORK 找新 stub 进程 PID、修线程栈复用与 arm64 futex 的伪唤醒。`runsc checkpoint` 现在会等沙箱真正停下再拍，避免拍出半个快照。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "默认接管 OCI seccomp、Landlock ABI v1 文件访问限制、gofer 分级的宿主文件权限、checkpoint 前等待停止。"
+         "value": "systemd 容器免特权运行；sandbox 启动 6 阶段基准；KVM vCPU 预留、overlay copy-up 与 domain 校验、netip 化网络栈；nvproxy 支持 580.196.11。"
         },
         {
          "key": "解决什么痛点",
-         "value": "agent 跑不可信代码时，沙箱需要「应用自带策略 + 运行时兜底」两层；过去 OCI seccomp 默认不生效，等于少了一层。"
+         "value": "agent 沙箱里跑 systemd/init 类工作负载时，要么开特权（隔离白做），要么跑不起来；启动时间也长期是个黑盒，慢在哪说不清。"
         },
         {
          "key": "值不值得",
-         "value": "做多租户 agent 执行面的应该跟：默认策略变化会影响既有镜像行为（原本被忽略的 seccomp profile 现在真生效），升级前要在测试集群跑一遍，别在生产直接滚。"
-        }
-       ]
-      },
-      {
-       "title": "E2B 在单台双路 NVIDIA Vera 上跑 1,550 个已加载沙箱：调宿主参数把 320 抬到 1,550",
-       "url": "https://e2b.dev/resources/nvidia-vera-brings-faster-compute-to-e2b-sandboxes",
-       "source": "E2B",
-       "summary": "E2B 公布预生产测试：在单台双路 NVIDIA Vera 服务器上，混合负载下每个沙箱循环做一次 CPU 突发、一次 10 MiB 磁盘写和一次暂停，十分之一持续运行；四轮调优后该机在测试的延迟与错误目标内维持 1,400–1,550 个已加载沙箱，1,550 时命令往返延迟 p95 为 255 毫秒；若所有沙箱都持续跑，同一台只到 550。硬件侧 Vera 的单线程算力是 AMD EPYC 9B45 参考平台的 1.5 倍、内存填充吞吐 3.6 倍。真正有信息量的是调参过程：默认宿主配置只撑 320 个沙箱，解决网络邻居调优后到 1,000 个（仍卡在 1,024 设备上限），把 admission caps 与设备/网络参数全部调完才到 1,550——同一台机器，配置差异带来近 5 倍密度。E2B 明确说这是预生产测试，不代表生产容量，也未定义「已加载」的判定口径。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "单机加载沙箱密度的实测：1,400–1,550（混合负载）、550（全持续跑）、p95 255ms，以及从 320 到 1,550 的调参路径。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "沙箱常驻是成本大头：密度上不去，就只能靠多开机或让会话闲置。"
-        },
-        {
-         "key": "值不值得",
-         "value": "和「按会话多路复用 + 空闲挂起」的方案直接相关：密度越高，热池可以留得越大，挂起/恢复的触发阈值就能设得更晚。但数字来自厂商自测，且强依赖 Vera 与调优后的宿主参数，别直接当采购容量用。"
+         "value": "如果你用 gVisor 承载 agent 执行环境，免特权 systemd 与 6 段启动基准是这版最值得跟进的两处；注意这仍是常规周更，想稳就等下一个 20261214 线。"
         }
        ]
       }
      ]
     },
     {
-     "label": "🛠️ AI 工程落地",
-     "title": "🛠️ AI 工程落地",
      "emoji": "🛠️",
+     "title": "AI 工程落地",
+     "en": "AI in Production",
      "items": [
       {
-       "title": "Google 给无代码 BigQuery data agent 补上 AgentOps：配置进 Git，Cloud Build 逐环境晋升",
-       "url": "https://cloud.google.com/blog/products/data-analytics/how-to-build-cicd-pipelines-for-bigquery-data-agents/",
+       "title": "Google 内部 BugFixAgent：双向单测证明补丁有效，一条知识条目把修复从 17 分钟压到 5 分钟",
+       "url": "https://cloud.google.com/blog/topics/systems/bugfixagent-uses-gemini-to-automate-patch-remediation-at-scale/",
+       "summary": "Google AI & Infrastructure 团队公开了内部 BugFixAgent 的做法：把安全扫描发现、sanitizer 崩溃与线上 crash 报告，变成带测试、可评审的代码改动，底层用 Gemini 模型。它不是「让模型写个 diff」——评审者要的是证明：改动确实修了缺陷、没弄坏调用方、没踩团队里那些不在单个文件里的约定。三个机制撑起这份信任：双向单测（前向检查：打上补丁后编译通过且新旧测试都过；反向检查：回退改动但保留新回归测试，必须失败），知识库（按错误类别与缺陷模式索引，只检索同类条目，更新走 agent 生成 + 人工批准的回路），以及仓库绑定（把团队特有规则写进入口）。效果上，一个输入校验 bug 的修复从 17 分钟、9 次提交，降到 5 分钟内、1 次提交，步骤少 78%，修复质量不变。",
+       "tag": "案例",
        "source": "Google Cloud",
-       "summary": "Conversational Analytics 在 BigQuery GA 后，分析师能在 Studio 里几分钟做出并发布 data agent，但把这类无代码 agent 推到企业级要多环境复制，手点必然漂移。给出的 AgentOps 蓝图是：用 Conversational Analytics API 把已发布 agent 的配置（system instructions、verified example queries、glossary 术语、BigQuery 知识源）导出成 config.json 提交到 Git，于是有了版本历史、PR 评审与一键回滚。Cloud Build 在合并 PR 到 stage/main 时触发部署：读版本化配置、保留指令与语义元数据、把 BigQuery 表引用重映射到目标项目，再以编程方式创建或更新 agent，并在 Agent Registry 注册供多 agent 发现，形成 DEV → STG → PRD 的晋升链。文章同时给了可运行的 Python 导出与晋升脚本，强调这是演示级代码、生产要参考其开源仓库。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "把 data agent 的指令、示例查询、术语表、知识源导出为 Git 里的 JSON，用 Cloud Build 做校验与跨项目晋升，并注册到 Agent Registry。"
+         "value": "双向验证把「测试通过」变成「补丁是必要的」；结构化知识库按缺陷类别检索并人工批准入库；仓库绑定承载团队约定；最终仍由人评审合并。"
         },
         {
          "key": "解决什么痛点",
-         "value": "低代码 agent 一旦进入生产，没有版本控制就会出现环境间配置漂移、未评审的 prompt 改动与权限不一致。"
+         "value": "自动生成补丁的瓶颈不是生成，是评审信任成本：一个看起来对的 diff 会让评审者花更多时间去验证，反而更慢。"
         },
         {
          "key": "值不值得",
-         "value": "如果内部已经在批量化做数据类 agent，这套「配置即代码」的骨架可以直接借；但它绑定 BigQuery Conversational Analytics 与 Cloud Build，非 GCP 栈要自己找等价物。"
+         "value": "做内部修 bug / 漏洞修复 agent 的话，双向测试（回退后必须失败）这个门是最值得直接抄的一条，它顺手把「测试写空了」这种自欺也挡住了；知识库部分要注意人工批准，否则会积累噪声。"
         }
        ]
       },
       {
-       "title": "CNCF TAG DevEx 评了 8 个编码 harness：vendor-neutral 不是一个 yes/no",
-       "url": "https://www.cncf.io/blog/2026/12/07/choosing-a-vendor-neutral-ai-coding-harness/",
-       "source": "CNCF",
-       "summary": "CNCF TAG Developer Experience 与社区贡献者做了一次编码 harness 的横向评估，样本是 Claude Code、Codex、OpenCode、Pi、Goose CLI、Cline、Cursor CLI 与 Copilot CLI。核心结论：不能因为「开源」或「支持多家模型」就判定厂商中立——一个闭源 harness 可能支持多家模型并实现开放约定，一个开源 harness 也可能深度依赖单一 provider，甚至把沙箱这类能力留给外部工具。拆开的评估维度包括：模型接收到什么上下文、能执行哪些工具、有什么权限、能否在 CI 或其他自动化里无人值守运行，以及多模型/多 provider 的可替换性。动机很具体：CNCF 维护者与贡献者拿到的 AI 工具补贴与模型访问权限并不一致，harness 只有支持多 provider，贡献者的工具链才不会随订阅变化而被锁死。作者明确说这是快照、不排名。",
+       "title": "Airwallex 的实时风控特征工程：Chronon 定义一次，tiles 预聚合 + Bigtable 扛在线检索",
+       "url": "https://cloud.google.com/blog/products/databases/how-airwallex-ships-real-time-ai-with-zipline-and-bigtable/",
+       "summary": "跨境支付平台 Airwallex 的实时反欺诈与风控模型要在多个区域同时跑几万个特征，痛点是「历史训练数据、实时流更新、低延迟在线服务」三者必须一致，而模型逻辑还在不停变。它用 Google 的托管实时 ML 数据平台 Zipline（基于开源 Chronon 引擎）把特征定义收敛成一份：源数据、实体键、聚合、时间窗口写一次，同时驱动历史回填、定时计算、流式更新与在线检索，不再为每个新信号另建一套管道和 serving 客户端。在线侧的关键设计是 tiles——Chronon 把每个实体的事件按可配置粒度预聚合成时间桶，请求时只需从 Bigtable 取相关桶，减少了每次决策要做的计算；日批任务建历史基线，流式任务持续更新近期桶，基线与流状态分表存放。监控把计算、新鲜度、数据质量与存储健康串起来，能从源数据一路追到在线检索。",
+       "tag": "案例",
+       "source": "Google Cloud",
        "detail": [
         {
          "key": "能做什么",
-         "value": "给出可复用的五维评估框架（上下文、工具、权限、无人值守/CI、provider 可替换性），并用它对齐 8 个主流 CLI harness。"
+         "value": "一份特征定义同时驱动回填、流算与在线取数；预聚合 tiles 存 Bigtable，按决策所需时间窗取桶；Bigtable 用 Data Boost 隔离重读、GC 后台清过期 tile、时间戳过滤在读取时生效。"
         },
         {
          "key": "解决什么痛点",
-         "value": "开源社区在选编码 agent 时，容易被「开源即中立」误导，结果把维护流程绑到单一厂商的订阅与模型上。"
+         "value": "金融实时决策里最贵的不是模型，是特征一致性：训练与线上窗口对不上，模型离线指标再好也会在线上崩；每加一个信号就加一套管道则会失控。"
         },
         {
          "key": "值不值得",
-         "value": "做平台选型时这份维度表比结论有用，尤其「能否无人值守跑 CI」和「权限边界」两条；缺点是快照性质，工具迭代一周就变，值得留的是方法。"
+         "value": "这是少见的「金融风控 + 实时特征平台」一手拆解，对量化/支付场景的特征版本化与延迟预算很有参考价值；但它绑定 GCP（Zipline + Bigtable），自建替代要自己解决流批一致与预聚合。"
+        }
+       ]
+      },
+      {
+       "title": "本地 Qwen4 35B 顶替前沿模型的实测：能替，但要先学会把需求写满",
+       "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+       "summary": "一位开发者用同一份提示词，把「前端 + 后端」的真实工作任务分别交给 Copilot 的 auto 档（解析到 GPT Terra 6.1）和本地跑的 Qwen4 35B A3B（35B 总参、每 token 激活 3B）。规划阶段 Qwen4 更快且质量接近，但漏了安全相关部分；实现阶段 Qwen4 生成速度不差，却因为「猜不准他没写出来的需求」而被反复纠正，最终耗时更长。收尾用 Copilot Review 检查：GPT 的代码 0 个问题，Qwen4 的 2 个问题都是安全问题，根因是规划阶段就没写进去。成本上 GPT 这一轮约 202 credits ≈ 2 美元，本地为 0。作者的结论是半个 yes：能替，但前提是把需求写满、不留空白；省下的实现时间会转移到写更好的需求上，长期看能把 token 支出砍掉约 80%。",
+       "tag": "实测",
+       "source": "Hacker News",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "同一任务双模型对照，看规划质量、纠正次数、review 问题数与成本；本地 Qwen4 35B A3B 的速度不落后，差距集中在「补全隐含需求」。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "本地模型的真实短板不是写代码，而是猜测意图与主动补齐安全/边界条件；这决定了它适不适合无人值守的自动化。"
+        },
+        {
+         "key": "值不值得",
+         "value": "如果你在评估「把日常开发切到本地模型省订阅费」，这篇给了可复现的实验口径（同 prompt、看 review 结果、算纠正成本）；结论对 agent 场景更重要——需求留白越多，本地模型越容易漏安全项。"
         }
        ]
       }
      ]
     },
     {
-     "label": "🛡️ 安全与治理",
-     "title": "🛡️ 安全与治理",
-     "emoji": "🛡️",
+     "emoji": "📊",
+     "title": "产品与商业",
+     "en": "Products & Business",
      "items": [
       {
-       "title": "蚂蚁链开源纯哈希 zkVM zkDTVM：单块证明 3.7 秒，一张 RTX 5090 做到以太坊实时证明",
-       "url": "https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&utm_medium=article",
-       "source": "InfoQ",
-       "summary": "12 月 6 日，蚂蚁数科旗下蚂蚁链开源零知识证明虚拟机 zkDTVM：基于 RISC-V、把 GPU 当首要设计约束（而非事后替换几个热点内核），走纯哈希密码学路线，不依赖椭圆曲线等代数结构，安全假设更简、更易审计。硬数字：在以太坊基金会 EthProofs 统一硬件与可复现规则下，单区块证明时间压到 3.7 秒，打破此前 4.2 秒纪录；是首个在单张消费级 RTX 5090 上达到以太坊实时证明标准的 zkVM；128 位安全强度下证明体积小于 250KB，验证方只需 32 字节验证密钥，可在普通终端甚至浏览器里毫秒级验证。背景是 AI 辅助的量子算法研究正在压缩 RSA/ECC 的时间表——Anthropic 近期公布的 Claude 辅助发现就是触发点之一，纯哈希路线因此重新成为前沿防御焦点。",
+       "title": "Nano Banana 3 对开发者开放：1K/2K 原生出图，可直出 8K 与可编辑分层 SVG",
+       "url": "https://cloud.google.com/blog/topics/developers-practitioners/devs-guide-to-nano-banana-3/",
+       "summary": "Nano Banana 3 通过 Gemini for business 的 API 对开发者开放，重点从「画得像」转向生产控制：原生 1K/2K 出图，也可把已有素材直接升采样到 2K/4K/8K 并落到 Cloud Storage；支持用二值 mask 做受限编辑、把平面图拆成独立视觉层、生成可编辑的分层 SVG。接口上新增 Interactions API，同时保留原有的 generateContent 调用（模型名 gemini-nano-banana-3）。",
+       "tag": "模型",
+       "source": "Google Cloud",
        "detail": [
         {
          "key": "能做什么",
-         "value": "纯哈希 zkVM：3.7 秒/区块、消费级 5090 实时证明、<250KB 证明、32 字节验证密钥。"
+         "value": "分辨率与尺寸可控、mask 局部编辑、图层分解与分层 SVG 输出，走 Interactions API 或原 generateContent。"
         },
         {
          "key": "解决什么痛点",
-         "value": "后量子迁移的难点不是理论而是工程：纯哈希方案过去证明体积大、生成慢、硬件贵，落不了地。"
+         "value": "设计素材进生产流程时，最麻烦的是改一处要重画整张、以及位图无法二次编辑。"
         },
         {
          "key": "值不值得",
-         "value": "对可信 AI 推理与隐私计算这条线有参考价值：把抗量子级别的证明压进单张消费卡，意味着成本可行。局限是场景仍在区块链/隐私证明侧，通用计算证明的适配要另算。"
+         "value": "做视觉素材流水线（尤其是要交付可编辑源文件）的话，分层 SVG 与 mask 编辑是实用增量；纯生成需求用哪个版本差别不大。"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "emoji": "💡",
+     "title": "观点与好文",
+     "en": "Essays",
+     "items": [
+      {
+       "title": "OpenAI 用 Codex 组织漏洞响应：判据先行、跨产品并行，人只留定级与决策",
+       "url": "https://openai.com/index/vulnerability-response-with-ai/",
+       "summary": "OpenAI 讲了自己怎么用 Codex 组织漏洞响应：在补丁可用之前先跨产品评估风险、验证防御措施，把「发现—定级—验证」串成一条可并行的流水。这类内部流程文章的看点不在模型能力，而在它把安全响应里最耗人的一致性工作（同一套判据反复套到不同产品上）交给 agent 批处理，人只留决策与对外沟通。",
+       "tag": "流程",
+       "source": "OpenAI News",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "用 agent 批量套用同一套风险评估与防御验证判据，跨多个产品并行，人留在定级与决策环节。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "安全响应的时间窗里，最贵的是「同一个问题在不同产品上被重复评估一遍」，而漏评一处就是真实风险。"
+        },
+        {
+         "key": "值不值得",
+         "value": "适合作为内部 agent 流程的设计参照（判据先行、人做决策）；不过它是厂商自述，没有量化指标，价值在流程骨架不在结论。"
         }
        ]
       }
@@ -344,55 +431,78 @@
    "label": "☸️ 基础设施板块",
    "categories": [
     {
-     "label": "🤖☸️ K8s × AI",
-     "title": "🤖☸️ K8s × AI",
-     "emoji": "🤖",
+     "emoji": "🤖☸️",
+     "title": "K8s × AI",
+     "en": "K8s × AI",
      "items": [
       {
-       "title": "vLLM 把整张 GPU 睡干净：colocated RL 里 sleep 占用从 16,730 MiB 压到 3 MiB",
-       "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
-       "source": "vLLM Blog",
-       "summary": "vLLM 与 NVIDIA、阿里云合作解决 colocated RL 的老问题：rollout 之间 vLLM 要睡，但睡着的 vLLM 留在 GPU 上的每一字节都是训练器拿不到的内存。在 GB300 单节点、DeepSeek-V4.1-Flash DP4EP4（驱动 610）上，level-1 sleep（权重留宿主内存、丢 KV cache）期间最忙 GPU 的占用从 16,730 MiB 降到 3 MiB，首次循环之后 sleep 3–6 秒、wake 4–7 秒，精度不变。已合入 main 的关键改动：API server 不再创建 CUDA context（单这一项就省 3,410 MiB，且只压在 GPU0）、host 权重备份改用 cudaHostAlloc 并锁定、graph pool 释放、NCCL suspend、单机 TP 的 CUDACheckpointExecutor；DP+EP 的 checkpoint 仍需 fork 补丁与未合并的 NCCL PR。对比重启：重启要重新加载权重 135–175 秒、重捕 118 个 CUDA graph 79–118 秒（每卡 9 GiB），而 wake 只要 2–7 秒且保留 graph。在 46B dense 模型上用 FSDP2 训练时，vLLM 只要留在 12.6 GiB 以内就能放下 micro-batch 2，值 6–7% 吞吐；再省下去收益不足 1%。",
+       "title": "Kueue v0.21 接上 Karpenter：CapacityBuffer 准入检查让作业等到节点真的有空再放行",
+       "url": "https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/",
+       "summary": "批处理与 AI/ML 集群常在「按需伸缩」上出问题：Kueue 负责决定作业何时能起，Karpenter 负责加节点，但此前 Kueue 没有向 Karpenter 询问容量的通道，会出现作业已被准入、节点却还没到的情况——作业在 Pending 里空转，配额与队列统计也被污染。Kueue v0.21 引入 CapacityBuffer 准入检查（alpha），通过 Karpenter 支持的 CapacityBuffer API 向 autoscaler 要容量，只有 Karpenter 回报「有位置」之后才真正准入。",
+       "tag": "调度",
+       "source": "Kubernetes Blog",
        "detail": [
         {
          "key": "能做什么",
-         "value": "把 sleep 的残留内存压到 3 MiB：去掉 API server 的 CUDA context、host 备份改 pinned、graph pool 释放、NCCL suspend，再用驱动级 checkpoint 把剩余驱动态搬到宿主。"
+         "value": "新增一个准入检查阶段：Kueue 调 CapacityBuffer API 申请容量，等 Karpenter 确认可容纳后才放行 Pod。"
         },
         {
          "key": "解决什么痛点",
-         "value": "GPU 共享场景下，推理进程「睡了但仍占显存」直接吃掉训练 batch size，过去只能二选一：重启换内存，或缩小 batch。"
+         "value": "抢占式扩容下的「假启动」：作业被标记运行却长时间拿不到节点，监控与配额都失真，训练任务还会白等调度窗口。"
         },
         {
          "key": "值不值得",
-         "value": "做 GPU 共享/共置（K8s 上 RL、推理与训练混跑）的应该跟这篇：它给的是逐项内存账本与对应 PR，能直接对上你们的碎片化问题。门槛是要 DP+EP 的完整路径还得等 NCCL PR 合入。"
+         "value": "自建 GPU 池并同时用 Kueue + Karpenter 的话，这个检查直接对着你的痛点；注意是 alpha，先在小队列上验证再放到生产队列。"
+        }
+       ]
+      },
+      {
+       "title": "vLLM v0.35.0：默认镜像切到 Python 3.14 + CUDA 13.2，Kimi K3.1 Pro 与 Inkling 2 进支持列表",
+       "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+       "summary": "这个版本量很大：1709 个提交、571 位贡献者（193 位新人）。基础设施层面所有发布镜像默认从 Python 3.12 升到 3.14，CUDA 默认从 13.0 升到 13.2.1（FlashInfer 0.7.6.post1），ROCm 升到 10.1。模型侧新增 Kimi K3.1 Pro（Blackwell 与 MI355X 全链路可服务，含 P/D 分离与 GQA DSpark 草稿）、Thinking Machines 的 Inkling 2 Small（594B-A17B、1M 上下文）与 Mini、腾讯 HY4/HY4 Flash 多模态、Nemotron Shortcut、DeepSeek-V4.1 在 A100/H100 上的支持等。性能上 GB300 的 GLM-5.3-Flash 默认开 latency_specialized（端到端吞吐 +27%），Qwen4Exp 的 Blackwell FP8 QSA 解码/校验 2.63 倍。破坏性变更要留意：Mamba1 模型与内核移除、lm-format-enforcer 结构化输出后端移除、DBRX/TeleChat 等模型下线、embedding/lm_head LoRA 改为需显式开启。",
+       "tag": "版本",
+       "source": "GitHub Release",
+       "oss": true,
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "1709 提交；默认 Python 3.14 + CUDA 13.2.1 + ROCm 10.1；新模型覆盖 Kimi K3.1 Pro、Inkling 2、HY4；GB300/Qwen4Exp 一批内核级提速；24 个安全修复。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "自建推理服务的版本管理成本：PyTorch/CUDA/Python 三者版本互相牵扯，模型上新又要求镜像跟着换。"
+        },
+        {
+         "key": "值不值得",
+         "value": "自建 vLLM 的话这版必须做一次兼容性评估（Python 3.14 + CUDA 13.2 是硬迁移），特别是还在用 Mamba1 模型或 lm-format-enforcer 的；纯粹追新模型能力则直接受益。"
         }
        ]
       }
      ]
     },
     {
-     "label": "☸️ K8s 核心技术",
-     "title": "☸️ K8s 核心技术",
-     "emoji": "☸️",
+     "emoji": "☁️",
+     "title": "云原生周边",
+     "en": "Cloud Native",
      "items": [
       {
-       "title": "containerd 2.4.3：解包时不再误判拉取无进度，默认 AppArmor 拒 AF_ALG/AF_VSOCK",
-       "url": "https://github.com/containerd/containerd/releases/tag/v2.4.3",
-       "source": "GitHub",
-       "oss": true,
-       "summary": "2.4.3 修了几处会直接卡住节点的行为：镜像拉取在解包层时被误判「无进度」而取消（CRI）、从没配 pull 能力的 registry host 拉取、鉴权失败时 push 无限挂起、content copy 把 \"-1\" 当未知大小拒绝。安全侧收紧默认 AppArmor profile：拒绝 AF_ALG 与 AF_VSOCK socket；同时修了 profile 叠加时同容器内进程之间的信号与 ptrace 被误拒的问题——两个方向一起动，说明默认策略被重新校准过。运行时还有：runc shim 删除进程时 task 状态查询超时、shim State 调用超时时 task 从 list/get 里消失；rootless + tmpfs root 在 Linux 6.6+ 上的 overlay 删除/重命名失败。",
+       "title": "语言运行时该算应用的一部分还是平台的一部分：CNCF 给了三种交付模式的分界线",
+       "url": "https://www.cncf.io/blog/2026/12/08/is-your-language-runtime-part-of-the-app-or-part-of-the-platform/",
+       "summary": "Dockerfile 第一行 FROM python:3.13 看起来属于应用，但它实际决定了谁拥有运行时、CVE 来了多久能打上补丁、以及多少个镜像要重建。这篇文章横向比较三种交付语言运行时的模式：与应用同镜像（自包含、可移植，但运行时补丁节奏被每个应用的构建流水线绑住）、把运行时提到平台层统一供给、以及混合。判断依据不是技术优劣，而是团队怎么组织——谁能承担补丁责任、谁拥有重建流水线。文章配了可运行的示例。",
+       "tag": "实践",
+       "source": "CNCF Blog",
        "detail": [
         {
          "key": "能做什么",
-         "value": "CRI 拉取误取消、push 挂死、content 大小判断的修复，外加默认 AppArmor 拒绝 AF_ALG/AF_VSOCK 与叠加 profile 的误拒修复。"
+         "value": "把「运行时归属」显式化：镜像内自带 / 平台统一提供 / 混合，各自配套基镜像策略、准入校验与自动重建。"
         },
         {
          "key": "解决什么痛点",
-         "value": "节点上「拉一半失败」和「push 卡住」类故障很难归因，往往被当成网络问题排半天；默认 AppArmor 又常在升级后打出意外的 deny。"
+         "value": "基础镜像 CVE 爆发时，最常见的窘境是几十个应用各自重建、节奏不齐，平台侧又无法一次性推补丁。"
         },
         {
          "key": "值不值得",
-         "value": "生产集群值得排期升：这批都是低频但致命的路径。升级前在预发跑一遍带 AppArmor 的 workload，确认没有依赖 AF_ALG/AF_VSOCK 的（如部分加解密/加速组件）。"
+         "value": "正在定集群基线镜像与准入策略的话，这篇给的是决策框架而不是工具推荐，适合拿去和团队对齐「谁负责运行时补丁」；示例可跑，验证成本低。"
         }
        ]
       }
@@ -403,30 +513,12 @@
  ],
  "flash": [
   {
-   "title": "Kubernetes v1.39.0-alpha.0：1.39 周期首个 alpha",
-   "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.39.0-alpha.0",
-   "source": "GitHub"
+   "title": "microsandbox v0.9.0-rc.2：修 linux-jail-v1 的 supervisor bug 与诊断输出",
+   "url": "https://github.com/superradcompany/microsandbox/releases/tag/v0.9.0-rc.2"
   },
   {
-   "title": "HAMi v2.11.1：Hygon 资源名可配，HAMi-core 跟进 vLLM CI",
-   "url": "https://github.com/Project-HAMi/HAMi/releases/tag/v2.11.1",
-   "source": "GitHub"
-  },
-  {
-   "title": "Gemini CLI v0.72.1：往 v0.72.0 上 cherry-pick 一个修复",
-   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1",
-   "source": "GitHub"
-  },
-  {
-   "title": "Codex 0.176.0-alpha.38：0.176 线同日连发多个 alpha",
-   "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0-alpha.38",
-   "source": "GitHub"
-  },
-  {
-   "title": "vLLM v0.35.0rc2：修 XPU 上 Qwen3-30B 与 V1 KV connector 路径",
-   "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc2",
-   "source": "GitHub"
+   "title": "gVisor 20261207.1：把 master 上的 seccomp 修复摘到 20261207 线",
+   "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261207.1"
   }
- ],
- "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
+ ]
 }
