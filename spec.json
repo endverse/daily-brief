@@ -3,7 +3,7 @@
   "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
   "header": {
     "title": "📰 AI & 基础设施早报",
-    "subtitle": "2026 年 12 月 09 日 · 星期三 · 第077期",
+    "subtitle": "2026 年 12 月 10 日 · 星期四 · 第078期",
     "template": "indigo",
     "icon": "myai_colorful"
   },
@@ -11,23 +11,23 @@
   "blocks": [
     {
       "type": "markdown",
-      "content": "**🔥 今日重点**\n\n1. **AWS 开源 Strands Factory：把分诊、修 bug、审 PR 拆成一套可跑起来的「软件工厂」**\n亚马逊云科技 Strands 团队把内部做法整理成 Strands Factory 参考架构开源，基于 Strands Harness 与 Harness SDK，跑在客户自己 AWS 账户的 Bedrock AgentCore Runtime 上。安全边界是这套设计里最硬的部分：凭证、会话、记忆留在不可执行 shell 的 agent 运行时，模型生成的命令只在带 shell、git 和 40 GiB 持久卷的沙箱里执行，没有沙箱就拒绝启动。\n\n2. **Anthropic 12 月 8 日新版 Usage Policy：新增「禁止研发密码学攻击」**\nAnthropic 的 Usage Policy 在 2026 年 12 月 8 日换版，新增一节「Do Not Develop Cryptographic Attacks」：禁止用 Claude 开发新的或改良的、破解现实系统中广泛部署加密的方法，也禁止开发求解其安全所依赖数学问题的新方法。豁免覆盖教学、解释已发表工作、实现加密与设计新加密方案；护栏已上线 Opus 5.5、Fable 5.2、Mythos 5.2，命中标记为 cryptanalysis，官方估影响 <0.006% 的 Opus 会话。"
+      "content": "**🔥 今日重点**\n\n1. **DigitalOcean MicroVM 正式可用：Firecracker 一会话一内核，空闲毫秒级暂停且不计费**\nDigitalOcean 把 MicroVM 转正式可用：Firecracker 让每个 agent 会话跑在自己的内核上，空闲（比如等人审批）时自动暂停并保留状态，恢复毫秒级、暂停期间不计费；API key 走网络路径注入而不落进 VM，支持检查点复用预配环境与失败工作流自动恢复。\n\n2. **Mazda 让 Astra 在 Codex 里改整车气动：16 个 agent 分 4 队并行，24 小时试几十版型面**\nOpenAI 披露与 Mazda 的合作：把设计仿真规范写成 Codex skills，Astra 自主在 NX 里改形、用 HyperMesh 划网格、跑碰撞与 OpenFOAM 仿真并按结果迭代；crash can 在仿真里吸能接近 2 倍，前脸板 24 小时试几十版、局部压损降 12.8%，整车复算却总阻力反升，于是改成 16 个 agent 分 4 队并行优化。"
     },
     {
       "type": "hr"
     },
     {
       "type": "markdown",
-      "content": "**📌 今日看点**\n\n🧠 **模型与研究**：MiniMax-M4 把 KV 卸到 SSD；金融长程基准硬门跌破 40 分\n🧩 **Agent & Skill**：超长任务流下记忆不可靠；HF 在真 harness 里训 LoRA\n🧭 **Agent 工具链**：Claude Code 锁配额档位；opencode 原生端内存 <100MB\n🏖️ **沙箱与运行时**：gVisor 免特权跑 systemd，启动拆 6 段可测\n🛠️ **AI 工程落地**：双向单测换评审信任；Airwallex 特征只定义一次\n📊 **产品与商业**：Nano Banana 3 开放 API，可出 8K 与分层 SVG\n💡 **观点与好文**：Codex 组织漏洞响应，人只留定级与决策\n🤖☸️ **K8s × AI**：Kueue 等 Karpenter 确认容量再准入；vLLM 0.35 切 Python 3.14\n☁️ **云原生周边**：运行时归属三分法，决定 CVE 补丁节奏"
+      "content": "**📌 今日看点**\n\n🧠 **模型与研究**：agent 4 小时搜出部署专用量化，比 NVFP4 快 1.23×；昇腾 910B 上视频快 66×\n🧩 **Agent & Skill**：无标准答案也能长技能；AWS 把数据字典做成 agent 可查图谱\n🧭 **Agent 工具链**：Claude Code 网关短 token 入口；Orca 撞额度自动切账号\n🏖️ **沙箱与运行时**：Kitesurf 每页一个 Dynamic Worker，CDP 兼容 Puppeteer\n🛠️ **AI 工程落地**：Perplexity 从 Slack 触发 Codex，直接吐 PR\n📊 **产品与商业**：OpenAI 实测中位查询 0.33 Wh、机房耗水 0.002 mL\n💡 **观点与好文**：LLM 生成 UI 的异味清单，可粘给 agent 跑审计\n🛡️ **安全与治理**：两家披露测试模型时发现现用密码学的数学弱点\n🤖☸️ **K8s × AI**：KServe 加 SGLang 运行时；Dynamo 更新不再掐 prefill\n☸️ **K8s 核心技术**：1.37.4 等三线补丁修 DRA admin access；Rook 修四个 GHSA"
     },
     {
       "type": "grey",
-      "content": "共 2 条重点 + 9 个板块 20 条精选 + 2 条快讯 · 数据源覆盖 72 小时"
+      "content": "共 2 条重点 + 10 个板块 17 条精选 + 2 条快讯 · 数据源覆盖 72 小时"
     }
   ],
   "button": {
     "text": "📖 阅读今日早报全文",
-    "url": "https://endverse.github.io/daily-brief/2026/2026-12-09.html"
+    "url": "https://endverse.github.io/daily-brief/2026/2026-12-10.html"
   },
   "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
