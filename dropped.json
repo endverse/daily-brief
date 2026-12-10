@@ -1,456 +1,118 @@
 [
- {
-  "title": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
-  "url": "https://huggingface.co/papers/2611.27112",
-  "summary": "Teams put a one-page rules file in a repository and call it a control on coding agents. A registered study found agents rarely look up a repository's contribution rules. I asked the security question: what does a rules file do at a boundary, against a gate? I tested one 278-word rules file, with hypotheses and analysis code deposited first. Claude Code, Codex CLI, Gemini CLI and OpenCode with DeepSeek worked through 20 small repositories with hidden tests, 12 for three of them. Three agents met ",
-  "published": "2026-11-19T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 1
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 13,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
-  "url": "https://huggingface.co/papers/2611.34232",
-  "summary": "Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon workflows that span multiple operating systems and persistent application states. We introduce OS-Omni, a live cross-platform benchmark and execution environment for evaluating computer-using agents across Windows, Ubuntu,",
-  "published": "2026-11-24T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 114
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 9,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
-  "url": "https://huggingface.co/papers/2611.34852",
-  "summary": "Deep research agents gather information from multiple sources and synthesize it into reports on complex, open-ended questions. Existing benchmarks assess report quality along several dimensions, but lack a dedicated knowledge-centric evaluation of which research directions a report covers and how deeply it explores them. We introduce DRBench Pro, a benchmark that makes structured knowledge coverage the primary evaluation target. Our automated pipeline builds local knowledge trees from Wikipedia ",
-  "published": "2026-11-24T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 25
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
-  "url": "https://huggingface.co/papers/2611.34813",
-  "summary": "Video generation models are increasingly evaluated as visual reasoners: given a first frame and a natural-language prompt, can the model produce the video in which the specified task is carried out? The paradigm is considered advantageous because the reasoning is native to the visual medium, unfolding directly in the frames rather than through language or code. Whether this native route is in fact the more reliable path to visual reasoning has not been tested against a symbolic alternative under",
-  "published": "2026-11-24T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 63
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL",
-  "url": "https://huggingface.co/papers/2611.34363",
-  "summary": "Reinforcement learning (RL) for text-to-SQL agents pays a query when its result matches the reference on one database. However, a wrong query can match by luck when the data lack the rows that expose its bug. We study a counterfactual-database (CF) reward that also runs the final query on a few hidden, code-generated copies of the database and pays only if all results match (strict form) or by the share matched (mean form). On 1,302 synthetic audit questions, the strict form lowers the share of ",
-  "published": "2026-11-24T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 4
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "obra/superpowers",
-  "url": "https://github.com/obra/superpowers",
-  "summary": "An agentic skills framework &amp; software development methodology that works.",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "GitHub Trending",
-  "source_cat": "AI-开源",
-  "extra": {
-   "trending": true,
-   "stars_today": "819"
-  },
-  "board": "AI 板块",
-  "category": "Agent & Skill",
-  "oss": true,
-  "hot_score": 6,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "HKUDS/CLI-Anything",
-  "url": "https://github.com/HKUDS/CLI-Anything",
-  "summary": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "GitHub Trending",
-  "source_cat": "AI-开源",
-  "extra": {
-   "trending": true,
-   "stars_today": "561"
-  },
-  "board": "AI 板块",
-  "category": "Agent & Skill",
-  "oss": true,
-  "hot_score": 6,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "cathrynlavery/diagram-design",
-  "url": "https://github.com/cathrynlavery/diagram-design",
-  "summary": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "GitHub Trending",
-  "source_cat": "AI-开源",
-  "extra": {
-   "trending": true,
-   "stars_today": "495"
-  },
-  "board": "AI 板块",
-  "category": "Agent 工具链",
-  "oss": true,
-  "hot_score": 9,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "如何让Agent 记得住、查得准、改得对？",
-  "url": "https://www.infoq.cn/article/DUG6LEgK9Vi4sGy6QYTW?utm_source=rss&utm_medium=article",
-  "summary": "点击查看原文>",
-  "published": "2026-11-27T17:25:02+00:00",
-  "source": "InfoQ中国",
-  "source_cat": "AI-中文",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "Agent & Skill",
-  "oss": false,
-  "hot_score": 6,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "给 AI 编码智能体装上知识库，反而更费 Token？JioHotstar 测完六种方案，文件搜索依然能打",
-  "url": "https://www.infoq.cn/article/Ql4GGMIEqA3bI2W2lh7h?utm_source=rss&utm_medium=article",
-  "summary": "点击查看原文>",
-  "published": "2026-11-27T15:00:00+00:00",
-  "source": "InfoQ中国",
-  "source_cat": "AI-中文",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "Agent & Skill",
-  "oss": false,
-  "hot_score": 6,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "DoorDash利用AI智能体将生鲜杂货复购延迟从16秒降至2秒",
-  "url": "https://www.infoq.cn/article/2uDBVKjk3kJXRb6CqQfu?utm_source=rss&utm_medium=article",
-  "summary": "点击查看原文>",
-  "published": "2026-11-27T13:00:00+00:00",
-  "source": "InfoQ中国",
-  "source_cat": "AI-中文",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "Agent & Skill",
-  "oss": false,
-  "hot_score": 6,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and c",
-  "url": "https://www.anthropic.com/news/ipo-close",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Anthropic prices initial public offering Today Anthropic, PBC priced its initial public offering of its Class A common stock.AnnouncementsNo",
-  "url": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Anthropic launches roadshow for proposed initial public offeringToday Anthropic, PBC launched the roadshow for its proposed initial public o",
-  "url": "https://www.anthropic.com/news/roadshow-launch",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "产品与商业",
-  "oss": false,
-  "hot_score": 19,
-  "is_hot": true,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "AI for Science expands to foundations and research institutionsWe’re highlighting 20 scientific foundations, institutions, and research grou",
-  "url": "https://www.anthropic.com/news/ai-for-science-expands-foundations-research-institutions",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Expanding our partnership with GSA to bring Claude to all levels of governmentWe are expanding our partnership with the General Services Adm",
-  "url": "https://www.anthropic.com/news/expanding-partnership-gsa",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "产品与商业",
-  "oss": false,
-  "hot_score": 16,
-  "is_hot": true,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Anthropic files S-1 with the SEC for proposed initial public offeringToday, Anthropic, PBC filed a registration statement on Form S-1 with t",
-  "url": "https://www.anthropic.com/news/s1-sec",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Donating Agent Skills to the Agentic AI FoundationWe’re donating Agent Skills, the open standard that gives AI agents specialized knowledge ",
-  "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "Agent & Skill",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Investing in the public benefitWe’re committing a portion of Anthropic’s shares to the Anthropic Public Benefit Fund, a new entity with a st",
-  "url": "https://www.anthropic.com/news/public-benefit-fund",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "An update on independent evaluatorsTo evaluate the safety of our systems, Anthropic is giving employee-like access to a team from METR, a no",
-  "url": "https://www.anthropic.com/news/an-update-on-independent-evaluators",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "AI 工程落地",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Preparing for the 2026 US midtermsEarlier this year, we shared an update on our election safeguards. Here, we outline how we’ve continued to",
-  "url": "https://www.anthropic.com/news/2026-us-midterms",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Anthropic opens Singapore office and signs MOU with the Government of SingaporeAnthropic has opened an office in Singapore and signed an MOU",
-  "url": "https://www.anthropic.com/news/singapore-office-opening",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Strengthening our defenses against distillation attacksIllicit distillation allows model developers to copy frontier AI capabilities without",
-  "url": "https://www.anthropic.com/news/distillation-defenses",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "安全与治理",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Introducing the Anthropic Cyber MissionWe’re launching the Anthropic Cyber Mission, a long-term commitment to securing the systems everyone ",
-  "url": "https://www.anthropic.com/news/anthropic-cyber-mission",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "产品与商业",
-  "oss": false,
-  "hot_score": 16,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "2026 Usage Policy updateWe’re publishing a new version of our Usage Policy. In this post, we summarize the changes we’ve made.PolicyOct 8, 2",
-  "url": "https://www.anthropic.com/news/2026-usage-policy-update",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "平台政策与风控",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Building on our commitment to American scientific discoveryAnthropic is committing $150 million over three years to the Genesis Mission, a f",
-  "url": "https://www.anthropic.com/news/genesis-mission-commitment",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Expanding the Cyber Verification ProgramWe’re launching a new, expanded version of our Cyber Verification Program, which makes advanced cybe",
-  "url": "https://www.anthropic.com/news/cyber-verification-program",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "产品与商业",
-  "oss": false,
-  "hot_score": 16,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Anthropic invests $100 million to train 10,000 engineers and tackle the enterprise AI talent gapAnthropic is investing $100 million in Claud",
-  "url": "https://www.anthropic.com/news/claude-frontier-academy",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- },
- {
-  "title": "Barclays scales Claude to upgrade operations and improve client experience Barclays, the British universal bank, is expanding its strategic ",
-  "url": "https://www.anthropic.com/news/barclays-scales-claude",
-  "summary": "",
-  "published": "2026-11-29T00:31:00.061112+00:00",
-  "source": "Anthropic News",
-  "source_cat": "AI-官方",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "Agent 工具链",
-  "oss": false,
-  "hot_score": 16,
-  "is_hot": false,
-  "drop_reason": "URL-in-archive"
- }
+ [
+  "Scaling a coordinated response to critical vulnerabilities",
+  "url:2026/2026-12-09.html"
+ ],
+ [
+  "ruvnet/ruflo",
+  "url:2026/2026-10-17.html"
+ ],
+ [
+  "mksglu/context-mode",
+  "url:2026/2026-10-01.html"
+ ],
+ [
+  "Kueue Now Works with Karpenter: Capacity-Aware Admission with Capacity",
+  "url:2026/2026-12-09.html"
+ ],
+ [
+  "Is your language runtime part of the app or part of the platform?",
+  "url:2026/2026-12-09.html"
+ ],
+ [
+  "Choosing a vendor-neutral AI coding harness",
+  "url:2026/2026-12-08.html"
+ ],
+ [
+  "Building a bug-fixing agent that proves its patches and gets better as",
+  "url:2026/2026-12-09.html"
+ ],
+ [
+  "Developer's guide to Nano Banana 3",
+  "url:2026/2026-12-09.html"
+ ],
+ [
+  "How Airwallex ships real-time AI with Zipline and Bigtable",
+  "url:2026/2026-12-09.html"
+ ],
+ [
+  "Automating CI/CD and AgentOps for BigQuery data agents",
+  "url:2026/2026-12-08.html"
+ ],
+ [
+  "Joint statement on transition to post-quantum cryptographySecurityDec ",
+  "url:2026/2026-12-05.html"
+ ],
+ [
+  "Anthropic announces closing of initial public offering, including full",
+  "url:2026/2026-11-23.html"
+ ],
+ [
+  "Anthropic prices initial public offeringToday Anthropic, PBC priced it",
+  "url:2026/2026-11-19.html"
+ ],
+ [
+  "Anthropic launches roadshow for proposed initial public offeringToday ",
+  "url:2026/2026-11-13.html"
+ ],
+ [
+  "AI for Science expands to foundations and research institutionsWe’re h",
+  "url:2026/2026-11-12.html"
+ ],
+ [
+  "Expanding our partnership with GSA to bring Claude to all levels of go",
+  "url:2026/2026-10-28.html"
+ ],
+ [
+  "Anthropic files S-1 with the SEC for proposed initial public offeringT",
+  "url:2026/2026-10-27.html"
+ ],
+ [
+  "Donating Agent Skills to the Agentic AI FoundationWe’re donating Agent",
+  "url:2026/2026-10-23.html"
+ ],
+ [
+  "Investing in the public benefitWe’re committing a portion of Anthropic",
+  "url:2026/2026-10-26.html"
+ ],
+ [
+  "An update on independent evaluatorsTo evaluate the safety of our syste",
+  "url:2026/2026-10-19.html"
+ ],
+ [
+  "Preparing for the 2026 US midtermsEarlier this year, we shared an upda",
+  "url:2026/2026-10-16.html"
+ ],
+ [
+  "Anthropic opens Singapore office and signs MOU with the Government of ",
+  "url:2026/2026-10-17.html"
+ ],
+ [
+  "Strengthening our defenses against distillation attacksIllicit distill",
+  "url:2026/2026-10-21.html"
+ ],
+ [
+  "Introducing the Anthropic Cyber MissionWe’re launching the Anthropic C",
+  "url:2026/2026-10-09.html"
+ ],
+ [
+  "2026 Usage Policy updateWe’re publishing a new version of our Usage Po",
+  "url:2026/2026-10-17.html"
+ ],
+ [
+  "Building on our commitment to American scientific discoveryAnthropic i",
+  "url:2026/2026-10-10.html"
+ ],
+ [
+  "Expanding the Cyber Verification ProgramWe’re launching a new, expande",
+  "url:2026/2026-10-07.html"
+ ],
+ [
+  "Anthropic invests $100 million to train 10,000 engineers and tackle th",
+  "url:2026/2026-10-03.html"
+ ],
+ [
+  "Barclays scales Claude to upgrade operations and improve client experi",
+  "url:2026/2026-10-02.html"
+ ]
 ]
