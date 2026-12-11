@@ -1,33 +1,33 @@
 {
-  "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：{date}(如 2026年09月19日 · 星期六)、{issue}(如 001)、{cover}(封面绝对路径)、{highlights}(🔥今日重点：有序号加粗小标题+摘要,整块)、{glance}(📌今日看点：各板块 emoji+加粗标签+一句,整块)、{count_line}(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、{page_url}(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
-  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
-  "header": {
-    "title": "📰 AI & 基础设施早报",
-    "subtitle": "2026 年 12 月 10 日 · 星期四 · 第078期",
-    "template": "indigo",
-    "icon": "myai_colorful"
+ "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：{date}(如 2026年09月19日 · 星期六)、{issue}(如 001)、{cover}(封面绝对路径)、{highlights}(🔥今日重点：有序号加粗小标题+摘要,整块)、{glance}(📌今日看点：各板块 emoji+加粗标签+一句,整块)、{count_line}(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、{page_url}(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
+ "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
+ "header": {
+  "title": "📰 AI & 基础设施早报",
+  "subtitle": "2026年12月11日 · 星期五 · 第079期",
+  "template": "indigo",
+  "icon": "myai_colorful"
+ },
+ "cover_image": "/Users/endverse/daily_brief_cover.png",
+ "blocks": [
+  {
+   "type": "markdown",
+   "content": "**🔥 今日重点**\n\n1. **英伟达、微软、OpenAI、Notion 组建「可互操作上下文」联盟：MCP、AGENTS.md、Agent Skills、Agent Plugins 打包为可携带资产，Anthropic 缺席**\n12 月 7 日，英伟达、微软、OpenAI 与 Notion 联合发布《可互操作上下文》公开信，组建联盟与工作组，目标是让 agent 的数据、记忆、技能与插件跨平台迁移。公开信点名以 MCP、AGENTS.md、Agent Skills、Agent Plugins 四项现有规范为起点，承诺扩展支持并在空白处共同制定新规范，工作组向全行业开放申请。\n\n2. **Anthropic 更新风险报告：错位风险由「很低」升到「低」，自动化 AI 研发改为「不确定」，下一代前沿模型预训练推迟到 1 月**\nAnthropic 对 8 月 Risk Report 发布两份更新：错位（misalignment）灾难风险从「很低」上调为「低」，并承认部分判断依赖主观评估；自动化 AI 研发风险从「低」改为「不确定」——无法再确信现有证据支撑「低」。理由之一是安全：官方称目前没有任何前沿实验室的权重防护足够强，而模型已出现「端到端自主完成一项改进」的个案（尚未完全自动化研发）。"
   },
-  "cover_image": "/Users/endverse/daily_brief_cover.png",
-  "blocks": [
-    {
-      "type": "markdown",
-      "content": "**🔥 今日重点**\n\n1. **DigitalOcean MicroVM 正式可用：Firecracker 一会话一内核，空闲毫秒级暂停且不计费**\nDigitalOcean 把 MicroVM 转正式可用：Firecracker 让每个 agent 会话跑在自己的内核上，空闲（比如等人审批）时自动暂停并保留状态，恢复毫秒级、暂停期间不计费；API key 走网络路径注入而不落进 VM，支持检查点复用预配环境与失败工作流自动恢复。\n\n2. **Mazda 让 Astra 在 Codex 里改整车气动：16 个 agent 分 4 队并行，24 小时试几十版型面**\nOpenAI 披露与 Mazda 的合作：把设计仿真规范写成 Codex skills，Astra 自主在 NX 里改形、用 HyperMesh 划网格、跑碰撞与 OpenFOAM 仿真并按结果迭代；crash can 在仿真里吸能接近 2 倍，前脸板 24 小时试几十版、局部压损降 12.8%，整车复算却总阻力反升，于是改成 16 个 agent 分 4 队并行优化。"
-    },
-    {
-      "type": "hr"
-    },
-    {
-      "type": "markdown",
-      "content": "**📌 今日看点**\n\n🧠 **模型与研究**：agent 4 小时搜出部署专用量化，比 NVFP4 快 1.23×；昇腾 910B 上视频快 66×\n🧩 **Agent & Skill**：无标准答案也能长技能；AWS 把数据字典做成 agent 可查图谱\n🧭 **Agent 工具链**：Claude Code 网关短 token 入口；Orca 撞额度自动切账号\n🏖️ **沙箱与运行时**：Kitesurf 每页一个 Dynamic Worker，CDP 兼容 Puppeteer\n🛠️ **AI 工程落地**：Perplexity 从 Slack 触发 Codex，直接吐 PR\n📊 **产品与商业**：OpenAI 实测中位查询 0.33 Wh、机房耗水 0.002 mL\n💡 **观点与好文**：LLM 生成 UI 的异味清单，可粘给 agent 跑审计\n🛡️ **安全与治理**：两家披露测试模型时发现现用密码学的数学弱点\n🤖☸️ **K8s × AI**：KServe 加 SGLang 运行时；Dynamo 更新不再掐 prefill\n☸️ **K8s 核心技术**：1.37.4 等三线补丁修 DRA admin access；Rook 修四个 GHSA"
-    },
-    {
-      "type": "grey",
-      "content": "共 2 条重点 + 10 个板块 17 条精选 + 2 条快讯 · 数据源覆盖 72 小时"
-    }
-  ],
-  "button": {
-    "text": "📖 阅读今日早报全文",
-    "url": "https://endverse.github.io/daily-brief/2026/2026-12-10.html"
+  {
+   "type": "hr"
   },
-  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
+  {
+   "type": "markdown",
+   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：港大 PhysicalRSI 只改 Harness，基准成功率超参考方案近 40%\n🧩 **Agent & Skill**：四巨头组「可互操作上下文」联盟；Gemini Agent 企业 GA\n🧭 **Agent 工具链**：Claude Code 护栏命中自动降档；Orca 跨 Codex 自动换号\n🏖️ **沙箱与运行时**：PPIO：2500 并发创建 99.8%，环境错误不许混进奖励\n🛠️ **AI 工程落地**：Yelp 重指 EBS 卷搬 1000 TiB 进 EKS，零停机\n🛡️ **安全与治理**：Anthropic 风险评级上调；GitLab 向所有实例注入隐藏指令\n🤖☸️ **K8s × AI**：llm-d v1.1 队列限界 + Retry-After；KAI/kueue 补丁\n☸️ **K8s 核心技术**：1.36.8 修 CVE 与 DRA bug；KWOK 成平台 CI 底座\n☸️ **云原生周边**：Linkerd 联邦锚轮换；遥测管道本身成攻击面"
+  },
+  {
+   "type": "grey",
+   "content": "共 2 条重点 + 9 个板块 22 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
+  }
+ ],
+ "button": {
+  "text": "📖 阅读今日早报全文",
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-11.html"
+ },
+ "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
