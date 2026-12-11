@@ -1,20 +1,21 @@
 ======================================================================
-处理报告  (原始 249 条)
+处理报告  (原始 263 条)
 ======================================================================
 
-① 过滤: 保留 220 条, 过滤掉 29 条
+① 过滤: 保留 217 条, 过滤掉 46 条
    过滤掉的样例(非AI相关):
-     ✗ [GitHub Trending] rancher/rancher
+     ✗ [GitHub Trending] zed-industries/gpui
+     ✗ [GitHub Trending] koala73/worldmonitor
      ✗ [GitHub Trending] elastic/elasticsearch
      ✗ [GitHub 升星repo] tiann/iDroid
-     ✗ [GitHub 升星repo] BladesmithNote/DolphinPro
-     ✗ [GitHub 升星repo] RapidMartinRenew/XMRigEnhanced
-     ✗ [GitHub 升星repo] RollerWarehouse/YuzuEnhanced
-     ✗ [GitHub 升星repo] swarmbaserecord93/FreqtradeEnhanced
-     ✗ [GitHub 升星repo] FaceOnLive/Face-Recognition-SDK-ReactNative
+     ✗ [GitHub 升星repo] 51bodila/quant-trading-math
+     ✗ [GitHub 升星repo] anomalyco/tear
+     ✗ [GitHub 升星repo] eltirera1986/tumblewick-sim
+     ✗ [GitHub 升星repo] reutalmodil1979/clayvane-sculpt
 
-② 去重: 220 → 170 条 (同批合并 1, 跨天历史去重 49)
+② 去重: 217 → 170 条 (同批合并 2, 跨天历史去重 45)
    跨天去重(此前已发过，跳过):
+     ⏭️  [Orca] v1.4.304
      ⏭️  [Orca] v1.4.302
      ⏭️  [Orca] v1.4.301
      ⏭️  [Orca] v1.4.300
@@ -22,24 +23,25 @@
      ⏭️  [Orca] v1.4.299
      ⏭️  [Orca] v1.4.298
      ⏭️  [Orca] v1.4.297
-     ⏭️  [Orca] Orca Mobile Android android-v0.0.75
    跨源合并的事件:
-     ⇉ What Memory Do World Models Need?  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Rethinking Calibration for Vision-Langua  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Conformal Uncertainty Calibration for 3D  ← ['HuggingFace Papers', 'arXiv cs.AI']
 
 ③ 分类分布:
    【AI 板块】
-     - 模型与研究: 108 条 (含🔧开源 9)
-     - Agent & Skill: 22 条 (含🔧开源 4)
-     - 安全与治理: 4 条
-     - Agent 工具链: 6 条 (含🔧开源 2)
-     - AI 工程落地: 15 条 (含🔧开源 7)
-     - 观点与好文: 1 条
+     - 模型与研究: 102 条 (含🔧开源 4)
+     - 安全与治理: 6 条
+     - 观点与好文: 3 条
+     - Agent & Skill: 30 条 (含🔧开源 5)
+     - Agent 工具链: 5 条 (含🔧开源 3)
+     - AI 工程落地: 9 条 (含🔧开源 2)
      - 产品与商业: 6 条
      - 平台政策与风控: 2 条
      - 沙箱与运行时: 1 条
    【基础设施】
      - K8s × AI: 2 条
      - 社区与项目: 3 条
+     - K8s 核心: 1 条
 
 ④ 🔥今日重点 (阈值≥13, 最多2条): 选中 2 条
      🔥 [19分] Perplexity builds and secures AI search with Codex and 
@@ -50,6 +52,6 @@
    打分Top5(参考):
       19分 [OpenAI News ] Perplexity builds and secures AI search with 
       19分 [Anthropic News] Anthropic launches roadshow for proposed init
+      18分 [HuggingFace Papers] Rethinking Calibration for Vision-Language Mo
+      16分 [OpenAI News ] Reconstructing molecular structures with AI
       16分 [Anthropic News] Expanding our partnership with GSA to bring C
-      16分 [Anthropic News] Introducing the Anthropic Cyber MissionWe’re 
-      16分 [Anthropic News] Expanding the Cyber Verification ProgramWe’re
