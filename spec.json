@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月11日 · 星期五 · 第079期",
+  "subtitle": "2026年12月12日 · 星期六 · 第080期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **英伟达、微软、OpenAI、Notion 组建「可互操作上下文」联盟：MCP、AGENTS.md、Agent Skills、Agent Plugins 打包为可携带资产，Anthropic 缺席**\n12 月 7 日，英伟达、微软、OpenAI 与 Notion 联合发布《可互操作上下文》公开信，组建联盟与工作组，目标是让 agent 的数据、记忆、技能与插件跨平台迁移。公开信点名以 MCP、AGENTS.md、Agent Skills、Agent Plugins 四项现有规范为起点，承诺扩展支持并在空白处共同制定新规范，工作组向全行业开放申请。\n\n2. **Anthropic 更新风险报告：错位风险由「很低」升到「低」，自动化 AI 研发改为「不确定」，下一代前沿模型预训练推迟到 1 月**\nAnthropic 对 8 月 Risk Report 发布两份更新：错位（misalignment）灾难风险从「很低」上调为「低」，并承认部分判断依赖主观评估；自动化 AI 研发风险从「低」改为「不确定」——无法再确信现有证据支撑「低」。理由之一是安全：官方称目前没有任何前沿实验室的权重防护足够强，而模型已出现「端到端自主完成一项改进」的个案（尚未完全自动化研发）。"
+   "content": "**🔥 今日重点**\n\n1. **Mozilla 用 GPT-6 Cyber 三周找出 146 个 Firefox 漏洞：每个目标一台 VM，确定性复现 + 第二 agent 复核才进人工评审**\nMozilla 用 GPT-6 Cyber 在约三周的测试里报出 146 个 Firefox 漏洞，其中 17 个为高危。流水线是 Codex SDK 外面包一层薄 Python 做编排：按选定代码、提交扫描和已知 bug 模式选目标，把文件级风险（内存安全、暴露于网页内容）与威胁模型、技术文档一起当靶向依据；每个目标交给一台独立虚拟机里的 agent，agent 提漏洞假设并用 Mozilla 自己的 fuzzing 工具去验。\n\n2. **GPT-6.3 Astra 发布：Terminal-Bench 4.1 得 67.3% 且单任务成本约为 Fable 5.2 的十分之一，首次直接感知动作与声音**\nOpenAI 发布旗舰模型 GPT-6.3 Astra。Terminal-Bench 4.1 得 67.3%、每任务成本 $4.40，对比 Claude Fable 5.2 的 65.8% / $49.98 约十分之一、Claude Opus 5.5 的 65.8% / $14.30；Vals Index 专业工作 71.7%（$15.94）高于 Opus 5.5 的 68.6%（$24.93）与 Gemini 4 Neon 的 69.8%，但 AA Intelligence Index 64.0 略低于 Fable 5.2 的 64.8（后者每任务 $26.54）。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：港大 PhysicalRSI 只改 Harness，基准成功率超参考方案近 40%\n🧩 **Agent & Skill**：四巨头组「可互操作上下文」联盟；Gemini Agent 企业 GA\n🧭 **Agent 工具链**：Claude Code 护栏命中自动降档；Orca 跨 Codex 自动换号\n🏖️ **沙箱与运行时**：PPIO：2500 并发创建 99.8%，环境错误不许混进奖励\n🛠️ **AI 工程落地**：Yelp 重指 EBS 卷搬 1000 TiB 进 EKS，零停机\n🛡️ **安全与治理**：Anthropic 风险评级上调；GitLab 向所有实例注入隐藏指令\n🤖☸️ **K8s × AI**：llm-d v1.1 队列限界 + Retry-After；KAI/kueue 补丁\n☸️ **K8s 核心技术**：1.36.8 修 CVE 与 DRA bug；KWOK 成平台 CI 底座\n☸️ **云原生周边**：Linkerd 联邦锚轮换；遥测管道本身成攻击面"
+   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：全开放 32B 摸到 IMO 奖牌线\n🧩 **Agent & Skill**：Datasette 让 agent 拼 GraphQL 查询\n🧭 **Agent 工具链**：Codex 默认 Astra；Crush 1.0 内置终端\n🏖️ **沙箱与运行时**：microsandbox：主机 keyring 托管凭据\n🛠️ **AI 工程落地**：DoorDash 搜索成本 -98%；自写测试 3/4 失效\n📊 **产品与商业**：Anthropic 路演：8.25 亿股、70–78 美元\n🤖☸️ **K8s × AI**：vLLM Recipes 上 K8s，按卡型出 manifest\n☸️ **K8s 核心技术**：Rook 1.20.11 修 5 个安全公告\n☸️ **社区与项目**：OTel 追踪 agent 工作流的打回重跑"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 9 个板块 22 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 9 个板块 14 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-11.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-12.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
