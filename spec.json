@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月12日 · 星期六 · 第080期",
+  "subtitle": "2026年12月13日 · 星期日 · 第081期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **Mozilla 用 GPT-6 Cyber 三周找出 146 个 Firefox 漏洞：每个目标一台 VM，确定性复现 + 第二 agent 复核才进人工评审**\nMozilla 用 GPT-6 Cyber 在约三周的测试里报出 146 个 Firefox 漏洞，其中 17 个为高危。流水线是 Codex SDK 外面包一层薄 Python 做编排：按选定代码、提交扫描和已知 bug 模式选目标，把文件级风险（内存安全、暴露于网页内容）与威胁模型、技术文档一起当靶向依据；每个目标交给一台独立虚拟机里的 agent，agent 提漏洞假设并用 Mozilla 自己的 fuzzing 工具去验。\n\n2. **GPT-6.3 Astra 发布：Terminal-Bench 4.1 得 67.3% 且单任务成本约为 Fable 5.2 的十分之一，首次直接感知动作与声音**\nOpenAI 发布旗舰模型 GPT-6.3 Astra。Terminal-Bench 4.1 得 67.3%、每任务成本 $4.40，对比 Claude Fable 5.2 的 65.8% / $49.98 约十分之一、Claude Opus 5.5 的 65.8% / $14.30；Vals Index 专业工作 71.7%（$15.94）高于 Opus 5.5 的 68.6%（$24.93）与 Gemini 4 Neon 的 69.8%，但 AA Intelligence Index 64.0 略低于 Fable 5.2 的 64.8（后者每任务 $26.54）。"
+   "content": "**🔥 今日重点**\n\n1. **腾讯云 CubeSandbox：Agent 沙箱运行时压到内核层——百毫秒交付、一份快照 1-to-N 恢复、内存超卖压成本**\n腾讯云高级工程师汪翼将在 12 月 18–19 日 AICon 北京站讲《面向企业 Agent 规模化生产的沙箱运行时》，内容基于腾讯云 CubeSandbox 支撑云函数与元宝等 Agent 业务的生产实践，视角是运行时底座：KVM、内存管理与 VMM 实现。启动路径按「百毫秒交付」倒推优化——logger 线程演进消除启动路径上的写盘与线程创建抖动；shim/ch 融合与 virtiofs native 改造，用进程内 mpsc + eventfd 替代 unix socket，绕开 Go runtime fork 的全局锁；KVM 全链路并发上消除 epoll 嵌套触发的 epmutex 竞争与 irq_bypass 全局锁，TAP 池化避开 rtnl_lock，并做 fdtable 扩容。\n\n2. **阿里 QoderWake：数字员工用 Router/Coordinator/Worker 三层拆开语义与调度，300 例评测多轮连续性 0→86.56**\n阿里巴巴 Qoder 技术专家胡朋将在 AICon 北京站「Multi-Agent Systems」专题讲《面向持续变化的长期工作：数字员工 Agent 的架构设计与落地实践》，载体是 QoderWake 数字员工产品。核心是把「理解语义」和「确定性调度」拆成三层：Router 做语义判断并选 Waker，Task Coordinator 用程序实现负责锁、队列、准入、取消与恢复，Worker 在隔离上下文里执行——这样长任务不会因为一次模型判断跑偏而整体失控。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：全开放 32B 摸到 IMO 奖牌线\n🧩 **Agent & Skill**：Datasette 让 agent 拼 GraphQL 查询\n🧭 **Agent 工具链**：Codex 默认 Astra；Crush 1.0 内置终端\n🏖️ **沙箱与运行时**：microsandbox：主机 keyring 托管凭据\n🛠️ **AI 工程落地**：DoorDash 搜索成本 -98%；自写测试 3/4 失效\n📊 **产品与商业**：Anthropic 路演：8.25 亿股、70–78 美元\n🤖☸️ **K8s × AI**：vLLM Recipes 上 K8s，按卡型出 manifest\n☸️ **K8s 核心技术**：Rook 1.20.11 修 5 个安全公告\n☸️ **社区与项目**：OTel 追踪 agent 工作流的打回重跑"
+   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：AlphaFold Kinome 推进到信号网络\n🧩 **Agent & Skill**：京东 JoyAI 打通 12306 与订餐\n🧭 **Agent 工具链**：Orca 1.4.308：MCP Apps 进对话\n🏖️ **沙箱与运行时**：E2B：空闲即暂停，按 session 续跑\n🛠️ **AI 工程落地**：SDDAutopilot 九道门禁验收交付\n💡 **观点与好文**：周枫：三个领域跑通生产力 AI\n🤖☸️ **K8s × AI**：Kimi K3.1 在 Rubin 每 GPU 8.08×\n☸️ **K8s 核心技术**：PSI 区分「忙」与「饿」的节点"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 9 个板块 14 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 8 个板块 16 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-12.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-13.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
