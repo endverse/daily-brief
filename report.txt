@@ -1,57 +1,52 @@
 ======================================================================
-处理报告  (原始 233 条)
+处理报告  (原始 170 条)
 ======================================================================
 
-① 过滤: 保留 196 条, 过滤掉 37 条
+① 过滤: 保留 130 条, 过滤掉 40 条
    过滤掉的样例(非AI相关):
-     ✗ [GitHub Trending] zed-industries/gpui
-     ✗ [GitHub Trending] PathOfBuildingCommunity/PathOfBuilding-PoE2
-     ✗ [GitHub Trending] koala73/worldmonitor
      ✗ [GitHub Trending] twobirdsfly/Hentai-Park
-     ✗ [GitHub 升星repo] MeshInfiltratorGuide/Lossless-Scaling-2026
+     ✗ [GitHub Trending] koala73/worldmonitor
+     ✗ [GitHub Trending] AlexsJones/llmfit
+     ✗ [GitHub Trending] antoniaci/blackbird
+     ✗ [GitHub Trending] abhinavxd/libredesk
      ✗ [GitHub 升星repo] anomalyco/blood
-     ✗ [GitHub 升星repo] lostfnm/hotd0g
-     ✗ [GitHub 升星repo] matedor159/almacen-mvp
+     ✗ [GitHub 升星repo] huami1314/Facet
+     ✗ [GitHub 升星repo] lovisdotio/cloud-lab
 
-② 去重: 196 → 163 条 (同批合并 2, 跨天历史去重 31)
+② 去重: 130 → 103 条 (同批合并 0, 跨天历史去重 27)
    跨天去重(此前已发过，跳过):
+     ⏭️  [Orca] v1.4.309
+     ⏭️  [Orca] Orca Mobile Android android-v0.0.78
      ⏭️  [Orca] v1.4.308
      ⏭️  [Orca] v1.4.307
      ⏭️  [Orca] v1.4.306
      ⏭️  [Orca] v1.4.305
      ⏭️  [Orca] Orca Mobile Android android-v0.0.77
-     ⏭️  [Orca] v1.4.304
      ⏭️  [Claude Code] v2.1.346
-     ⏭️  [Claude Code] v2.1.345
-   跨源合并的事件:
-     ⇉ Video and World Models Should Understand  ← ['HuggingFace Papers', 'arXiv cs.AI']
-     ⇉ Agentic Video Motion Editing with Point   ← ['HuggingFace Papers', 'arXiv cs.AI']
+   (本批无跨源重复标题)
 
 ③ 分类分布:
    【AI 板块】
-     - 模型与研究: 106 条 (含🔧开源 3)
-     - 安全与治理: 5 条
-     - 观点与好文: 2 条
+     - 模型与研究: 64 条 (含🔧开源 2)
      - Agent 工具链: 3 条 (含🔧开源 3)
-     - Agent & Skill: 26 条 (含🔧开源 7)
-     - 产品与商业: 7 条 (含🔧开源 1)
-     - AI 工程落地: 8 条
-     - 沙箱与运行时: 1 条
+     - Agent & Skill: 20 条 (含🔧开源 7)
+     - AI 工程落地: 4 条 (含🔧开源 1)
+     - 产品与商业: 5 条
+     - 安全与治理: 4 条
+     - 观点与好文: 1 条
      - 平台政策与风控: 1 条
    【基础设施】
-     - K8s × AI: 1 条 (含🔧开源 1)
-     - 社区与项目: 2 条
-     - K8s 核心: 1 条
+     - 社区与项目: 1 条
 
 ④ 🔥今日重点 (阈值≥13, 最多2条): 选中 2 条
-     🔥 [19分] How Mozilla used GPT-6 Cyber to find 146 Firefox bugs
-        源:OpenAI News 类:模型与研究 跨源:[]
      🔥 [19分] Anthropic launches roadshow for proposed initial public
         源:Anthropic News 类:产品与商业 跨源:[]
+     🔥 [17分] GPT-6.3 Astra
+        源:Simon Willison 类:模型与研究 跨源:[]
 
    打分Top5(参考):
-      19分 [OpenAI News ] How Mozilla used GPT-6 Cyber to find 146 Fire
       19分 [Anthropic News] Anthropic launches roadshow for proposed init
-      18分 [HuggingFace Papers] Agentic Video Motion Editing with Point Track
       17分 [Simon Willison] GPT-6.3 Astra
-      16分 [OpenAI News ] Reconstructing molecular structures with AI
+      16分 [Google Cloud] Why AI pilots stall in the first few weeks, a
+      16分 [Anthropic News] Expanding our partnership with GSA to bring C
+      16分 [Anthropic News] Introducing the Anthropic Cyber MissionWe’re 
