@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月13日 · 星期日 · 第081期",
+  "subtitle": "2026年12月14日 · 星期一 · 第082期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **腾讯云 CubeSandbox：Agent 沙箱运行时压到内核层——百毫秒交付、一份快照 1-to-N 恢复、内存超卖压成本**\n腾讯云高级工程师汪翼将在 12 月 18–19 日 AICon 北京站讲《面向企业 Agent 规模化生产的沙箱运行时》，内容基于腾讯云 CubeSandbox 支撑云函数与元宝等 Agent 业务的生产实践，视角是运行时底座：KVM、内存管理与 VMM 实现。启动路径按「百毫秒交付」倒推优化——logger 线程演进消除启动路径上的写盘与线程创建抖动；shim/ch 融合与 virtiofs native 改造，用进程内 mpsc + eventfd 替代 unix socket，绕开 Go runtime fork 的全局锁；KVM 全链路并发上消除 epoll 嵌套触发的 epmutex 竞争与 irq_bypass 全局锁，TAP 池化避开 rtnl_lock，并做 fdtable 扩容。\n\n2. **阿里 QoderWake：数字员工用 Router/Coordinator/Worker 三层拆开语义与调度，300 例评测多轮连续性 0→86.56**\n阿里巴巴 Qoder 技术专家胡朋将在 AICon 北京站「Multi-Agent Systems」专题讲《面向持续变化的长期工作：数字员工 Agent 的架构设计与落地实践》，载体是 QoderWake 数字员工产品。核心是把「理解语义」和「确定性调度」拆成三层：Router 做语义判断并选 Waker，Task Coordinator 用程序实现负责锁、队列、准入、取消与恢复，Worker 在隔离上下文里执行——这样长任务不会因为一次模型判断跑偏而整体失控。"
+   "content": "**🔥 今日重点**\n\n1. **OpenAI 一次交 12 篇数论论文：扩展黎曼猜想证完并做成 Lean 形式化，1,081 个模块、199,784 行代码通过独立检查**\nOpenAI 公开 12 篇数学论文，核心是对任意数域 K 的 Dedekind ζ 函数证明扩展黎曼猜想（ERH），经典黎曼猜想只是 K 取有理数域时的特例，另附 abc、Schanuel、Mumford–Tate 等猜想的结果。用的是一套自研的「算术张量几何」：把 Stepanov 方法与 Bombieri 在有限域曲线上的论证推广到数域，用张量构造替代单个范德蒙德行列式——同一套理论三周前还在处理矩阵乘法的计算复杂度。\n\n2. **Yucca：把 microVM 沙箱内存挂进 CXL 池，跨节点 fork 压到 40–90ms**\nagent 用树状或并行搜索探索多条轨迹时，沙箱 fork 是复用执行状态的关键；一旦超出单节点，共享快照只能走分布式文件系统，开销立刻上来。Yucca 把 microVM 沙箱的内存放进 CXL 2.0 内存池，让 agent 在任一中间决策点直接跨节点分叉，状态放在整个机架可访问的内存里而不是 DFS。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：AlphaFold Kinome 推进到信号网络\n🧩 **Agent & Skill**：京东 JoyAI 打通 12306 与订餐\n🧭 **Agent 工具链**：Orca 1.4.308：MCP Apps 进对话\n🏖️ **沙箱与运行时**：E2B：空闲即暂停，按 session 续跑\n🛠️ **AI 工程落地**：SDDAutopilot 九道门禁验收交付\n💡 **观点与好文**：周枫：三个领域跑通生产力 AI\n🤖☸️ **K8s × AI**：Kimi K3.1 在 Rubin 每 GPU 8.08×\n☸️ **K8s 核心技术**：PSI 区分「忙」与「饿」的节点"
+   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：Qwen 把声音压成 107 行代码\n🧩 **Agent & Skill**：SearchEvo 七层拆 harness，成本 -57%\n🧭 **Agent 工具链**：Orca 1.4.309：飞书原生连接器\n🏖️ **沙箱与运行时**：Uvac 预测内存曲线，吞吐 +43%\n🛠️ **AI 工程落地**：CircleCI 按改动挑测试；Shannon 只报 PoC\n📊 **产品与商业**：商汤异构混推：国产卡 MFU +85~152%\n💡 **观点与好文**：LLM 每 15 天写一个「公共网页」\n🛡️ **安全与治理**：HDCP 2.x 被固件私钥破掉\n🤖☸️ **K8s × AI**：Kueue 0.20.10 修镜像 tag 漂移\n☸️ **K8s 核心技术**：cert-manager 1.22：ECDSA 默认 P-384\n☸️ **云原生周边**：Prometheus 3.17 修开放重定向"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 8 个板块 16 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 11 个板块 20 条精选 + 2 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-13.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-14.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
