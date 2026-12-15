@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月14日 · 星期一 · 第082期",
+  "subtitle": "2026年12月15日 · 星期二 · 第083期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **OpenAI 一次交 12 篇数论论文：扩展黎曼猜想证完并做成 Lean 形式化，1,081 个模块、199,784 行代码通过独立检查**\nOpenAI 公开 12 篇数学论文，核心是对任意数域 K 的 Dedekind ζ 函数证明扩展黎曼猜想（ERH），经典黎曼猜想只是 K 取有理数域时的特例，另附 abc、Schanuel、Mumford–Tate 等猜想的结果。用的是一套自研的「算术张量几何」：把 Stepanov 方法与 Bombieri 在有限域曲线上的论证推广到数域，用张量构造替代单个范德蒙德行列式——同一套理论三周前还在处理矩阵乘法的计算复杂度。\n\n2. **Yucca：把 microVM 沙箱内存挂进 CXL 池，跨节点 fork 压到 40–90ms**\nagent 用树状或并行搜索探索多条轨迹时，沙箱 fork 是复用执行状态的关键；一旦超出单节点，共享快照只能走分布式文件系统，开销立刻上来。Yucca 把 microVM 沙箱的内存放进 CXL 2.0 内存池，让 agent 在任一中间决策点直接跨节点分叉，状态放在整个机架可访问的内存里而不是 DFS。"
+   "content": "**🔥 今日重点**\n\n1. **无问芯穹把 RSI 用在算力底座：线上推理成本降到 1/20，HIKER 算子智能体在 SOL-ExecBench 四赛道拿第一**\n无问芯穹 CEO 夏立雪在量子位 MEET2027 大会上给出判断：大模型平均每 15.8 天迭代一个版本、OpenRouter 上 Agent 的模型调用量首次超过人类调用量，而芯片、电力、数据中心受物理建设周期约束，只靠堆硬件的缺口是结构性的，所以要把 RSI（递归自我改进）思路引入算力底座，从「人优化系统」走向「系统优化系统」。落地数字：线上生产系统推理成本已降到原来的 1/20，自研 PDD（Prefill-Relay Decode-Main Decode）异构混合推理架构相比单一芯片集群方案再降整体推理成本 10%–15%；算子优化智能体 HIKER 基于国产模型组合在多类算子上实现 2.4–4.35 倍加速，在英伟达 SOL-ExecBench 四大赛道先后拿到世界第一，并应用于海光 BW1100 平台使 GLM-5.3-Flash 单并发解码速度达到原实现的 3.21 倍。\n\n2. **Modal 公测 Windows Sandboxes：每个 agent 一台 Windows Server 2025 microVM，Computer Use 开箱可用**\nModal 把 Sandboxes 从 Linux 扩到 Windows：每个沙箱是一台完整授权的 Windows Server 2025 microVM，跑在 Cloud Hypervisor + 原生 KVM 上，与主机及其他租户不共享内核；沿用已有的 Sandbox API，预配置 1920x1080 无头桌面，GUI 应用、截图、键鼠自动化与 Windows UI Automation 都能通过 exec() 直接用，Volumes、Secrets、Tunnels、Outbound Policies 等既有能力开箱继承。给出的理由很直白：全球约 71% 的桌面是 Windows（macOS 约 20%），月活 Windows 设备 14 亿台，而 Linux 沙箱里 agent 只能做 OS 无关的活；要构建和使用企业里真正跑着的应用（Excel 宏、.NET 桌面客户端、PowerShell），agent 需要一台 Windows 桌面。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：Qwen 把声音压成 107 行代码\n🧩 **Agent & Skill**：SearchEvo 七层拆 harness，成本 -57%\n🧭 **Agent 工具链**：Orca 1.4.309：飞书原生连接器\n🏖️ **沙箱与运行时**：Uvac 预测内存曲线，吞吐 +43%\n🛠️ **AI 工程落地**：CircleCI 按改动挑测试；Shannon 只报 PoC\n📊 **产品与商业**：商汤异构混推：国产卡 MFU +85~152%\n💡 **观点与好文**：LLM 每 15 天写一个「公共网页」\n🛡️ **安全与治理**：HDCP 2.x 被固件私钥破掉\n🤖☸️ **K8s × AI**：Kueue 0.20.10 修镜像 tag 漂移\n☸️ **K8s 核心技术**：cert-manager 1.22：ECDSA 默认 P-384\n☸️ **云原生周边**：Prometheus 3.17 修开放重定向"
+   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：DeepSeek V4.1 Flash 1214：CUA 接 Codex\n🧩 **Agent & Skill**：TRAE Agent Team；AWS Greenlight 策略验证\n🧭 **Agent 工具链**：Claude Code /eval-builder；Orca 多窗口\n🏖️ **沙箱与运行时**：E2B SDK 2.68 换 HTTP 客户端（Breaking）\n🛠️ **AI 工程落地**：AICon 治理三篇；Pyl.Tech 保住 6% 毛利\n💡 **观点与好文**：Think Tasks, Not Tokens；人机分工\n🛡️ **安全与治理**：CNCF 注入实测：边界在平台不在模型\n🤖☸️ **K8s × AI**：Kueue 接 Karpenter CapacityBuffer\n☸️ **K8s 核心技术**：GKE 按命名空间固定出口 IP；NGINX→Gateway API\n☸️ **云原生周边**：BuildKit 0.35.2 修 5 个安全 GHSA"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 11 个板块 20 条精选 + 2 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 10 个板块 21 条精选 + 2 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-14.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-15.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
