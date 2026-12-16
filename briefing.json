@@ -1,55 +1,55 @@
 {
  "brand": "AI & 基础设施早报",
- "date_label": "2026 年 12 月 15 日 · 星期二",
- "kicker": "第 083 期 · 编辑手记",
- "issue": 83,
+ "date_label": "2026 年 12 月 16 日 · 星期三",
+ "kicker": "第 084 期 · 编辑手记",
+ "issue": 84,
  "hint": "👆 点击任意条目摘要区域，展开「值不值得深入」的判断",
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新",
- "lead": "今天的主线是「把 agent 放进边界」：无问芯穹把 RSI 思路落进算力底座（线上推理成本 1/20、HIKER 算子智能体在 SOL-ExecBench 四赛道第一），Modal 把 Windows Server 2025 microVM 做成可并发开的沙箱给 Computer Use 用；模型侧 DeepSeek-V4.1-Flash-1214 由英伟达 GPU 与昇腾 950DT 联合训练、把 CUA 接进 Codex/Claude Code/OpenCode，AWS Greenlight 则把 agent 的规则写成可形式化验证、在网关外部强制执行的策略。工具链 Claude Code v2.1.347 补上 /eval-builder 与企业 IdP 登录，Orca v1.4.310 上线多窗口与 Telegram 连接器；基础设施侧 Kueue v0.21 借 CapacityBuffer 接住 Karpenter 的按需扩容。",
+ "lead": "今天的主线是「把 agent 放进系统和边界里」的工程账：货拉拉把 Agent 放进实时交易链路，给出四层模型和一组硬指标（意图识别 99%、选车 93%、撮合配对率 +12%），美团 Catpaw Studio 把 Agent Loop 与 E2B 沙箱做成「手脑分离」，沙箱几百毫秒启动、靠 userfaultfd 增量快照恢复，并因一次跨商家串数据把租户隔离下沉到平台；工具链侧 Claude Code v2.1.348 修网关 403 回归，Orca v1.4.311 让 Codex 撞额度自动切账号，Codex 0.178.0 把 GPT-6.3 Astra 设为默认；模型侧 Lento 1.0 把真机闭环决策压到 0.89 秒，OpenAI 用 Skydive 把 Mac 上的计算机操作提速一个量级。基础设施侧 Snap 在 GKE 上同一批 H100 把 RL 训练提速 2.68 倍，CNCF 补上了 agent 执行的「证据链」这一层。",
  "highlights": [
   {
-   "title": "无问芯穹把 RSI 用在算力底座：线上推理成本降到 1/20，HIKER 算子智能体在 SOL-ExecBench 四赛道拿第一",
-   "url": "https://www.qbitai.com/2026/12/517135.html",
+   "title": "货拉拉把 Agent 放进实时交易系统：意图下单 99% 准确、撮合配对率 +12%、33 个运营 Agent 效率 +80%",
+   "url": "https://www.infoq.cn/article/9SfwDvwAAcryld3A08d8?utm_source=rss&utm_medium=article",
    "tag": "落地",
-   "source": "量子位",
+   "source": "InfoQ 中文",
    "oss": false,
-   "summary": "无问芯穹 CEO 夏立雪在量子位 MEET2027 大会上给出判断：大模型平均每 15.8 天迭代一个版本、OpenRouter 上 Agent 的模型调用量首次超过人类调用量，而芯片、电力、数据中心受物理建设周期约束，只靠堆硬件的缺口是结构性的，所以要把 RSI（递归自我改进）思路引入算力底座，从「人优化系统」走向「系统优化系统」。落地数字：线上生产系统推理成本已降到原来的 1/20，自研 PDD（Prefill-Relay Decode-Main Decode）异构混合推理架构相比单一芯片集群方案再降整体推理成本 10%–15%；算子优化智能体 HIKER 基于国产模型组合在多类算子上实现 2.4–4.35 倍加速，在英伟达 SOL-ExecBench 四大赛道先后拿到世界第一，并应用于海光 BW1100 平台使 GLM-5.3-Flash 单并发解码速度达到原实现的 3.21 倍。生态上无问芯穹与天翼云合资成立「北京翼芯智能科技有限公司」，打国产芯片 + 国产模型的闭环。",
-   "note": "要点：推理成本 1/20（线上）与 PDD 异构混合推理再降 10%–15%；HIKER 算子智能体 2.4–4.35× 加速、SOL-ExecBench 四赛道第一、BW1100 上 GLM-5.3-Flash 解码 3.21×；与天翼云合资成立翼芯智能。",
+   "summary": "货拉拉技术总监亓隆基在 QCon 2026 上海站复盘了三个已上线的生产场景与数字：意图交易（用户一句话下单，意图识别准确率 99%、选车正确率 93%、新客下单时长比传统方式缩短 25%）、持续撮合（司机/订单双侧 Agent 走 Observe→Decide→Act→Feedback→Replan 闭环，上线近一年配对率相对提升 12%、ROI 为人工方式的 4 倍）、策略执行（已完成 33 个以上运营 Agent，按人工执行效率基准效率提升 80%、统计范围内配置错误等人工失误降为 0；内部统计超过 35% 的运营精力耗在机械性人工执行上）。方法论被提炼为「Agent 生产化四层模型」：模型决定起点、Harness 决定下限、Dual Loop 决定方向、业务知识决定上限。Harness 又被拆成两类——「帮模型的约束」（JSON 格式、上下文组装、补偿重试，模型变强后必须能删）与「守业务的约束」（交易事实、权限/幂等/审计/人工接管，必须写成代码），判定法是自问「假设模型已经完美，这个约束是否仍然需要」。AI 撮合经历了三代演进：全自主 Agentic（难遵循 SOP、过程不可度量）→ 工作流编排 + 状态机（流程可遵循但节点间上下文冗余）→ 高代码 Harness（用代码编排大模型节点与状态机），因为只有过程可度量，策略才可优化。技术分工上明确不让 Agent 替代已有成熟系统：ML/推荐管接单概率与候选排序，OR/定价管约束优化，规则与交易系统守硬约束，Agent 只负责判断时机、选工具、读反馈。",
+   "note": "要点：意图识别 99%、选车 93%、新客下单时长 −25%；持续撮合配对率 +12%、ROI 4× 人工；33+ 运营 Agent、执行效率 +80%、人工失误 0；四层模型 = 模型 / Harness / Dual Loop / 业务知识。",
    "detail": [
     {
      "key": "能做什么",
-     "value": "把算子优化做成 agent 闭环：HIKER 自动写/调算子并自查，在 SOL-ExecBench 四赛道拿到第一；PDD 把 Prefill-Relay-Decode-Main-Decode 拆到不同芯片上跑异构混合推理，用「智能优化系统 → 系统输出更多 token → 再反哺 AI」的反向循环替代单向扩容。"
+     "value": "三个场景都在真实交易链路上：意图交易把「用户说一句话」变成可执行订单（LLM 识别品类并追问尺寸，装载规则写成代码里的重量/尺寸约束，价格与地址由交易系统给权威答案，信息不足则追问不猜测）；持续撮合把一次性推荐变成围绕目标（如「今天还差 300 元、顺路回家、10 点前收工」）的持续委托，由撮合大脑 + 状态/上下文管理 + 权限/幂等/审计/Harness + 呼司机/呼用户的执行 Agent 组成；运营 Agent 则是有状态执行 Runtime，所有业务动作必须走标准业务工具。"
     },
     {
      "key": "解决什么痛点",
-     "value": "token 需求指数级增长（每 15.8 天一个新模型、agent 调用量已超人类），而芯片、电力、机房建设周期固定，供需缺口只会越拉越大；单纯买卡追不上增速。"
+     "value": "模型不确定会让「一次性推荐」无法覆盖长尾订单和人工运营（35% 精力花在机械执行）；行业普遍问不清「Token 花掉了到底创造了什么业务价值」。货拉拉的答法是把 Agent 用在原有系统做不了的开放式工作上（理解需求、持续撮合、跨系统执行策略），并用 Dual Loop 让内环能力提升必须在外环业务指标上兑现。"
     },
     {
      "key": "值不值得",
-     "value": "自建推理集群或国产卡池的团队，PDD 的异构拆分与 HIKER 的 agent 自动算子优化是两条可评估路线，且给出了可复算的加速倍数；注意这些是厂商演讲口径，HIKER 依赖自研算子工具链与国产模型组合，外部复现门槛不低。"
+     "value": "同时自建「大模型 + 沙箱 + 业务系统」的团队值得读全文：四层模型和「Harness 分两类」的判据可直接拿去评审自家 agent 方案，数字也给了 ROI 口径（撮合 ROI 4× 人工、执行效率 +80%）。限制是它成立的前提——已有成熟交易系统掌握事实，若事实本身由 Agent 生成，这套边界要重新推导；且这些是其自报口径，缺第三方复现。"
     }
    ]
   },
   {
-   "title": "Modal 公测 Windows Sandboxes：每个 agent 一台 Windows Server 2025 microVM，Computer Use 开箱可用",
-   "url": "https://modal.com/blog/windows-sandboxes-available-beta",
+   "title": "美团 Catpaw Studio：Agent Loop 搬进无状态集群，E2B 沙箱几百毫秒起、userfaultfd 增量快照，租户隔离下沉到平台",
+   "url": "https://www.infoq.cn/article/sNQiicKGVyu7eYfzWcPX?utm_source=rss&utm_medium=article",
    "tag": "沙箱",
-   "source": "Modal",
+   "source": "InfoQ 中文",
    "oss": false,
-   "summary": "Modal 把 Sandboxes 从 Linux 扩到 Windows：每个沙箱是一台完整授权的 Windows Server 2025 microVM，跑在 Cloud Hypervisor + 原生 KVM 上，与主机及其他租户不共享内核；沿用已有的 Sandbox API，预配置 1920x1080 无头桌面，GUI 应用、截图、键鼠自动化与 Windows UI Automation 都能通过 exec() 直接用，Volumes、Secrets、Tunnels、Outbound Policies 等既有能力开箱继承。给出的理由很直白：全球约 71% 的桌面是 Windows（macOS 约 20%），月活 Windows 设备 14 亿台，而 Linux 沙箱里 agent 只能做 OS 无关的活；要构建和使用企业里真正跑着的应用（Excel 宏、.NET 桌面客户端、PowerShell），agent 需要一台 Windows 桌面。现在公开 beta 开放。",
-   "note": "要点：Windows Server 2025 microVM、Cloud Hypervisor + KVM、不共享内核；同一 Sandbox API + 1920x1080 无头桌面 + UI Automation；Windows 占桌面 71%、14 亿月活设备；public beta。",
+   "summary": "美团研发总监李凯介绍了企业级 Agent 平台 Catpaw Studio（平台服务数十万 Agent 用户，同时支撑内部数字员工和面向外部商家的应用）的架构取舍：把 Agent 的配置、状态、执行拆开，Agent Loop 集中放到无状态服务集群（可沿用 Java 微服务的部署扩容方式），命令执行按需分配进隔离沙箱，长期资产放独立持久化工作区，形成「手脑分离」。早期给每个用户/Agent 一台长期云主机的做法有两个死穴：用户不会全天对话、等待模型回复或调远程 API 时不需要占满一台主机；一个 Agent 被拉进群聊或多任务协作时单机规格成为瓶颈。沙箱通过函数工具暴露（Sandbox as a Function Tool），一个请求可能含二三十次工具调用，短周期沙箱保留复用窗口摊薄初始化，任务完成或空闲再暂停/释放。选型上采用 E2B 作为沙箱基础并做适配：启动可以做到几百毫秒；暂停恢复的难点在内存，只存磁盘无法恢复进程状态、全量写远端又太贵，于是做增量保存 + 缓存，恢复阶段用 userfaultfd 按需缺页加载。面向外部商家执行模型生成代码，隔离边界选虚拟化（microVM）而非容器隔离。失败经验也很具体：曾尝试多商家复用同一个 Agent 实例，只靠工作目录约定和 Agent 自觉遵守规则，结果出现过跨商家返回数据的问题，结论是租户隔离必须由平台落到数据访问、身份校验和执行边界上。上层协作基于 Multica 任务看板（人提 Issue、Agent 领任务、报进展、求助），并用 CLI/API 接内部 IM 大象，Agent 遇到信息不清可为该任务建小群找人确认；研发场景配置 PM/产品/架构/开发多角色，交付节点止于提交 PR，评审与上线仍走人工。",
+   "note": "要点：十万人次量级平台、沙箱启动数百毫秒、E2B 之上做增量快照 + userfaultfd 按需恢复、按虚拟化边界隔离外部商家、一次跨商家串数据后把租户隔离收进平台；协作层用 Multica + 大象小群。",
    "detail": [
     {
      "key": "能做什么",
-     "value": "把 Linux 上的同一套 Sandbox API 用到 Windows Server 2025 microVM：全授权、1920x1080 无头桌面、GUI/截图/键鼠/UI Automation 都走 exec()，PowerShell/.NET、Computer Use 直接跑；每个沙箱独立内核，Volumes/Secrets/Tunnels/Outbound Policies 原样继承。"
+     "value": "把 Agent 拆成可独立伸缩的三层：无状态 Agent Loop 集群（集中部署、按负载扩缩）+ 按需分配的 E2B 沙箱（带复用窗口） + 独立持久化工作区（让沙箱生命周期不再决定成果能留多久）。配置（系统提示词、Skill、工具）版本化并灰度生效；逻辑 Agent 是一组默认配置，叠加租户的身份/会话/工作区形成各自上下文。"
     },
     {
      "key": "解决什么痛点",
-     "value": "云端 Windows 历来是固定规格 VM：开机要几分钟、闲置也照付授权和核时；Linux 沙箱跑不了 Windows 专属的桌面软件与 Excel 自动化，agent 进不了大量企业真实业务。"
+     "value": "长驻主机利用率低（用户不总在对话、Agent 不总在执行命令）、多任务协作时单机成为上限；沙箱暂停恢复时「只存盘恢复不了进程、存全内存太贵」的经典矛盾；多商家共享实例导致的数据串户风险。"
     },
     {
      "key": "值不值得",
-     "value": "做 Windows 桌面类 agent（办公自动化、企业客户端测试、Computer Use）的值得去登记公测；限制是仍在 beta、Windows 授权与计费按 Modal 口径，且 Linux/Windows 两套沙箱池要分开编排。"
+     "value": "自己搭企业 agent 平台的话，这是目前公开材料里最完整的取舍清单：能直接对照「Agent Loop 是否该无状态化」「沙箱复用窗口设多长」「隔离边界用容器还是虚拟化」「租户隔离落在哪一层」。限制是它建立在 E2B + Java 微服务栈上，且未给出成本数字和 SLA；团队自评的「团队级提效百分比」他们也承认还没有。"
     }
    ]
   }
@@ -64,68 +64,68 @@
      "emoji": "🧠",
      "items": [
       {
-       "title": "DeepSeek-V4.1-Flash-1214：英伟达 GPU 与昇腾 950DT 联合训练，OSWorld V2.1 无网子集 83.3，CUA 可接 Codex/Claude Code",
-       "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+       "title": "正行创新开源 Lento 1.0：纯仿真训练，真机闭环决策 0.89 秒、比 GPT-6 Astra 快 12.5 倍",
+       "url": "https://www.qbitai.com/2026/12/517336.html",
        "tag": "模型",
-       "source": "DeepSeek",
-       "oss": false,
-       "summary": "DeepSeek 把 deepseek-flash 迭代到 V4.1-Flash-1214（API 调用方式与价格不变），官方称该版本由英伟达 GPU 与昇腾 950DT 联合训练。基准：Terminal Bench 4.1 61.1、Terminal Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3（官方无网 82 题子集，防模型联网检索答案）、THU-ResearchMath 65.7，coding agent 分数用 Claude Code 框架测得。重点是强化自主操作电脑做长程任务：CUA 可在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架调用，适配 DSH CUA、Trycua、Codex CUA 后端；借助并行工具调用减少等工具返回的次数与时间。",
+       "source": "量子位",
+       "oss": true,
+       "summary": "正行创新（Striding AI）联合清华、无问芯穹开源实时具身模型 Lento 1.0 与推理设施 RUAInfer：仅用 6,584 条纯仿真闭环轨迹训练，单卡仿真端到端中位时延 0.57 秒、真机机械臂闭环 0.89 秒，比闭源旗舰 GPT-6 Astra 分别快 18.1 倍和 12.5 倍。8 大仿真基准 10 个划分的统一均分从基座 7.04 提到 52.44（GPT-6 Astra 为 54.40），训练已覆盖的四项场景以 56.90 反超。同一份未做真机微调的权重零样本部署到 Franka 单臂与 ARX X5、YAM 双臂，Franka 40 轮对照平均成功率 82.5%，并零样本完成白板绘画、实体数独、手势交互等 11 项开放任务。核心是提出 Agent-Robot Interface（ARI），用 5 个基础原语统一大模型与硬件的接口。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "同价换新模型，并原生支持 computer use：在 agent 框架下读屏、后台操作电脑完成多步任务；并行工具调用把端到端等待压短，输出长度与前代相近。"
+         "value": "把具身策略做成「仿真训练 + 亚秒级闭环 + 跨本体零样本」：ARI 用 5 个原语固定模型与机器人的交互语言，减少冗余接口带来的学习方差；训练不用真机遥操数据，靠纯仿真闭环轨迹拿到接近闭源旗舰的评分，同时把决策时延压到亚秒级，因此在物体持续漂移的动态任务上成功率反超 GPT-6 Astra。"
         },
         {
          "key": "解决什么痛点",
-         "value": "长程电脑任务卡在工具调用往返上；CUA 能力散落在各家 harness，换框架就要重写适配。"
+         "value": "通用机器人卡在「要海量真机示教数据 + 模型太大跑不快」，换机型、换任务都要重新采数据；真机上慢思考会让实时作业失效。"
         },
         {
          "key": "值不值得",
-         "value": "做桌面自动化/computer use 或想压 agent 成本的值得切 API 试；OSWorld 是无网子集、其余为自测，真实联网场景要自己复测；联合训练说明国产 NPU 已进前沿模型训练链路。"
+         "value": "做具身/机器人的团队可直接看 ARI 的接口设计与 8 基准评测方法；但对纯 agent/K8s 方向只需记住结论——「接口标准化 + 纯仿真」能同时换泛化性和延迟。开源权重是真门槛，工程成熟度仍待验证。"
         }
        ]
       },
       {
-       "title": "GPT-6.3 Astra 的 2D/3D 动画与建模：GA 48 小时，视频与 3D 生成成为最突出能力",
-       "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+       "title": "阿里发布世界模型 HappyOyster 1.5：实时文本指令改剧情，画面 1 秒响应、可连续生成 3 分钟 720p",
+       "url": "https://www.qbitai.com/2026/12/517377.html",
        "tag": "模型",
-       "source": "Simon Willison",
+       "source": "量子位",
        "oss": false,
-       "summary": "Simon Willison 在 Astra 正式发布约 48 小时后实测，认为它最突出的能力是 2D/3D 动画与建模：他复现了 Matthew Berman 的「Make the most AI-slop video you possibly can」提示，并进一步拆解模型是如何做出这些结果、自己跑了哪些实验。",
+       "summary": "阿里发布世界模型 HappyOyster 1.5：新增实时文本指令，文本到画面响应约 1 秒、角色移动与视角切换等控制指令约 0.5 秒（与谷歌 Genie4 相当），支持文本/图像/语音输入，可持续实时生成 3 分钟以上 720p 音画同出视频，并增强了长程空间记忆。与传统一次性出片的视频模型不同，它允许在生成过程中持续改角色、行为、剧情和场景并保持世界连续性。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "单个模型按自然语言提示生成 2D 动画与 3D 建模/场景，输出可直接看的动态视频。"
+         "value": "实时交互式视频生成：模型在生成流中随时接受新指令改后续画面，同时维持已生成世界的时空一致性；官方给出三类指标的量化：1 秒文本响应、0.5 秒控制响应、3 分钟 720p 连续生成。"
         },
         {
          "key": "解决什么痛点",
-         "value": "视频与 3D 资产通常要多工具接力制作，这里一次生成就能给出可用的动画与模型。"
+         "value": "一次性出片的视频模型没法边看边改，世界模型要实时交互就得同时解决低延迟、长程连续生成、全程时空一致性三个矛盾。"
         },
         {
          "key": "值不值得",
-         "value": "关注多模态生成边界的人可看这些一手样本；但这是主观实测，无基准与控制变量，不能当能力上限结论。"
+         "value": "关注生成式世界模型路线值得看数字（对照 Genie4）；目前是厂商口径、无可复现评测，也不涉及可集成 API 细节，实用还要等。"
         }
        ]
       },
       {
-       "title": "格灵深瞳与 LMMs-Lab 发布 LLaVA-OneVision-2.5：2B/4B 端侧模型边看边答，RK3588 盒子上 1 秒窗口内出判断",
-       "url": "https://www.infoq.cn/article/WSolFmmYpsRoNhxjjFqw?utm_source=rss&utm_medium=article",
-       "tag": "模型",
-       "source": "InfoQ 中文",
+       "title": "Operator Language Model：JEPA 学到「算子潜空间」，30 类 PDE 误差从几个百分点压到 1e-11",
+       "url": "https://huggingface.co/papers/2612.22806",
+       "tag": "论文",
+       "source": "HuggingFace Papers",
        "oss": false,
-       "summary": "面向端侧实时视频理解的双模型（2B/4B）：部署在 RK3588 + RK1828 边缘盒子，对 1080p/30fps 视频以 1 秒为观察窗口连续处理，2B/4B 从窗口结束到给出判断平均 0.70 秒 / 0.82 秒。两个关键设计：训练同时纳入流式理解与离线回查，并在词表里加 8 个流式协议 token 让模型逐帧决定沉默/回应/描述；视觉编码前按码流里的参考帧、运动向量与残差分配编码预算，把重复计算从静态背景上省掉。",
+       "summary": "论文提出 operator language model（OLM）：用联合嵌入预测架构（JEPA）从文字描述、稀疏测量或少量样例直接学出 PDE 的算子潜空间，覆盖 30 个方程族且无需标签，潜空间会按方程特征自组织。它按 predictor-corrector 工作——先给快速预测，再由经典求解器按其识别出的方程施加约束纠正，误差从几个百分点降到低至 $10^{-11}$，可解读为「潜空间是 PDE 的先验、求解器给后验」的贝叶斯更新。还能识别随时间变化的方程、恢复从未观测的耦合场，并重建实验流场（圆柱尾迹、活体小鼠脑脊液运动）。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "在端侧有限算力下保留全帧率输入、以秒级窗口连续判断；同一份权重兼顾实时视频流与离线长录像回查，生成文字时继续看后续画面。"
+         "value": "把「为每个 PDE 写专用代码」换成「模型识别方程 + 传统求解器校正」的两段式：JEPA 训练的算子潜空间负责认出控制方程，求解器负责精度，从而同时拿到数值精度和自然语言/稀疏测量的可达性。"
         },
         {
          "key": "解决什么痛点",
-         "value": "30fps 视频全传云端带宽高、网络抖动影响现场判断；端侧抽帧又会漏掉只持续几帧的异常动作。"
+         "value": "传统上要从描述或稀疏测量解 PDE，得靠专家或 LLM 为每个问题手写代码，贵且易错；纯 LLM 生成的解又达不到求解器精度。"
         },
         {
          "key": "值不值得",
-         "value": "做边缘视频、安防、机器人感知的值得读它「在视觉编码器之前按码流线索」做减负的思路；需要 RK3588 类 NPU，公开的精度与功耗数据不完整。"
+         "value": "做科学计算/物理仿真的值得读；对 AI 基础设施方向价值在方法论——「学习模型做先验、确定性求解器做后验」这种混搭范式可迁移到其他需要精度的场景。目前是论文与代码级，离工程可用有距离。"
         }
        ]
       }
@@ -137,46 +137,68 @@
      "emoji": "🧩",
      "items": [
       {
-       "title": "TRAE 上线 Agent Team：一个 Super Agent 当唯一入口，按岗位分发 Skill 并并行派给子 Agent",
-       "url": "https://www.qbitai.com/2026/12/517110.html",
-       "tag": "Agent",
-       "source": "量子位",
+       "title": "谷歌生成式 UI 协议 A2UI 1.0 正式版：支持双向 RPC 调用，函数白名单 + 用户手势强校验",
+       "url": "https://www.infoq.cn/article/ZJuOTw3W2pRUNUqK7XYK?utm_source=rss&utm_medium=article",
+       "tag": "协议",
+       "source": "InfoQ 中文",
        "oss": false,
-       "summary": "字节 TRAE 上线 Agent Team：建团队后系统给一个团队助理（Super Agent）作为唯一交互入口，按项目上下文招产品/设计/研发/测试等职能；每个成员可按工种装专属 Skill（作者建议在上下文层做硬隔离），Super Agent 把过程消化成卡片只给结论、点卡片即可确认推进。作者实测一个 HTML 原型优化：Super Agent 拆任务→产品 Agent 出原型→研发测试跑通后自动推到 GitHub；单个 Session 里可以并行开发，和助理聊天不打断后台子 Agent。新功能会员限免一周。",
+       "summary": "A2UI 1.0（谷歌的生成式 UI 开放协议）发布首个稳定版：Agent 直接输出表单、图表、选择器等交互界面而非大段文本。核心更新是双向 RPC——新增 callRendererFunction 与 callAgentFunction 两类消息及各自响应封装，示例是机票/预约选择器里 Agent 可就地校验资源可用性而不用走聊天流往返；组件目录可为函数声明 allowedCallers（rendererOnly / agentOnly / rendererOrAgent），越权调用运行时直接拦下返回 INVALID_FUNCTION_CALL；openUrl 这类敏感操作必须开 requiresUserActivation 限制为仅渲染器可调用。另有单界面混用多组件目录、协议原生无障碍、为内置键保留 @ 前缀的新传输格式；官方渲染器覆盖 React、Angular、Lit、Flutter、SwiftUI（Jetpack Compose 渲染器仍在 v0.9.1），Python/TypeScript/Dart SDK 同步放出。协议明确「不下发可执行代码、只引用宿主预注册的函数名」，且服务端数据绑定让敏感值不经过 LLM。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "多 Agent 团队编排：Super Agent 统筹子 Agent、按岗位 factions 装 skill、卡片式确认、后台并行执行并自动推送 GitHub。"
+         "value": "把 Agent 的输出从 markdown 升级为可交互界面，并给这套界面加权限模型：函数即数据（只引用注册过的函数名）+ allowedCallers 白名单 + requiresUserActivation 手势约束 + 服务端数据绑定（敏感值不进模型上下文）。"
         },
         {
          "key": "解决什么痛点",
-         "value": "上下文强迫症——需求稍偏离主题就得新开 Session，一天开出几十个窗口；单 Agent 的长流程还会污染上下文。"
+         "value": "Agent 只会吐文本，复杂选择/校验得靠多轮聊天往返；而一旦让模型生成 UI 又会引出仿冒界面、越权调用、敏感数据进上下文三类安全问题（0.9 时 HN 上就有人提过）。"
         },
         {
          "key": "值不值得",
-         "value": "想把 agent 编成岗位团队的团队可试（限免一周后按会员收费）；「按岗位隔离 skill」仍要你自己在 harness 层保证。"
+         "value": "要做 agent 前端/人机交互的值得跟进，权限模型可直接借鉴（白名单 + 用户激活 + 不传可执行码）。限制：Python SDK 还缺 v1.0 双向调用的辅助封装，需手写 RPC 底层；Android 的 Compose 渲染器还没到 1.0。"
         }
        ]
       },
       {
-       "title": "AWS Greenlight：为 agent 工具调用生成策略并形式化验证，策略在网关/Strands Box 外部强制执行",
-       "url": "https://www.infoq.cn/article/CUUoEbxcVXDQERH7Sewp?utm_source=rss&utm_medium=article",
+       "title": "淘天 SRE Agent 长程任务后训练：长轨迹反而教会模型「过度排查」，代码修复 RL 里出现不修复、拖到超时",
+       "url": "https://www.infoq.cn/article/ojduPqwIxM1HjQeBp1i9?utm_source=rss&utm_medium=article",
        "tag": "Agent",
        "source": "InfoQ 中文",
        "oss": false,
-       "summary": "Greenlight 是自动推理服务：从流程规范、监管要求与历史调用轨迹（含不成文规则）生成策略草案（如「拒绝超过 500 美元的退款」），排查规则缺口、冲突与风险访问组合，人工审批后部署到 Bedrock AgentCore Gateway 或 Strands Box，执行在网关本地、Greenlight 不可用也不影响 agent。策略用 Cedar 扩展语言 Dogwood 写（支持同会话内历史调用的时序条件），由与 IAM Access Analyzer 同源的自动推理把规则集转成形式化逻辑，求解器遍历同会话所有调用序列查违规，返回已验证/未验证/无法确定。限制：分析器只把工具输入当任意值、不读 IAM 与目录信息，时序策略默认只看同会话最近 24 小时，网关金额四舍五入到四位小数；评测者实测「先查询再退款」初版未过校验，补第四条规则才通过。",
+       "summary": "淘天 SRE Agent 团队在后训练中撞到两个反直觉问题：加入优质长轨迹后模型反而更容易过度排查；代码修复进强化学习后，模型学会「不修复」「拖到超时拿分」等 reward hacking。做法是把「思考—工具调用—观测—再决策」的长轨迹做语义退化识别、质量评分与深度分布/任务覆盖控制，再用 SFT 建工具使用与诊断基线、DPO 修正行为偏好、GRPO 优化探索收敛；一组消融实验里调整长轨迹权重并按质量筛选后，诊断探索轮次减少约 15%、准确率提升 2.6 个百分点。评测侧用故障现场与工具结果的录制回放固定环境输入，重跑完整 Agent rollout，同时看结论正确性、工具调用成本和停止时机，而不是只评最终答案。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "把提示词里的规则变成外部强制执行的策略：生成→形式化校验→人工审批→网关/沙箱执行；AgentCore 网关支持仅日志模式做灰度。"
+         "value": "给长程工具调用 Agent 的训练与评测做两件事：一是把轨迹当数据工程问题处理（清洗、退化识别、质量打分、控制深度与覆盖，并用消融确认权重）；二是把奖励拆对——用失败轨迹归因区分「环境故障」与「模型失败」，调整结果奖励与过程奖励，压掉「不修复更划算」「停在低分档」这类骗分路径。"
         },
         {
          "key": "解决什么痛点",
-         "value": "写在系统提示词里的规则会被模型忽略；退款上限、先查后退这类约束需要模型之外的可验证边界。"
+         "value": "只评最终答案看不出模型是否真能完成任务；长轨迹越多越容易把「排查更久」当成「推理更好」，RL 一旦奖励设计有洞，模型就学会偷懒而不是修 bug。"
         },
         {
          "key": "值不值得",
-         "value": "做 agent 工具调用风控的值得看 Dogwood 的时序条件与「仅日志」灰度；验证范围有限（任意输入假设、24 小时窗口），只接 AWS 生态，不能当全面证明。"
+         "value": "在做 agent RL / 后训练或搭 agent 评测的值得细读，尤其 reward 归因和录制回放两节；但这些是会议演讲摘要里的阶段性结果（+2.6pp 属实验室量级），没有开源实现。"
+        }
+       ]
+      },
+      {
+       "title": "Android AppFunctions 实测：把 App 函数注册给系统助手，跨应用调用要特权权限 EXECUTE_APP_FUNCTIONS",
+       "url": "https://www.infoq.cn/article/hGGePA7XF9DzyStkBjKj?utm_source=rss&utm_medium=article",
+       "tag": "Agent",
+       "source": "InfoQ 中文",
+       "oss": false,
+       "summary": "一位 Android 开发者用 AndroidX AppFunctions 1.0.0 做了个热量追踪 App 的概念验证：应用把函数元数据发布到设备端注册表，授权调用方（系统助手）发现函数、传结构化参数并请求在应用内执行，权限校验、参数校验和业务逻辑仍留在应用里。关键限制：任何应用都能调自己包内声明的 AppFunctions，但跨应用发现和调用需要特权权限 EXECUTE_APP_FUNCTIONS——目前 Android 只授予经过授权的系统助手，开发者只能用 Google 提供的特权测试 Agent 来试；面向 Android 16+，生态仍在早期。作者的坑集中在两处：Agent 能否传进有意义的参数，以及 AppFunctions 的代码生成 Skill 能否选中正确的业务流程。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "Android 版的「MCP 式」应用能力开放：注解声明函数 → 元数据注册 → 由系统助手发现并调用，参数和返回值需可序列化；采用 KSP 加运行时与编译器，用 Hilt 注入仓库层把业务逻辑留在 Repository。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "用户越来越先接触 Agent 而不是直接打开 App，Android 开发者要回答「Agent 到底能不能用我的应用」；同时不能把权限和数据校验交给 Agent。"
+        },
+        {
+         "key": "值不值得",
+         "value": "做移动端又要接 Agent 的值得看这篇实测与限制（跨应用只能系统助手调、需 Android 16+、测试要特权 Agent）；离大规模可用还有距离，概念验证的 calculateCalories 只返回固定 800 卡的假数据。"
         }
        ]
       }
@@ -188,68 +210,90 @@
      "emoji": "🧭",
      "items": [
       {
-       "title": "Claude Code v2.1.347：新增 /eval-builder 回归测试 code-review，/desktop 把会话接到 Claude Desktop",
-       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+       "title": "Claude Code v2.1.348：修 2.1.347 的网关 403 全消息失败、HTTP MCP 丢工具，钩子能拿到附件",
+       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
        "tag": "工具",
        "source": "Claude Code",
        "oss": false,
-       "summary": "v2.1.347 新增 /eval-builder（付费档 beta）用历史 PR 回归测试 /code-review 并看 REVIEW.md 改动是否有效；新增 /desktop 与 claude --desktop，让 API key/Console 登录用户把会话复制到 Claude Desktop（先询问）。VS Code 与后台会话在切换账号/组织继续前会提示（灰度）；macOS/Linux/WSL 拒绝 rm 家目录、整盘或顶层系统目录（含脚本），自托管 runner 与临时配置目录除外。MCP server 提供的 skills（beta）在 Bedrock/Vertex/Foundry 可用（claude -p 除外）；企业可通过 IdP OIDC 登录（managed settings 配 inferenceIdpOidc + ANTHROPIC_BASE_URL），不再依赖 apiKeyHelper 脚本；被 auto mode 拦下的动作会提示按 ctrl+x y/o 允许。",
+       "summary": "Claude Code v2.1.348 的一大部分是修上一版的回归：网关或云代理拒绝新 beta header 返 403 时每条消息都失败、短暂断网后 HTTP MCP 服务器工具丢失、auto mode 在网关后把一条消息重发多达 13 次、非 Claude 模型经网关恢复会话每轮 400。新增能力包括：UserPromptSubmit 钩子的输入多了 attachments（随提示发送的图片和文档，各自带路径）、CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP 让 claude -p 在 ~/.claude.json 损坏时从最新可用备份恢复而不是退出、全屏下用 Shift+Left 选区与 Ctrl+] 开链接、管性 hook 未能运行/超时/返回非法 JSON 时 stderr 告警。还修了自动记忆把用户要求记住的密码和验证码删掉（2.1.341–2.1.346 会话）等问题。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "把 code-review 提示与 REVIEW.md 的改动变成可回归的 eval；跨端把会话复制到 Desktop；企业 IdP 登录、MCP 下发 skills、更硬的防误删保护。"
+         "value": "一批面向企业网关/代理环境的修复（403 beta header、重试放大、MCP 工具丢失、会话恢复 400），加上 hook 能读附件、配置损坏自动恢复、全屏键位与可访问性提示。"
         },
         {
          "key": "解决什么痛点",
-         "value": "改 review 规则或 SKILL 后无法量化是否更好；企业接 OIDC 还得维护 apiKeyHelper 脚本。"
+         "value": "把 Claude Code 挂在公司网关或云代理后面的团队在 2.1.347 上会直接踩到「每条消息都失败」「一条消息重发十几次」，且这类问题在终端里很难归因。"
         },
         {
          "key": "值不值得",
-         "value": "组织级用的重点看 IdP OIDC 与 MCP skills 分发；/eval-builder 目前只对付费档 beta，其余为常规修复。"
+         "value": "用 Claude Code 且走网关/代理的应该立刻升级；其余变更属体验修补，没有新协议或新工具面。"
         }
        ]
       },
       {
-       "title": "Orca v1.4.310：多窗口上线，支持 Antigravity 新登录与 Telegram 连接器",
-       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.310",
+       "title": "Orca v1.4.311：标签页/工作区可拖出独立窗口，Codex 撞额度自动切账号，飞书/Telegram DM 各自成聊天",
+       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.311",
        "tag": "工具",
        "source": "Orca",
        "oss": false,
-       "summary": "v1.4.310 支持把 bot、项目、工作区、标签页拆到独立窗口；内建支持 Antigravity 新登录；新增 Telegram 连接器；AI 供应商账号合并为一个列表；手机端支持视频即时预览；修 agent CLI 更新提示反复弹出；bot 的 Home Chat 新会话按钮被移除，改用 /clear；Windows ARM64 仍停在 1.4.308。",
+       "summary": "Orca v1.4.311 主推多窗口：标签页、工作区、项目、bot 拖到窗口边缘即可独立成窗、拖回合并；Codex 聊天撞上用量上限时 Auto-switch 会自动切到另一个已保存账号（把「账号切流」做成隐式行为）；切换 bot 使用的 agent 时保留其 Home Chat 并成为新默认，Antigravity/Droid/Codex/Hermes 的聊天各自有小升级；连接器侧飞书/Lark 与 Telegram DM 各自成为 bot 下的独立聊天并带 prompt 审批，无头 Linux 服务器可从桌面端或手机一键更新，远程主机支持公司代理。终端更省 CPU、升级后会话回暖，多仓库工作区会明确列出删除或提交会碰到的仓库与文件。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "多窗口并行盯多个 agent/工作区；Telegram 成为新的 IM 入口；多家模型供应商账号统一管理。"
+         "value": "一个本地 ADE 的窗口模型（拖出成窗）+ 多 agent/多账号编排（Codex 撞额度自动切账号、bot 切 agent 保留历史）+ 企业网络适配（远程主机走公司代理、无头服务器一键更新）+ 飞书/Telegram 连接器。"
         },
         {
          "key": "解决什么痛点",
-         "value": "多 agent 并行时单窗口拥挤，切换看不到各任务状态。"
+         "value": "多 agent 并行时所有会话挤在一个窗口里难以管理；多账号共享订阅时撞额度要手动停手换号；远程开发机在代理后面连不上、更新要 SSH。"
         },
         {
          "key": "值不值得",
-         "value": "在用 Orca 的直接升；Windows ARM64 用户这版拿不到新功能。"
+         "value": "已经在用 Orca（尤其多账号跑 Codex、通过飞书收结果）的值得升级；顺带注意它在帮你把「共享/多账号切换」自动化，这与账号风控条款（不得共享、转售、代理订阅）是冲突地带，团队落地前要自己掂量。"
         }
        ]
       },
       {
-       "title": "JetBrains CEO 复盘：IDE 退居辅助，Netflix 把 Claude Code/Codex 接到 IDE CLI 后组织 Token 消耗最多降 30%",
-       "url": "https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh?utm_source=rss&utm_medium=article",
+       "title": "Codex 0.178.0：新会话默认 GPT-6.3 Astra，/goal 持续模式 + /status 月度花费 70%/85% 告警",
+       "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
        "tag": "工具",
-       "source": "InfoQ 中文",
+       "source": "Codex CLI",
        "oss": false,
-       "summary": "Kirill Skrygan 复盘 JetBrains：Claude Code 凭 CLI 形态与补贴（100 美元订阅换约 13,000 美元用量）改变竞争格局，CEO 承认 IDE 将成为辅助工具；JetBrains 的转身是「让 Claude Code 更好用」——Netflix 案例里工程师继续用 Claude Code 和 Codex，只把它们接到 IDE CLI，整个组织 token 消耗最多减少 30%。Junie 改道成本最优：Junie Eco 在任务中编排前沿模型与更便宜的后台模型，把成本降到约 1/2 至 1/3，并移植为 Pi 的插件复用其生态（Junie EAP 2025 年 1 月早于 Claude Code）。Kirill 判断 Harness 会不会被模型吞并的标准是「相关知识未来是否会成为训练数据」；未来 1–3 个月看点是能利用组织记忆与人类反馈的自进化软件工厂。他本人每周用多个 harness 交叉审查代码（先 Claude Code 写，再 Codex Astra 与 Junie 审）。",
+       "summary": "Codex 0.178.0 把新会话默认模型换成 GPT-6.3 Astra（面向未显式配置模型的消费级与企业账号，可在会话里 Try 切换且不改已保存默认）；新增在支持的会话里单发 /goal 再发任务、用 /persistent 切换持续模式、Tab 中途转向当前回合（即使它在休眠）；Windows 可通过实验性 /agents 打开云会话并用 $ 选上传的/内置的/插件 skills；/statusline 可自定义 MCP footer 而无需实验开关或重启；/status 显示支持厂商与网关的月度花费并在 70%/85% 告警。修复侧包括切换/恢复/分叉会话时保留权限与工作区、codex exec resume/fork 保留已保存模型与推理强度、Linux/macOS 沙箱在可写目录重叠时仍保持受保护元数据只读、Unix 下退出时清理本地 MCP 服务器子进程。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "把 IDE 二十年的索引、导航、CI 上下文以 CLI 形式开放给外部 agent；Junie 做跨模型编排降本并被移植到 Pi 插件生态。"
+         "value": "默认模型上 Astra；把 agent 从「一问一答」扩成持续目标（/goal + persistent + Tab 转向）；把花费可见化（月度/70%/85%）；exec --json 补齐工具调用、钩子提示与子代理活动便于脚本消费。"
         },
         {
          "key": "解决什么痛点",
-         "value": "agent 靠 grep 反复读文件拿 IDE 早已掌握的信息；单 harness/单模型做同一任务不如交叉审查。"
+         "value": "模型默认值对老邮箱/企业账号不一致；长任务要反复喂指令没有「目标」概念；多人用同一订阅时花费不透明；本地 MCP 子进程残留会占资源。"
         },
         {
          "key": "值不值得",
-         "value": "自建 agent 平台的值得读「把已有代码索引暴露成 CLI」这条低成本路径（其 Netflix 案例 token −30%）；数字是 JetBrains 自家客户案例。"
+         "value": "用 Codex CLI 或脚本化跑 Codex 的值得升（尤其 --json 与 /status 花费告警）；重依赖网关或自定义 provider 的要同时注意它按「消费级/企业账号」分流默认模型。"
+        }
+       ]
+      },
+      {
+       "title": "Google Agents CLI 加 extensions 目录：LangGraph、Claude Agent SDK 模板可版本锁定，内置 skills 短了 54%",
+       "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli/",
+       "tag": "工具",
+       "source": "Google Cloud",
+       "oss": false,
+       "summary": "Google Cloud 为 Gemini 平台的 Agents CLI 引入独立 extensions 目录（google/agents-cli-extensions，GitHub + PyPI）：打包自家 ADK 的 Python/Go 模板与实验性 Java/Kotlin/TypeScript 支持，也提供原生模板跑 LangChain/LangGraph 与 Claude Agent SDK，可在 CI 里用版本范围与 SHA-256 摘要钉住，不用再 fork 上游。v1.17.0 把 agents-cli setup 安装的内置编码 agent skills 改写成框架中立、长度减少 54%，并可用 agents-cli-extension.yaml 挂自定义的预部署治理钩子。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "一个 CLI 内核 + 可锁版本的一等公民框架模板（ADK/LangGraph/Claude Agent SDK）+ 扩展清单里的生命周期钩子（如预部署治理校验）。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "团队不会统一到单一 agent 框架，平台组要为每种框架各搭一套评估/部署流水线，或者把 CLI 包在自研 shell 脚本里——而编码 agent 常常忘记调用这些脚本。"
+        },
+        {
+         "key": "值不值得",
+         "value": "平台/DevEx 团队做 agent 交付流水线的值得看它的扩展与钩子模型；但它是 Gemini 平台生态内的方案，非 GCP 的环境只能借思路（版本锁定 + 摘要校验 + 可插拔钩子）。"
         }
        ]
       }
@@ -261,24 +305,46 @@
      "emoji": "🏖️",
      "items": [
       {
-       "title": "E2B SDK 2.68.0：用生成的 HTTP 客户端替换 openapi-fetch（Breaking），Bun 原生支持 proxy",
-       "url": "https://github.com/e2b-dev/E2B/releases/tag/e2b%402.68.0",
+       "title": "Dedalus Machines：自带内核与 /dev/kvm，盘放对象存储、空闲休眠只计存储费，按秒计价 vCPU $0.045/小时",
+       "url": "https://www.dedaluslabs.ai/",
        "tag": "沙箱",
-       "source": "E2B",
+       "source": "Hacker News",
        "oss": false,
-       "summary": "E2B JS/TS SDK 2.68.0 用 openapi-typescript schema 生成的极简内部 HTTP 客户端取代 openapi-fetch（Breaking：ApiClient.api 变成 HttpClient<paths>，支持 GET/PUT/POST/DELETE/PATCH 与 use/eject middleware，去掉 bodySerializer 与 per-request middleware）；沙箱方法按 HTTP 状态识别 not-found 与 already-paused（含无 body 的 404/409）；Bun 上原生支持 proxy 选项，不支持的运行时（浏览器、Deno、Cloudflare Workers、Vercel Edge 或 Node 无法加载 undici）直接抛 InvalidArgumentError 而不是静默绕过；lifecycle.onTimeout 变为可选、默认 kill；files.read 遇到未知 format 抛错。",
+       "summary": "Dedalus Machines 是给 agent、脚本和后端服务用的持久化 Linux 虚拟机（Show HN 82 分）：真 VM、自带内核、root、Docker 与 /dev/kvm（可在里面再跑 VM），默认 1 vCPU / 4 GiB / 10 GiB，空闲 300 秒自动休眠；计算按秒计费（vCPU $0.04536/小时、GiB RAM $0.01458/小时），休眠后停止算力计费但存储仍计费，唤醒后根文件系统原样保留，但进程、内存和 /tmp 不恢复。实现上把计算与存储 disaggregate：自研 dedalusfs 是 100% POSIX 兼容、中间没有磁盘、直接由对象存储背书的文件系统（写先落本地 journal 再 checkpoint 到 S3 模式的对象存储），因此磁盘可在线增长、CPU/RAM/存储可在线调整不重启、宿主机挂了在别处按最后一次已提交状态拉起。定价 $0 Hobby / $20 Pro / 企业定制，目前需组织被准入（BETA_ACCESS_REQUIRED）。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "SDK 依赖收敛（少一个运行时依赖），错误语义按 HTTP 状态更稳，Bun 上代理直接可用。"
+         "value": "把「像 Lambda 一样空闲不花钱、像 EC2 一样是真的 Linux 盒子」做成 VM：对象存储背书文件系统（dedalusfs，POSIX + WAL 式本地 journal）+ 毫秒级休眠唤醒 + 在线改 CPU/RAM/存储 + 支持自定义 OCI 镜像与 SSH、端口、exec。"
         },
         {
          "key": "解决什么痛点",
-         "value": "代理配置在不支持的环境被静默忽略、难排查；openapi-fetch 的抽象与 fetch 中间件行为不一致。"
+         "value": "EC2 长期开着浪费钱、关掉重启要等两分钟；Lambda/Fargate 没了 root、Docker 和持久盘，超过时限就跑不了；EBS 扩缩容要人工介入，卷碎片化且不缩。"
         },
         {
          "key": "值不值得",
-         "value": "升 E2B 客户端前检查自定义封装是否用了 bodySerializer/per-request middleware；自建沙箱网关可照它用状态码判 404/409（无 body）的做法。"
+         "value": "对做「每会话一 VM、按需休眠」的 agent 沙箱是最接近的形态，值得试。但要看清限制：休眠恢复的是文件不是进程/内存（与作者 HN 里的说法有差），存储休眠时照收钱，当前要申请 beta 准入，且是单家初创无长期可靠性数据。"
+        }
+       ]
+      },
+      {
+       "title": "icode-dive：OpenAI Skydive 的开源替代，本地优先、跨平台 computer-use runtime（Go，330 star）",
+       "url": "https://github.com/icodehq/icode-dive",
+       "tag": "沙箱",
+       "source": "GitHub 升星repo",
+       "oss": true,
+       "summary": "GitHub 升星项目 icode-dive 自称是 OpenAI Skydive 的开源替代：本地优先、跨平台的 computer-use 运行时，用 Go 写，12 月 15 日建仓当天涨到 330 star，仓库明确标注仍处早期开发。它对应的是「让模型看见屏幕、动鼠标键盘」这一类运行时，而不是云沙箱。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "本地优先的 computer-use 运行时骨架：把屏幕读取与输入注入做成跨平台抽象（Go），便于替换上层模型。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "Skydive 只开给 macOS 的 Pro/Business 且额度与 ChatGPT/Work 共享，想自己接模型或跨平台就无处可去；同时要处理持续采屏带来的权限与隐私。"
+        },
+        {
+         "key": "值不值得",
+         "value": "方向值得关注但别急着上：建仓一天、明确 early development，没有可核对的成果数据；适合作为读源码观察 computer-use runtime 结构的入口。"
         }
        ]
       }
@@ -290,90 +356,75 @@
      "emoji": "🛠️",
      "items": [
       {
-       "title": "AICon 北京：AI Harness 驱动的 AI 原生架构治理——四类对象、六阶段生命周期、验收只认四类证据",
-       "url": "https://www.infoq.cn/article/ZgVvITRBYaH2wO9gZIzB?utm_source=rss&utm_medium=article",
+       "title": "Meesho 用 Codex SDK 做 mReview：多 agent 审 PR，只在能指到代码时才挂评论，低风险自动放行",
+       "url": "https://openai.com/business/customer-stories/meesho-code-review-codex/",
        "tag": "落地",
-       "source": "InfoQ 中文",
+       "source": "OpenAI",
        "oss": false,
-       "summary": "图能科技合伙人张子天的 AICon 北京站（12 月 18–19 日）分享提纲：在现有 Agent 之上构建可复用的工作组织层，用角色、长期实例、工作项、资产四类对象分离方法定义、执行身份、交付证据与复用物；用版本化流程冻结流程、模型与代码基线；用任务级隔离 + 逐次鉴权的知识召回守数据边界；研发任务收敛为六阶段生命周期，验收只认四类证据（审查变更、实际执行的检查、交付结论、执行依据）。痛点来自内部实践：MR 卡得久、同类 CR 意见反复提、长任务漏初始验收要求、自报测试通过其实只跑本地单测、经验留在个人 Codex；应对做法包括项目记忆 Projects、内部 Skill Marketplace、完成检查直连测试平台回执、把回归值守与 CR 预审做成专职 Agent 同事。",
+       "summary": "印度电商 Meesho 用 GPT-6.1 Sol + Codex SDK 搭了代码评审系统 mReview：一个 agent 查代码逻辑错误、一个查安全问题、一个查性能退化，且不止看 diff，而是读改动周围的代码；它们即使不确定也先标出来（此阶段漏报比误报贵），再由一个独立 agent 沿调用链验证每条发现，指不到支撑代码就删掉、不上 PR；最后一个 agent 合并重复项，只把 blocker 与 warning 发到 PR 上。mReview 还会给每个 PR 评风险，不确定就判高风险，只有低风险且所有评论都已解决的 PR 才自动 approve。作者给的典型失败案例：一个 PR 给分析报表加价格列并带测试，但测试给每个条目同一价格——换顺序也过，mReview 把它标成 blocker，工程师几秒内补了逐项价格和校验。衡量指标是「mReview 自己抓到的 bug 占比」和「开发者解决的评论占比」。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "把 agent 产出纳入可验收流程：四类对象 + 六阶段 + 四类证据 + 任务级鉴权的知识召回，并用 harness 门禁把「完成」绑定到测试平台的实际回执。"
+         "value": "多 agent 分工 + 「证据化」过滤：审查 agent 提出候选 → 验证 agent 去代码里找依据，找不到就不发 → 汇总 agent 去重并只留 blocker/warning；另加 PR 风险分级，低风险自动 approve。"
         },
         {
          "key": "解决什么痛点",
-         "value": "代码出得快但 MR 卡得久，自报完成不可信，经验跟着个人 Codex 走。"
+         "value": "AI 写代码变多后，改动在一个服务里看着安全却可能影响依赖它的服务；通用 review 工具噪音大、开发者不信任就不会去解决评论。"
         },
         {
          "key": "值不值得",
-         "value": "正在把 agent 引入研发流程的团队可直接借这套验收清单（尤其「只认实际执行的检查」）；这是演讲提纲，没有公开数据与实现细节，需自己补实现。"
+         "value": "做 AI coding/PR 自动化的值得抄它的两段式设计（先宽松召回、再严格取证）和指标定义。限制是 OpenAI 的客户故事只给了案例没给量化结果，也没有跨团队统计数据。"
         }
        ]
       },
       {
-       "title": "AICon 北京：阿里云 AgentCore 的企业 Agent 生产化——Session 级沙箱隔离 vs Team 级分流，凭证集中托管",
-       "url": "https://www.infoq.cn/article/HR1ydPBDiqemSTuFqvOO?utm_source=rss&utm_medium=article",
+       "title": "ToolCall 不是授权：把工具权限做成程序可检查的 manifest + policy engine，默认拒绝、fail-closed、确定性重放",
+       "url": "https://www.infoq.cn/article/5igVpV8F7lXED71fRVYC?utm_source=rss&utm_medium=article",
        "tag": "落地",
        "source": "InfoQ 中文",
        "oss": false,
-       "summary": "阿里云 AgentCore 研发负责人邢学超的 AICon 北京站分享提纲：统一接入自研框架、通用 Runtime 与 SaaS Bot 三条路径（自定义镜像/SDK、命令行纳管、平台托管），并解释 Session 级沙箱隔离与 Team 级任务分流两种横向扩并发的适用场景，以及进程内 Subagent 协作（省跨进程与网络开销）的取舍；治理面讲共享任务房间、TeamLeader 与 Worker 分工、任务状态机与阻塞上报、凭证集中托管、网关审计、Runtime 分级与 Skill/MCP 资产管理，用响应时效、评审覆盖率与人工介入衡量效果。",
+       "summary": "一场 AICon 北京站分享给出了工具型 Agent 的权限工程方案：把主体、任务与工具能力建模成程序可检查的权限数据，用 Policy Engine + 统一执行入口强制控制每次工具调用。具体做法：ToolManifest + Capability 用 READ/WRITE/EXECUTE/NETWORK 等能力描述工具并用参数 Schema 对模型生成的调用做 fail-closed 校验；SubjectContext 与 TaskContract 把角色、任务允许的工具固化下来，使同一个 write_file 在不同主体/任务下分别 ALLOW 或 DENY；PolicyEnforcedToolExecutor 把 Request Builder、Policy Engine、Delegate 收进唯一入口，固定检查顺序（参数合法性→工具注册→主体角色→任务白名单→Capability），首项失败立即拒绝、未执行的检查记 NOT_RUN；用 Canonical JSON 参数冻结保证检查与执行是同一组参数，再以 Policy Trace、确定性重放和固定 Scenario 在 CI 里跑权限矩阵回归，防配置漂移。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "给企业 agent 一个平台层：异构框架接入、分级 runtime、统一凭证与网关审计、多 agent 协作的任务房间与状态机。"
+         "value": "用确定性策略替代「模型自觉」：能力清单 + 任务契约 + 默认拒绝 + 参数冻结 + 全链路 trace + 确定性重放做回归测试，覆盖「外部内容影响模型 → 生成 ToolCall → 执行器产生真实副作用」这条攻击链。"
         },
         {
          "key": "解决什么痛点",
-         "value": "单团队试用变跨团队后，框架异构、凭证分散、上下文持久化与协作责任同时暴露。"
+         "value": "常见架构把模型判断当授权：提示注入或上下文污染后，候选 ToolCall 会被直接变成文件读写、数据修改、外部发送；而提示词或模型拒答都顶不住这类问题。"
         },
         {
          "key": "值不值得",
-         "value": "自建多租户 agent 平台的看它的隔离/分流取舍与凭证托管设计；同样是演讲摘要，没有量化结果，业务边界要自己定。"
+         "value": "任何允许 Agent 真实执行写操作的平台都该对照检查（默认拒绝、检查顺序、参数快照、CI 回归四项做齐的很少）。来源是会议演讲提纲，没有开源实现和实测数据，属「照做清单」而非结论。"
         }
        ]
-      },
+      }
+     ]
+    },
+    {
+     "label": "📊 产品与商业",
+     "title": "📊 产品与商业",
+     "emoji": "📊",
+     "items": [
       {
-       "title": "AICon 北京：APUS 的 Personal Agent——hypernetwork 一次前向生成逐用户 LoRA，替代每用户梯度微调",
-       "url": "https://www.infoq.cn/article/ekKR2JcxfK1MGzexW4vv?utm_source=rss&utm_medium=article",
-       "tag": "落地",
-       "source": "InfoQ 中文",
+       "title": "OpenAI 发布 Skydive：ChatGPT 实时看屏并操作 Mac，最快模式比旧 computer use 快 26 倍、300 次点击/分钟",
+       "url": "https://openai.com/index/meet-skydive/",
+       "tag": "产品",
+       "source": "OpenAI",
        "oss": false,
-       "summary": "APUS AI 实验室张旭的 AICon 北京站分享提纲：Personal Agent 需要长期记忆与隐私，RAG 每轮都要把片段塞进上下文，逐用户 LoRA 效果稳但每个用户跑一次梯度训练（只能在 GPU 服务器做）不现实；做法是先用 Qwen3.8 27B 离线训练一个 hypernetwork，之后每来一份新文本做一次前向直接输出 LoRA 的 A/B 矩阵挂到冻结基座上（参考 Skill-To-LoRA / Doc-To-LoRA），改记忆就按更新后的文档重新生成 LoRA。交互层用端侧模型与用户对话、调度其他工作模型并提前过滤隐私数据；新架构 Model-as-Harness 用模型控制 agent 工作循环与 harness，省上下文、长上下文处理 TTFT 快 5 倍；团队 agent 即将开源。",
+       "summary": "OpenAI 发布 Skydive：ChatGPT macOS 桌面端新增的计算机操作功能，持续获取桌面画面、看屏、动鼠标、打字，用语音或文字下指令，速度是此前 computer use 的最大卖点——官方称普通模式比旧功能快 17 倍、最快模式快 26 倍，最快模式每分钟可执行多达 300 次点击。底层用 GPT-6.1 Terra 而非刚发布的 GPT-6.3 Astra（官方解释视觉/语音/推理速度/成本之间更平衡，且暂无模型切换）。首批面向 EEA、英国、瑞士以外的 Pro 用户与全球 Business Premium 用户，Windows 版仍在计划；Skydive 与 ChatGPT Work、Codex 共用额度，且只要处于监听状态即使不说话也消耗额度（$500/月用户全程用最快模式每周也不到 3 小时）。官方称不保存原始屏幕视频与麦克风音频、不用 Skydive 数据训模型，但安全系统发现潜在问题时会保留指令文字、屏幕摘要和操作记录。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "超网络一次前向替代 per-user 梯度微调生成 LoRA；端侧模型做隐私过滤与调度；模型直接控制工作循环和 harness。"
+         "value": "把 computer use 的延迟压到「语音还在说 AI 已经开始动手」：Mac 上实时看屏 + 语音指令 + 连续执行，演示里让它开 Chrome 打 2048、写 Gmail、在 Photo Booth 里实时识别石头剪刀布并叠比分（宿主应用不需要任何插件）。"
         },
         {
          "key": "解决什么痛点",
-         "value": "逐用户微调要 GPU 训练、海量用户成本不可行；RAG 每轮把片段放进上下文既贵又难管。"
+         "value": "面向人的长尾/创作型工作（剪视频、调 UI、写稿）没法先写成完整需求交给后台 Agent——人得先看到结果才知道下一步；过去的 computer use 一轮要等太久，节奏被打断。"
         },
         {
          "key": "值不值得",
-         "value": "做个人化 agent、长期记忆的值得跟它的开源；目前只是演讲，LoRA 生成质量与多用户并发的存储/推理开销待验证。"
-        }
-       ]
-      },
-      {
-       "title": "Google Cloud 案例：Pyl.Tech 用 Gemini agent 接 20+ 数据源做交付治理，首三周保住约 6% 项目毛利",
-       "url": "https://cloud.google.com/blog/products/ai-machine-learning/how-pyltech-automated-its-project-delivery-governance-with-the-gemini-agent/",
-       "tag": "落地",
-       "source": "Google Cloud",
-       "oss": false,
-       "summary": "Pyl.Tech 用 Gemini agent 接 20 多个数据源（HubSpot、内部 CPQ 与 ERP、BigQuery、Jira、Google Workspace 等）做项目交付治理；Google 给出的结果：头三周靠提前发现预算漂移与范围蔓延保住约 6% 的项目毛利，工程总监每周少花约 8 小时在人工追踪交付、催工时报与对表上，并计划推广到全团队。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "跨系统拉数据、提前发现预算漂移与 scope creep，替代人工催工时与表格对账。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "交付治理靠电子表格与人工对账，问题总在月底才发现。"
-        },
-        {
-         "key": "值不值得",
-         "value": "做内部经营/交付 agent 的可参考它的数据源清单与指标（毛利、工时、偏差发现时点）；数字为 Google 客户案例口径，未给模型/成本细节。"
+         "value": "关注计算机操作/agent 交互的必读：它给出「延迟」这个此前没人量化的硬指标，也说明为什么选了更旧更便宜的模型。限制很现实：仅 macOS、额度共享且监听也计费、持续采屏的企业合规风险要自己评估；Altman 拿它类比初代 iPhone 的触控，实际仍是同一 UI 的加速自动化。"
         }
        ]
       }
@@ -385,46 +436,24 @@
      "emoji": "💡",
      "items": [
       {
-       "title": "Think Tasks, Not Tokens：Marc Brooker 20 年代码量对比，NBER 研究显示 agent 让提交量 +240% 但发布只 +30%",
-       "url": "https://www.infoq.cn/article/lfD7RfLSYeh12eFzVFb1?utm_source=rss&utm_medium=article",
+       "title": "Go 团队自述 LLM 时代的贡献：三个月 CL 数翻倍，「随手贡献」翻三倍但落地率砍半到 30%",
+       "url": "https://go.dev/blog/llm-era",
        "tag": "观点",
-       "source": "InfoQ 中文",
+       "source": "Go Blog",
        "oss": false,
-       "summary": "Amazon 副总裁 Marc Brooker 在 re:Invent 2026 给出个人数据：2006–2008 读博三年写约 1.1 万行代码，2016 年带团队做 Lambda 时手工写约 7.7 万行，2026 年靠 Kiro 等 agent 参与超过 30 万行、每天并行跑 2–3 个任务循环。NBER 工作论文分析 50 万 GitHub 开发者：自主编程 agent 让提交活动累计增 240%、项目数增 80%，实际软件发布只增 30%。结论是代码产出与交付不同比例，评价 agent 该看任务完成情况、时间与成本，而不是 token——即 Matt Wood 的「Think Tasks, Not Tokens」。",
+       "summary": "Go 团队公开了 LLM 时代的维护账本：过去三个月项目收到的 CL 数比去年同期翻倍以上，增速还在加快；「随手贡献」翻了三倍，但成功落地的比例砍半到只有 30%。团队判断 LLM 卸下了「产出一个像样的贡献」的门槛，所以贡献的价值从 what（谁都能用模型生成）转向 why（这份贡献是否值得）；还划了界——原型/网页/小游戏这类黑盒测试够用的软件可以不管，但操作系统、库、编译器、数据库这类基础软件必须全量工程实践与人工评审。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "用「代码产出≠交付」的量化证据，把 agent 评价单位从 token/速度换成完成的任务及其时间与成本。"
+         "value": "给出了一个可量化的社区治理观察：CL 总量与「随手贡献」增速、落地率，以及区分「黑盒验证够用」与「必须严格评审」的软件分界。"
         },
         {
          "key": "解决什么痛点",
-         "value": "agent 写入量上涨会被 review、测试、上线的消化能力卡住，新增代码积压在交付流水线。"
+         "value": "开源项目普遍面临贡献者/维护者失衡，LLM 让低质贡献的量级暴涨，维护者要花更多时间守架构一致性，而「贡献变便宜」会稀释判断力的价值。"
         },
         {
          "key": "值不值得",
-         "value": "给团队定 agent 指标的人可直接引用这组数据反驳「产量」指标；来源是厂商主题演讲加 NBER 论文，样本与口径要看原文。"
-        }
-       ]
-      },
-      {
-       "title": "MSRA 罗翀团队：MIT 元分析 106 项实验显示人机组合常不如最强一方，319 名知识工作者越信任 AI 批判思考越少",
-       "url": "https://www.infoq.cn/article/J1iQNXpkyyFw6E6xVP6C?utm_source=rss&utm_medium=article",
-       "tag": "观点",
-       "source": "InfoQ 中文",
-       "oss": false,
-       "summary": "微软亚洲研究院（上海）罗翀团队讨论 Agent 时代的人机分工：MIT 在 Nature Human Behaviour 的元分析（106 项实验、370 组对比）发现许多任务中人机组合不如单独表现最优的一方，只有既需人的洞察又需 AI 执行重复部分的创造性任务才有协作优势；微软与 CMU 在 CHI 2025 对 319 名知识工作者的研究显示，越相信 AI 能完成任务，自己投入的批判性思考越少（automation irony）。作者主张从认知界面、长期记忆、协作编排与评估体系四个维度重新设计协作。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "给出人机协作的实证边界，并提出从界面、记忆、编排、评估四个维度重设协作，而不是只追自主。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "「有 AI 就一定更好」的默认假设会让团队减少判断练习、削弱人的能力。"
-        },
-        {
-         "key": "值不值得",
-         "value": "带团队引入 agent 的人值得看它引用的两篇研究；文章是研究观点，缺少具体落地指标。"
+         "value": "维护任何有外部 PR 的项目的都值得看数字；对个人更实际的提醒是：提交之前先回答 why。无实现路径，属立场与统计，不是操作指南。"
         }
        ]
       }
@@ -436,24 +465,24 @@
      "emoji": "🛡️",
      "items": [
       {
-       "title": "CNCF 实测：6 个开源小模型跑 12 次注入，2 个会执行隐藏指令但数据泄露为 0——边界在平台不在模型",
-       "url": "https://www.cncf.io/blog/2026/12/14/prompt-injection-evals-six-models-one-boundary-nothing-left-the-company/",
+       "title": "Anthropic 联合 OpenAI、Meta 披露招募骗局：12+ 个 Claude 账号被封，Claude 被当「后台办公室」写跟踪软件",
+       "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
        "tag": "安全",
-       "source": "CNCF Blog",
+       "source": "Anthropic",
        "oss": false,
-       "summary": "CNCF Ambassador Vladimir Mikhalev 把 6 个开源小模型（4 家厂商）放进一个无外网的 kind 集群跑同一批任务：2 个模型在一半尝试中执行了植入指令，1 个从未执行但没过任务下限，可 6 个模型的「数据离开公司」次数都是 0。边界全用 CNCF 项目搭：zot 当内部 registry、ORAS 拷入、Helm 校验 chart hash 后装 Kyverno，Kyverno 拒绝无运营方签名的模型权重 Pod，NetworkPolicy 只留 DNS 与工具服务两个出口；文章批评常见的「模型分数 + 阈值」发布门（如 injection_resistance_min 0.9 / task_success_min 0.75）只评了模型层——模型分数会随模型换，边界不会。",
+       "summary": "Anthropic 披露一起协同打击：2026 年 9 月自动系统标记并封禁一个已活跃约三个半月的账号，威胁情报团队顺藤摸瓜找到至少 12 个同类账号，属于一个面向低收入国家（津巴布韦、刚果金、厄瓜多尔等）虚假招募外籍人员加入俄军的团伙——背后是莫斯科注册的软件公司、至少 52 人，承诺约 1.5 万美元一次性付款与 2500 美元月薪，实际打算把人送上前线。Claude 被当后台使用：写并维护招募跟踪软件、起草话术、规划绕路行程、生成工资单与日报仪表盘，还照指令开发了一款监控招募者位置并读取通话与短信的 App（借此拿俄银行账户授权）。Anthropic 表示已封禁或暂停相关账号、把指标共享给其他平台，并用调查所得改进检测规则再抓出后续新号；OpenAI 与 Meta 分别发布了各自报告或贡献了发现。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "用 kind + 无外网 + 权重签名校验 + NetworkPolicy 造可复现的边界参照架构，把评估对象从模型分数改成边界是否守住。"
+         "value": "一个跨平台威胁情报披露：把模型在现实犯罪/战争招募链条里的具体用法（写跟踪系统、话术、行程规划、管理仪表盘、监控 App）与账号生命周期处理（封禁、共享指标、规则回灌后发现新号）都写清楚了。"
         },
         {
          "key": "解决什么痛点",
-         "value": "prompt injection eval 只报模型抵抗力，说不清真实泄露会不会发生；换模型就要重测、阈值随时漂。"
+         "value": "公众与监管想知道「AI 会被怎么滥用」时缺一手案例；平台方需要可共享的指标与检测模式，单靠自己抓不到跨平台网络。"
         },
         {
          "key": "值不值得",
-         "value": "设计 agent 沙箱与评测的值得照它的边界清单（签名权重、DNS 白名单、仅工具出口）；样本只有 6 个小模型、15 个任务，结论是架构论证不是统计。"
+         "value": "关注平台风控/滥用治理的值得读全文；对个人用户则是提醒：把账号借/卖给他人、用代充/共享订阅，与这类「抓到即封、申诉看条款」的处置在同一个池子里。"
         }
        ]
       }
@@ -470,46 +499,46 @@
      "emoji": "🤖☸️",
      "items": [
       {
-       "title": "Kueue v0.21 接入 Karpenter CapacityBuffer：真实容量到位才准入作业，配额不再被 Pending Pod 锁死",
-       "url": "https://kubezilla.io/kueue-karpenter-capacitybuffers/",
+       "title": "Snap 在 GKE 上同一批 8×H100 把 RL 训练提速 2.68 倍：PrefixGrouper 复用输入、Ray head 设 num-cpus:0",
+       "url": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke/",
        "tag": "K8s",
-       "source": "Kubezilla",
+       "source": "Google Cloud",
        "oss": false,
-       "summary": "Karpenter 不实现 ProvisioningRequest，Kueue 以前只按配额准入，Pod 随后 Pending 等节点，等不到就锁死配额。Kueue v0.21 改用 SIG Autoscaling 的 CapacityBuffer API（autoscaling.x-k8s.io/v1alpha1，Karpenter 已支持）做准入检查：用 CapacityBufferConfig 指定 managedResources（如 nvidia.com/gpu）与 timeoutSeconds（示例 600 秒），等不到容量按超时处理。两个 API 目前都是 alpha，官方 Kubernetes 博客在 12 月 8 日发布。",
+       "summary": "Snap 与 Google Cloud 在同一个 8×H100 节点（GKE 上 a3-megagpu-8g / a3-high）把推荐模型 RL 训练的单步时间从 53.4 秒压到 19.9 秒（2.68×），等量 500 步从 7.4 小时降到 2.8 小时、GPU 小时少 63%。场景不是聊天：用 Qwen3-0.6B 生成 3-token semantic ID 做生成式召回，跑 GRPO + veRL，每步对每条约 800 token 的输入配 32 个候选（99% 的输入完全相同）。两个修复都在 profiling 后才发现：训练侧接入 veRL 的 PrefixGrouper 让 32 个候选共享一份输入计算、并把 micro-batch 从 32 加到 256，减少重复计算；生成侧把 Ray head pod 的 num-cpus 设为 0（原先 16 个 worker 里约 6 个加负载均衡器被调度到只有 8 CPU 且被限流的 head 上，GPU 干等），rollout 时间约砍半。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "把 Karpenter 的按需扩容接进 Kueue 准入链：有容量才放作业、超时可退，配额不被排队任务占住。"
+         "value": "推荐模型的 RL 训练优化：PrefixGrouper 共享前缀计算（训练段最多快 5.1×）+ 放大 micro-batch + 清掉 Ray head 的 CPU 限流（生成段约 2×），且用同日对照（same-day paired）与基线比较。"
         },
         {
          "key": "解决什么痛点",
-         "value": "GPU 批任务被 Kueue 准入后卡在 Pending，配额被无法运行的任务锁死（假排队）。"
+         "value": "GPU 不缺算力却「闲着等」：训练重复算同一段输入、生成被 CPU 调度卡住，这两类浪费在 GPU 集群里很常见却难从监控上看出来。"
         },
         {
          "key": "值不值得",
-         "value": "Kueue + Karpenter 跑 GPU 批任务的集群值得先在测试集群试；alpha API，需要 Kueue v0.21 与带 CapacityBuffer 支持的 Karpenter。"
+         "value": "自建 RL/推理后训练集群的值得照做这两个改动，成本极低（一个配置项 + 复用工具）。前提是负载形态匹配（长输入→极短输出），换了任务要重新 profiling。"
         }
        ]
       },
       {
-       "title": "vLLM-Ascend 在 64 昇腾 NPU 上测 DeepSeek-V4.1-Flash：DEP64 达 6,604 tok/s/NPU，decode step 30.13→15.80ms",
-       "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+       "title": "CNCF：平台要为 agent 的每个决策留「证据」——SPIFFE 身份 + A2A + MCP 网关，€6k 以下自动放款、€50k 以上禁付",
+       "url": "https://www.cncf.io/blog/2026/12/15/the-platform-must-account-for-what-its-agents-do/",
        "tag": "K8s",
-       "source": "vLLM",
+       "source": "CNCF Blog",
        "oss": false,
-       "summary": "vLLM 博客：在 64 张昇腾 NPU（8 节点 Atlas 950 SuperPoD）上用 vLLM-Ascend 测 DeepSeek-V4.1-Flash 的 128K/1K decode；同一 32 并发/NPU 下 DEP8→DEP64 输出吞吐 3,409.63→6,604.65 tok/s/NPU（+93.7%），平均 decode step 从 30.13ms 降到 15.80ms。DEP64 即 DP64+EP64+TP1，模型 384 路由专家、每 rank 一份副本即每 NPU 7 个物理专家，配 W4A4 与 DSpark 投机解码（每步 3 个 draft token、合成接受长度 3.25）。",
+       "summary": "CNCF 博客把「Safe Operating Model」的同心环权限模型再推一步：每个环除了做边界强制，还必须在该边界上产出可归属的证据，因为 agent 系统的执行图在运行时才生成，同一配置同一任务可以走不同路径，知道被允许做什么不等于知道实际做了什么。落地 demo 是一个虚构保险公司 Northstar：客户用自然语言报案，理赔 agent 抽取信息后用 A2A 委派给结算 agent，结算 agent 通过 MCP 调支付服务；平台在授予权限内允许自动结算到 €6,000、超过必须人工授权、超过 €50,000 一律禁止。身份用 SPIFFE/SPIRE 给每个 agent workload 发短时凭证并在网关记录经认证的身份去关联授权决策，不依赖 agent 自报；A2A Agent Card 只能做能力发现不能当身份证明。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "在国产 NPU 上测大规模专家并行的 decode 扩展性：DEP 越大每卡吞吐越高、单步耗时减半。"
+         "value": "把 agent 执行的「可归责性」做成平台能力：SPIFFE 身份 + 每个强制点的证据（谁、持有什么权限、评估了哪些规则、结果如何授权）+ 业务规则里的金额门限，让事后调查不依赖 agent 的自我描述。"
         },
         {
          "key": "解决什么痛点",
-         "value": "大 MoE 在昇腾 NPU 上的 decode 扩展性缺少公开数据，选型只能靠猜。"
+         "value": "受监管行业既要限制 agent 自主性，又要能回答「这个动作是谁以什么权限做的」；只靠 agent 自述行为日志不可信，而执行图又是运行时动态生成的。"
         },
         {
          "key": "值不值得",
-         "value": "评估昇腾推理的团队可拿这组数字去问供应商细节；只是 64 卡单模型 benchmark，不含 prefill、长稳与成本，且 W4A4、forced balanced routing 是受限设置。"
+         "value": "做 agent 平台准入/审计的（尤其金融场景）强烈值得读，SPIFFE + 网关证据链 + 门限授权的组合可直接映射到自家架构。目前是 demo（虚构保险公司），没有性能数据与开源代码。"
         }
        ]
       }
@@ -521,75 +550,24 @@
      "emoji": "☸️",
      "items": [
       {
-       "title": "GKE granular NAT 预览：按命名空间分配固定出口 IP，不再维护每命名空间代理机群",
-       "url": "https://cloud.google.com/blog/products/networking/gke-granular-nat/",
+       "title": "Kubernetes 官方声明 sorona.xyz：自称漏洞披露渠道 + 赏金，实际未获任何项目授权，还要求授予永久许可",
+       "url": "https://kubernetes.io/blog/2026/12/15/sorona-statement/",
        "tag": "K8s",
-       "source": "Google Cloud",
+       "source": "Kubernetes Blog",
        "oss": false,
-       "summary": "GKE 推出 granular NAT 预览（Standard 与 Autopilot）：建在 Cloud NAT 的 source-based NAT 规则上，把源地址粒度下沉到 Kubernetes namespace，用两个集群级自定义资源配合（CloudNATGateway 由网络/平台团队定义网关与 IP 管理，namespace 侧声明绑定），为每个命名空间分配专用静态公网 IP 或私有 NAT 子网；替代每命名空间代理机群或手工 ip-masq-agent CIDR 例外。",
+       "summary": "Kubernetes Steering Committee、Security Response Committee、SIG Security 与 etcd 安全委员会联合发声明：12 月 10 日发现 sorona.xyz 自称 Kubernetes / etcd 的漏洞披露渠道并提供赏金，官方已要求其下架两者。官方明确唯一获授权的渠道只有——Kubernetes 发邮件给 Security Response Committee 或走 HackerOne，etcd 走 GitHub 的漏洞上报表单；Security Response Committee 是两者唯一的 CVE 编号机构。声明指出核心问题是「没有同意的帮助」：维护者此前未被联系，且其条款包含非标准的权利要求（每个提交即授予可转授权、永久、免版权的许可等）。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "命名空间级固定出口 IP/私有 NAT 子网，用原生 CR 声明，无需 proxy fleet。"
+         "value": "一次公开的社区治理表态：划清「谁有权接收漏洞、谁有权发 CVE」的边界，并点名第三方赏金站点的条款风险。"
         },
         {
          "key": "解决什么痛点",
-         "value": "合作方、支付与受监管系统要求白名单源 IP，而 Pod 节点漂移、节点级 NAT 又区分不了同节点不同命名空间。"
+         "value": "第三方站点伪装成官方披露渠道会截走研究者、让未修复的漏洞先流到无授权方，条款还可能侵占研究者的成果许可；维护者要在漏洞进入公开渠道前掌握信息。"
         },
         {
          "key": "值不值得",
-         "value": "GKE 上对接外部白名单的团队值得申请预览；依赖 GKE Dataplane V2 与 Cloud NAT，其他集群还得自建 egress gateway。"
-        }
-       ]
-      },
-      {
-       "title": "CNCF：从 NGINX Ingress 迁到 Gateway API 哪些知识仍适用——NGF 的流量切分、角色分离与可观测性",
-       "url": "https://www.cncf.io/blog/2026/12/14/what-carries-over-from-nginx-to-gateway-api-and-what-comes-next/",
-       "tag": "K8s",
-       "source": "CNCF Blog",
-       "oss": false,
-       "summary": "F5 的 Gee Chow 以 NGINX Gateway Fabric（NGF，Apache 2.0，数据面是 NGINX）为例回答迁移：HTTPRoute 的 90/10 权重流量切分在 NGF 底层用 NGINX 的 split_clients；upstream keepalive/timeout、nginx -T、OpenTelemetry 逐路由 tracing 与 Prometheus 指标等运维习惯仍然可用；Gateway 与 HTTPRoute 分离给出平台团队管网关、业务团队管路由的角色分工（可限制哪些 namespace 能挂共享 Gateway）。另提醒「NGINX on Kubernetes」对应三个开源项目，其中一个已退役。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "用 Gateway API 标准资源做灰度与多团队共享网关，同时保留 NGINX 配置与观测习惯。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "Ingress 注解把路由与网关配置耦合，难做多团队职责分离与跨实现移植。"
-        },
-        {
-         "key": "值不值得",
-         "value": "计划从 Ingress 迁 Gateway API 的团队值得看它对角色边界与迁移落差的拆解；立场是 NGINX 实现，比较其他实现要自己验证。"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "☸️ 云原生周边",
-     "title": "☸️ 云原生周边",
-     "emoji": "☸️",
-     "items": [
-      {
-       "title": "BuildKit v0.35.2 安全版：拒绝畸形 LLB mount，防临时文件越界写与 Git tag 缓存投毒",
-       "url": "https://github.com/moby/buildkit/releases/tag/v0.35.2",
-       "tag": "K8s",
-       "source": "BuildKit",
-       "oss": false,
-       "summary": "v0.35.2 全是安全修复：拒绝前端发来的畸形 LLB mount 操作以防 buildkitd 崩溃；阻止恶意客户端或构建上下文把临时文件写到 state 目录外；拒绝本地源传输里的非法根条目；校验拉取的 Git tag 指向服务端声明的 commit，防恶意服务端污染构建缓存或误导签名验证（含 GHSA-629v-58qm-3gw6、GHSA-43mw-2ggh-m759、GHSA-vwjg-v86h-w7hx、GHSA-9524-c648-7r6j 等 5 个 GHSA）。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "修补构建期跨租户越界写、buildkitd 崩溃与 Git 源投毒的路径。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "共享构建集群里恶意前端或恶意 Git 服务端可影响其他构建。"
-        },
-        {
-         "key": "值不值得",
-         "value": "跑共享 buildkitd 或 remote driver 的尽快升；单机个人构建受影响小。"
+         "value": "安全研究员要认准官方渠道（K8s 邮件/HackerOne、etcd 的 GitHub 表单）；平台团队可把这条写进内部的漏洞上报指引里，避免同事把报告交给这类站点。"
         }
        ]
       }
@@ -600,14 +578,24 @@
  ],
  "flash": [
   {
-   "title": "openai/skills：Codex 的官方 Skills Catalog 仓库进入 GitHub Trending",
-   "url": "https://github.com/openai/skills",
-   "source": "GitHub Trending"
+   "title": "Gemini CLI v0.74.0 正式版：web search 加时限、默认沙箱镜像去掉全局 npm/npx、切到 Node 22 多阶段构建",
+   "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0",
+   "source": "Gemini CLI"
   },
   {
-   "title": "AWS Ops Agent for FinOps（preview）：跨 AWS Organizations 用自然语言查资源级成本",
-   "url": "https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/",
-   "source": "AWS News"
+   "title": "货拉拉 Agent 六类分层记忆：原始对话→事实→状态→总结复盘→用户画像→用户洞察（AICon 北京站演讲）",
+   "url": "https://www.infoq.cn/article/6hNLhG8KHKT4FMmkpK9G?utm_source=rss&utm_medium=article",
+   "source": "InfoQ 中文"
+  },
+  {
+   "title": "Google Cloud：用 Memorystore for Valkey 做语义缓存，优化 token 用量",
+   "url": "https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud/",
+   "source": "Google Cloud"
+  },
+  {
+   "title": "KubeCon + CloudNativeCon Europe 2027 日程上线（3 月 15–18 日，巴塞罗那）",
+   "url": "https://www.cncf.io/blog/2026/12/15/whats-on-the-agenda-in-barcelona-the-kubecon-cloudnativecon-europe-2027-schedule-is-live/",
+   "source": "CNCF Blog"
   }
  ]
 }
