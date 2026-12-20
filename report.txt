@@ -1,54 +1,61 @@
 ======================================================================
-处理报告  (原始 229 条)
+处理报告  (原始 252 条)
 ======================================================================
 
-① 过滤: 保留 200 条, 过滤掉 29 条
+① 过滤: 保留 205 条, 过滤掉 47 条
    过滤掉的样例(非AI相关):
-     ✗ [GitHub Trending] horizon-rust/horizon
-     ✗ [GitHub Trending] twobirdsfly/Hentai-Park
-     ✗ [GitHub Trending] danieldaeschle/rusty-teams
-     ✗ [GitHub 升星repo] ds-kimi/keytremor
-     ✗ [GitHub 升星repo] vanwayplus/open_solved_jepa
-     ✗ [GitHub 升星repo] IdentityCop/car-negotiation-skill
-     ✗ [GitHub 升星repo] joranemla/hotd0g-files
-     ✗ [GitHub 升星repo] budongdaimadejilao/BandPilot
+     ✗ [GitHub Trending] google/GNM
+     ✗ [GitHub Trending] google-research/harness2
+     ✗ [GitHub Trending] immich-app/immich
+     ✗ [GitHub Trending] openhackai/OpenHack
+     ✗ [GitHub Trending] ZigZagBoi1/V14.00-v14.23-Research
+     ✗ [GitHub Trending] debpalash/VoiceStudio
+     ✗ [GitHub 升星repo] khanhduytran0/3uFPSync
+     ✗ [GitHub 升星repo] UrbanChameleon/Lossless-Scaling-2026
 
-② 去重: 200 → 193 条 (同批合并 1, 跨天历史去重 6)
+② 去重: 205 → 172 条 (同批合并 5, 跨天历史去重 28)
    跨天去重(此前已发过，跳过):
-     ⏭️  [Orca] v1.4.311
-     ⏭️  [Orca] v1.4.310
-     ⏭️  [Orca] v1.4.309
-     ⏭️  [Orca] Orca Mobile Android android-v0.0.78
-     ⏭️  [Claude Code] v2.1.348
-     ⏭️  [Claude Code] v2.1.347
+     ⏭️  [GitHub Trending] ag-ui-protocol/ag-ui
+     ⏭️  [Orca] v1.4.316
+     ⏭️  [Orca] Orca Mobile iOS symbols mobile-ios-symbols-v0.
+     ⏭️  [Orca] v1.4.315
+     ⏭️  [Orca] Orca Mobile Android android-v0.0.81
+     ⏭️  [Orca] Orca Mobile Android android-v0.0.80
+     ⏭️  [Orca] v1.4.314
+     ⏭️  [Orca] Orca Mobile Android android-v0.0.79
    跨源合并的事件:
-     ⇉ Operator Language Model: a world model o  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Benchmarking Embodied Fluid Intelligence  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ DangerWorld for Safer Policy: Learning S  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Joint Discrete Diffusion  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Expert-Reviewed Benchmark and Domain-Spe  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ In-Context Learning as a Rehearsal of Re  ← ['HuggingFace Papers', 'arXiv cs.AI']
 
 ③ 分类分布:
    【AI 板块】
-     - 观点与好文: 3 条
-     - 安全与治理: 6 条
-     - Agent & Skill: 22 条 (含🔧开源 6)
-     - Agent 工具链: 24 条 (含🔧开源 5)
-     - 模型与研究: 100 条 (含🔧开源 2)
-     - AI 工程落地: 13 条 (含🔧开源 3)
-     - 沙箱与运行时: 10 条 (含🔧开源 1)
-     - 平台政策与风控: 2 条 (含🔧开源 1)
-     - 产品与商业: 5 条
+     - Agent 工具链: 8 条 (含🔧开源 1)
+     - 沙箱与运行时: 12 条
+     - 模型与研究: 101 条 (含🔧开源 3)
+     - 产品与商业: 7 条
+     - 安全与治理: 6 条 (含🔧开源 1)
+     - Agent & Skill: 13 条 (含🔧开源 5)
+     - AI 工程落地: 13 条 (含🔧开源 7)
+     - 观点与好文: 4 条
+     - 平台政策与风控: 1 条
    【基础设施】
-     - K8s 核心: 3 条
      - K8s × AI: 4 条
-     - 社区与项目: 1 条
+     - K8s 核心: 1 条
+     - 云原生周边: 1 条
+     - 公有云: 1 条
 
 ④ 🔥今日重点 (阈值≥13, 最多2条): 选中 2 条
-     🔥 [19分] Disrupting the use of Claude in a deceptive recruitment
-        源:Anthropic News 类:模型与研究 跨源:[]
-     🔥 [19分] Anthropic launches roadshow for proposed initial public
-        源:Anthropic News 类:产品与商业 跨源:[]
+     🔥 [22分] Qodo reviews code 1.5x as fast with 50% fewer tokens
+        源:OpenAI News 类:产品与商业 跨源:[]
+     🔥 [21分] Benchmarking Embodied Fluid Intelligence
+        源:HuggingFace Papers 类:模型与研究 跨源:['HuggingFace Papers', 'arXiv cs.AI']
 
    打分Top5(参考):
+      22分 [OpenAI News ] Qodo reviews code 1.5x as fast with 50% fewer
+      21分 [HuggingFace Papers] Benchmarking Embodied Fluid Intelligence
       19分 [Anthropic News] Disrupting the use of Claude in a deceptive r
       19分 [Anthropic News] Anthropic launches roadshow for proposed init
-      16分 [OpenAI News ] Dynamic Weird Machine Programming
-      16分 [OpenAI News ] At CodeRabbit, a designer turns ideas into so
-      16分 [Anthropic News] Expanding our partnership with GSA to bring C
+      18分 [HuggingFace Papers] Expert-Reviewed Benchmark and Domain-Speciali
