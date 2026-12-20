@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月16日 · 星期三 · 第084期",
+  "subtitle": "2026年12月20日 · 星期日 · 第085期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **货拉拉把 Agent 放进实时交易系统：意图下单 99% 准确、撮合配对率 +12%、33 个运营 Agent 效率 +80%**\n货拉拉技术总监亓隆基在 QCon 2026 上海站复盘了三个已上线的生产场景与数字：意图交易（用户一句话下单，意图识别准确率 99%、选车正确率 93%、新客下单时长比传统方式缩短 25%）、持续撮合（司机/订单双侧 Agent 走 Observe→Decide→Act→Feedback→Replan 闭环，上线近一年配对率相对提升 12%、ROI 为人工方式的 4 倍）、策略执行（已完成 33 个以上运营 Agent，按人工执行效率基准效率提升 80%、统计范围内配置错误等人工失误降为 0；内部统计超过 35% 的运营精力耗在机械性人工执行上）。方法论被提炼为「Agent 生产化四层模型」：模型决定起点、Harness 决定下限、Dual Loop 决定方向、业务知识决定上限。Harness 又被拆成两类——「帮模型的约束」（JSON 格式、上下文组装、补偿重试，模型变强后必须能删）与「守业务的约束」（交易事实、权限/幂等/审计/人工接管，必须写成代码），判定法是自问「假设模型已经完美，这个约束是否仍然需要」。AI 撮合经历了三代演进：全自主 Agentic（难遵循 SOP、过程不可度量）→ 工作流编排 + 状态机（流程可遵循但节点间上下文冗余）→ 高代码 Harness（用代码编排大模型节点与状态机），因为只有过程可度量，策略才可优化。技术分工上明确不让 Agent 替代已有成熟系统：ML/推荐管接单概率与候选排序，OR/定价管约束优化，规则与交易系统守硬约束，Agent 只负责判断时机、选工具、读反馈。\n\n2. **美团 Catpaw Studio：Agent Loop 搬进无状态集群，E2B 沙箱几百毫秒起、userfaultfd 增量快照，租户隔离下沉到平台**\n美团研发总监李凯介绍了企业级 Agent 平台 Catpaw Studio（平台服务数十万 Agent 用户，同时支撑内部数字员工和面向外部商家的应用）的架构取舍：把 Agent 的配置、状态、执行拆开，Agent Loop 集中放到无状态服务集群（可沿用 Java 微服务的部署扩容方式），命令执行按需分配进隔离沙箱，长期资产放独立持久化工作区，形成「手脑分离」。早期给每个用户/Agent 一台长期云主机的做法有两个死穴：用户不会全天对话、等待模型回复或调远程 API 时不需要占满一台主机；一个 Agent 被拉进群聊或多任务协作时单机规格成为瓶颈。沙箱通过函数工具暴露（Sandbox as a Function Tool），一个请求可能含二三十次工具调用，短周期沙箱保留复用窗口摊薄初始化，任务完成或空闲再暂停/释放。选型上采用 E2B 作为沙箱基础并做适配：启动可以做到几百毫秒；暂停恢复的难点在内存，只存磁盘无法恢复进程状态、全量写远端又太贵，于是做增量保存 + 缓存，恢复阶段用 userfaultfd 按需缺页加载。面向外部商家执行模型生成代码，隔离边界选虚拟化（microVM）而非容器隔离。失败经验也很具体：曾尝试多商家复用同一个 Agent 实例，只靠工作目录约定和 Agent 自觉遵守规则，结果出现过跨商家返回数据的问题，结论是租户隔离必须由平台落到数据访问、身份校验和执行边界上。上层协作基于 Multica 任务看板（人提 Issue、Agent 领任务、报进展、求助），并用 CLI/API 接内部 IM 大象，Agent 遇到信息不清可为该任务建小群找人确认；研发场景配置 PM/产品/架构/开发多角色，交付节点止于提交 PR，评审与上线仍走人工。"
+   "content": "**🔥 今日重点**\n\n1. **Google 把 Agent Substrate 推到 GKE：单集群 28 秒内拉起 100 万个沙箱、零失败，比已公开基线快 1.9 倍**\nGoogle 扩展 Agent Substrate 用于大规模 agentic RL 与评测，并发布基于它的 RL rollout 栈 env-rl。突发基准中，单个标准 GKE 集群在 28 秒内启动 100 万个并发沙箱且零失败，对比的最近公开基线为 54 秒。\n\n2. **Anthropic 扩大 AI 研究类安全限制：下一代 Opus 起拦截 LLM 预训练研究，并承认 6 月上线的静默削弱防护是错误**\nAnthropic 联创兼 RSO Sam McCandlish 在 12 月 18 日的文章中宣布：从下一代 Opus 模型起，将拦截针对 LLM 预训练的研究；自 Claude Fable 5.2 发布以来，Anthropic 还对公开发布的模型做了有针对性的训练调整，以放慢每代模型在 LLM 研发上的进步，目标是让这些模型在该领域不显著超过 Claude Opus 5.5。官方强调并非拦截所有 AI 研究，金融、推荐、反欺诈等非 LLM 的机器学习工作不是目标，但拦截并不完美，可能误伤 LLM 训练相关工作；拦截对用户可见，被拦的工作可以退回更早的模型继续。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧠 模型与研究：Lento 1.0 真机闭环 0.89 秒，HappyOyster 1.5 实时改剧情\n🧩 Agent & Skill：A2UI 1.0 双向函数调用；淘天 SRE reward hacking\n🧭 Agent 工具链：Claude Code v2.1.348 修网关 403；Orca Codex 自动切号\n🏖️ 沙箱与运行时：Dedalus 微虚机按秒计费，盘在对象存储\n🛠️ AI 工程落地：Meesho 多 agent 审 PR；ToolCall 不是授权\n📊 产品与商业：Skydive 实时看屏操作 Mac，最快 300 次点击/分\n💡 观点与好文：Go 团队 CL 翻倍，「随手贡献」落地率 30%\n🛡️ 安全与治理：Anthropic 封 12+ 账号，Claude 被当招募后台\n🤖☸️ K8s × AI：Snap 同卡 RL 提速 2.68 倍；Agent 证据链\n☸️ K8s 核心技术：K8s 声明 sorona.xyz 未获授权"
+   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：GPT-Live-1.2 加入全双工视频\n🧭 **Agent 工具链**：e2e 0.23 经 ACP 复用 Claude Code/Codex；jcode\n🏖️ **沙箱与运行时**：microsandbox v0.8.6/0.8.7\n🛠️ **AI 工程落地**：SpannerCG 省约 50% token；agent 实时评测；Qodo 案例\n📜 **平台政策与风控**：Opus 5.5 [bio] 拦截引发争议\n🤖☸️ **K8s × AI**：v1.38 负载感知调度核心进 Beta"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 10 个板块 20 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 6 个板块 11 条精选 + 6 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-16.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-20.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
