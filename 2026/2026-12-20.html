@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI &amp; 基础设施早报 · 2026 年 12 月 20 日 · 星期日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15130f; --paper:#e9e2d6; --red:#d7382f; --sub:#6d6459;
+    --line:#c9bfae; --card:#f3eee3; --tagbg:#e4dccc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{background:#d8cfbe}
+  body{color:var(--ink);font-family:"Noto Serif SC","Songti SC",SimSun,serif;
+    line-height:1.8;font-size:16px;
+    background:radial-gradient(circle at 30% 12%, rgba(255,255,255,.28), transparent 30%),
+      linear-gradient(135deg, rgba(21,19,15,.035) 0 1px, transparent 1px 8px),var(--paper);
+    padding:0 0 70px;}
+  .paper{max-width:680px;margin:0 auto;
+    background:radial-gradient(circle at 70% 8%, rgba(255,255,255,.22), transparent 34%),var(--paper);
+    box-shadow:0 0 40px rgba(21,19,15,.12);min-height:100vh}
+  .masthead{padding:30px 28px 22px;border-bottom:3px double var(--ink)}
+  .brandbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .issue-badge{background:var(--red);color:#fff;padding:3px 10px;font-weight:700;
+    letter-spacing:1px;border-radius:2px}
+  .title{font-size:46px;font-weight:900;letter-spacing:3px;line-height:1.15;margin:14px 0 6px;text-align:center}
+  .title .amp{color:var(--red)}
+  .dateline{text-align:center;font-size:13px;letter-spacing:4px;color:var(--sub);
+    display:flex;align-items:center;justify-content:center;gap:12px}
+  .dateline::before,.dateline::after{content:"";height:1px;width:40px;background:var(--line)}
+  .hint{text-align:center;font-size:12px;color:var(--sub);padding:12px 28px 0;letter-spacing:1px}
+  .hint b{color:var(--red)}
+  .lead{padding:20px 28px;font-size:15px;color:#3a352d;border-bottom:1px dashed var(--line);position:relative}
+  .lead .q{font-size:52px;color:var(--red);font-weight:900;line-height:0;
+    position:relative;top:14px;margin-right:4px;font-family:Georgia,serif}
+  .hot{padding:24px 28px;border-bottom:1px dashed var(--line);
+    background:linear-gradient(180deg,rgba(215,56,47,.05),transparent)}
+  .hot-kicker{display:inline-block;background:var(--ink);color:var(--paper);
+    font-size:12px;letter-spacing:3px;padding:4px 12px;font-weight:700;margin-bottom:14px}
+  .hot h2{font-size:26px;font-weight:900;line-height:1.35;margin-bottom:10px}
+  .hot h2 a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--red)}
+  .hot p{font-size:15px;color:#3a352d;margin-bottom:8px}
+  .hot .note{font-size:14px;color:var(--sub);border-left:3px solid var(--red);padding-left:12px;margin-top:10px}
+  .section{padding:22px 28px 6px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .sec-emoji{font-size:20px}
+  .sec-title{font-size:21px;font-weight:900;letter-spacing:1px}
+  .sec-en{margin-left:auto;font-size:11px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .board-label{text-align:center;font-size:13px;letter-spacing:6px;color:var(--red);
+    font-weight:700;padding:26px 0 4px;text-transform:uppercase}
+  .board-label span{border-bottom:2px solid var(--red);padding-bottom:4px}
+  .item{padding:15px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px}
+  .item:last-child{border-bottom:none}
+  .num{font-size:22px;font-weight:900;color:var(--red);line-height:1.2;min-width:30px;font-family:Georgia,serif}
+  .item-body{flex:1;min-width:0}
+  .item h3{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:5px}
+  .item h3 a{color:var(--ink);text-decoration:none}
+  .item h3 a:hover{color:var(--red)}
+  .item p{font-size:14.5px;color:#4a453c;margin-bottom:8px}
+  /* ==== 点击展开：决策导向详情（grid-rows 丝滑动画） ==== */
+  .expand{position:relative;cursor:pointer;border-radius:4px;transition:background .25s ease;padding:2px 6px;margin:0 -6px}
+  .expand:hover{background:rgba(215,56,47,.05)}
+  .expand p{font-size:14.5px;color:#4a453c;margin-bottom:0}
+  .brief-text{overflow:hidden;transition:opacity .3s ease,max-height .4s ease}
+  .detail-wrap{display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease .04s}
+  .detail-wrap>.detail-inner{overflow:hidden;min-height:0}
+  .expand.open .detail-wrap{grid-template-rows:1fr;opacity:1}
+  .expand.open .brief-text{opacity:0;max-height:0;margin:0}
+  .detail-text{font-size:14.5px;padding-top:2px}
+  .dt-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line)}
+  .dt-row:last-child{border-bottom:none}
+  .dt-key{flex-shrink:0;width:88px;font-weight:700;color:var(--red);font-size:13px;letter-spacing:1px}
+  .dt-val{flex:1;font-size:14px;color:#3a352d;line-height:1.7}
+  .toggle{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--red);
+    letter-spacing:1px;font-weight:500;user-select:none;margin-top:6px}
+  .toggle .chev{transition:transform .35s cubic-bezier(.22,.61,.36,1);display:inline-block}
+  .expand.open .toggle .chev{transform:rotate(180deg)}
+  .expand.open .toggle .lbl-more{display:none}
+  .toggle .lbl-less{display:none}
+  .expand.open .toggle .lbl-less{display:inline}
+  .meta{font-size:12px;color:var(--sub);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .tag{background:var(--tagbg);color:#6a5f4d;padding:2px 9px;border-radius:2px;font-size:11px;letter-spacing:1px}
+  .tag.oss{background:#dfe8d8;color:#4a6b3a}
+  .src{color:var(--red);text-decoration:none;font-weight:500}
+  .src::after{content:" ↗";font-size:10px}
+  .flash{padding:20px 28px}
+  .flash-title{font-size:15px;font-weight:900;letter-spacing:2px;margin-bottom:10px;color:var(--sub)}
+  .flash ul{list-style:none}
+  .flash li{font-size:14px;padding:7px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px}
+  .flash li::before{content:"▪";color:var(--red);flex-shrink:0}
+  .flash li a{color:var(--ink);text-decoration:none}
+  .flash li a:hover{color:var(--red);text-decoration:underline}
+  .footer{padding:28px;text-align:center;border-top:3px double var(--ink);margin-top:14px}
+  .footer .logo{font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+  .footer .logo .amp{color:var(--red)}
+  .footer p{font-size:12px;color:var(--sub);letter-spacing:1px;line-height:1.9}
+  @media (max-width:480px){.title{font-size:36px}.hot h2{font-size:22px}
+    .section,.masthead,.lead,.hot,.flash{padding-left:20px;padding-right:20px}.dt-key{width:72px}}
+</style>
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="brandbar"><span>第 085 期 · 编辑手记</span><span class="issue-badge">第 085 期</span></div>
+    <h1 class="title">AI &amp; 基础设施早报</h1>
+    <div class="dateline">2026 年 12 月 20 日 · 星期日</div>
+  </header>
+  <div class="hint">👆 点击任意条目摘要区域，展开「值不值得深入」的判断</div>
+  <div class="lead"><span class="q">“</span>今天的主线是「agent 的运行边界在被重新划定」：Google 把 Agent Substrate 推到 GKE，单集群 28 秒起 100 万个沙箱，用 actor 抽象绕开一沙箱一 Pod 的控制面瓶颈；Anthropic 则宣布下一代 Opus 起拦截 LLM 预训练研究，并承认 6 月静默削弱防护是错误，HN 上同时有用户反映 Opus 5.5 把生物相关代码误拦。落地侧，SpannerCG 用代码图让编码 agent 少花约 50% token，Google 咨询团队复盘了逐轮 agent 评测流水线，一篇论文复现了六个 harness 的压缩活锁（一次空转 1.32 亿输入 token）；工具链上 e2e 0.23 借 ACP 复用 Claude Code/Codex 订阅，microsandbox 连发 v0.8.6/v0.8.7。基础设施侧 Kubernetes v1.38 把负载感知调度核心推进到 Beta。</div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s/" target="_blank" rel="noopener">Google 把 Agent Substrate 推到 GKE：单集群 28 秒内拉起 100 万个沙箱、零失败，比已公开基线快 1.9 倍</a></h2>
+    <p>Google 扩展 Agent Substrate 用于大规模 agentic RL 与评测，并发布基于它的 RL rollout 栈 env-rl。突发基准中，单个标准 GKE 集群在 28 秒内启动 100 万个并发沙箱且零失败，对比的最近公开基线为 54 秒。官方的出发点是：RL 训练每步要跑成千上万条 rollout，每条都需要独立沙箱写代码、调工具、跑单测来产生奖励信号，沙箱慢会让 GPU/TPU 空转或让 rollout 过期。做法是在 Pod 层之上增加「有状态 agent actor」抽象——一对一 Pod 会让每次创建、暂停、销毁都压在 Kubernetes 控制面上——由 Substrate 在每台宿主节点上复用数十个 gVisor 或 microVM 沙箱，把空闲会话快照出内存，镜像按需流式拉取，并有专属的高吞吐控制面；628 台 VM 的单集群持续支撑百万级沙箱。文章还强调底座是 CNCF Sandbox 的开源 agent 运行时。</p>
+    
+  </div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic 扩大 AI 研究类安全限制：下一代 Opus 起拦截 LLM 预训练研究，并承认 6 月上线的静默削弱防护是错误</a></h2>
+    <p>Anthropic 联创兼 RSO Sam McCandlish 在 12 月 18 日的文章中宣布：从下一代 Opus 模型起，将拦截针对 LLM 预训练的研究；自 Claude Fable 5.2 发布以来，Anthropic 还对公开发布的模型做了有针对性的训练调整，以放慢每代模型在 LLM 研发上的进步，目标是让这些模型在该领域不显著超过 Claude Opus 5.5。官方强调并非拦截所有 AI 研究，金融、推荐、反欺诈等非 LLM 的机器学习工作不是目标，但拦截并不完美，可能误伤 LLM 训练相关工作；拦截对用户可见，被拦的工作可以退回更早的模型继续。理由是「计算乘数」（更好的算法）一旦被模型批量发现，就难像芯片一样管控，会让危险模型扩散、缩小与威权国家的差距，并可能引发失控的智能爆炸。文章同时承认 6 月上线的一项防护会在不告知用户的情况下削弱回答，是错误选择，后来已改为可见地回退到较早模型；并称新的训练调整不是按请求触发，而是模型自身的一部分，内部研究模型不受这些限制。</p>
+    
+  </div>
+  <div class="board-label"><span>🤖 AI 板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧠</span><span class="sec-title">🧠 模型与研究</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">OpenAI 发布 GPT-Live-1.2：为 ChatGPT 与 API 加入全双工视频，边听边看用户共享的画面并实时回应</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>OpenAI 推出 GPT-Live-1.2，把全双工视频能力带到 ChatGPT 和 OpenAI API：模型可以在听用户说话的同时看到用户共享的画面，并实时回应。页面摘要没有给出延迟、价格或可用范围，细节需要看原文。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">在实时语音对话中加入视频输入，让模型边听边看共享画面。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">语音助手看不到用户正在展示的东西，需要用户转述。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">做实时语音/视频交互产品的值得读发布页确认 API 接入与限制；摘要缺少量化指标。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">模型</span><a class="src" href="https://openai.com/index/introducing-gpt-live-1-2/" target="_blank" rel="noopener">OpenAI News</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧭</span><span class="sec-title">🧭 Agent 工具链</span></div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/l3IWvhwXkPbu5GHya80r?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">e2e 0.23：用自己的 Claude Code 或 Codex 订阅，经 ACP 运行代理式测试，缓存步骤重放不再调用模型</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>开源代理式测试框架 e2e（原名 TesterArmy）发布 0.23：新增 @e2e-dev/acp 包，通过 Agent Client Protocol（ACP，由 Zed 发起的编辑器与 agent 通信开放规范）接入任意兼容的编码 agent；codex() 面向遵循 OpenAI 协议的 agent，acp({ command, args }) 面向其他 ACP agent，因此可以直接用现有 Claude Code 或 Codex 订阅，无需单独的模型 API 密钥。适配器把 agent 限制在步骤级工具范围内，缓存的步骤重放时完全不调用模型；同版本还新增通过 BrowserStack 连接真实 iOS/Android 设备、e2e doctor 预检命令、MCP 驱动的测试执行与可在进程外运行的引擎协议。文中引用 Slack 工程团队的研究称，由编码 agent 自己驱动浏览器的 E2E 测试每次约 15–30 美元、耗时超过 10 分钟，难以放进 CI；e2e 的思路是模型只规划一次路径，之后确定性重放。HN 上的质疑集中在 CI 可靠性，例如认证令牌过期会让运行中途崩溃。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">把 Claude Code 或 Codex 当作测试步骤的执行引擎：规划一次、缓存重放，并能连真机与走 MCP。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">让编码 agent 直接驱动浏览器做 E2E，成本与耗时让它几乎无法进 CI；独立的模型 API 密钥也增加了管理负担。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">已有 Claude Code/Codex 订阅并想试 agent 化 E2E 的团队值得评估；要注意在 CI 里复用个人订阅登录的令牌过期与账号使用条款问题，成熟度仍需自行验证。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><span class="tag">工具链</span><a class="src" href="https://www.infoq.cn/article/l3IWvhwXkPbu5GHya80r?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/1jehuang/jcode" target="_blank" rel="noopener">jcode：Rust 写的高性能编码 agent harness，面向重度多 agent 开发工作流，进入 GitHub Trending</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>jcode 是用 Rust 编写的高性能编码 agent harness，定位是支撑重度多 agent 开发工作流，本期进入 GitHub Trending。仓库简介未给出基准或兼容性细节，实际能力与稳定性需要看 README 与自行试用。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">作为 Claude Code/Codex 之外的另一种 agent harness 选项，主打 Rust 实现的性能与多 agent 并行。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">多 agent 并行开发时，Node/Python 实现的 harness 在资源占用与响应上的开销。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">关注 harness 设计的可以先看看架构；信息仅限仓库简介，不建议在没有自测前替换主力工具。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><span class="tag">工具链</span><a class="src" href="https://github.com/1jehuang/jcode" target="_blank" rel="noopener">GitHub Trending</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🏖️</span><span class="sec-title">🏖️ 沙箱与运行时</span></div>
+    <div class="item">
+      <div class="num">04</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/superradcompany/microsandbox/releases/tag/v0.8.7" target="_blank" rel="noopener">microsandbox v0.8.7 / v0.8.6：快照组支持远程上下文、sandboxfile 支持密钥引用，v0.8.7 精简镜像并立即释放连接</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>v0.8.6 的功能项包括：SDK 在远程上下文支持快照组；CLI 的 run/restore 新增 --stream，新增 active 状态命令，SFTP 的起始目录为 home；sandboxfile 支持密钥库引用；Go SDK 暴露完整文件系统元数据；SDK 暴露沙箱级密钥透传。v0.8.7 随后带来镜像层面剔除扁平 rootfs 产物与隔离缓存目录的精简，以及 SDK 在终端退出时立即释放池化的 exec 连接的性能修复。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">microsandbox 的本地 microVM 沙箱获得更完整的快照/恢复、流式运行与密钥注入能力，镜像更精简。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">给 agent 提供隔离执行环境时，需要可恢复的状态、安全注入密钥而不落入沙箱，以及更小的镜像与不泄漏的连接。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">已在用 microsandbox 的升级即可；评估沙箱选型的可把密钥引用与快照组作为对比项，正式发布说明只列了变更项，没有基准数据。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><span class="tag">沙箱</span><a class="src" href="https://github.com/superradcompany/microsandbox/releases/tag/v0.8.7" target="_blank" rel="noopener">microsandbox</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🛠️</span><span class="sec-title">🛠️ AI 工程落地</span></div>
+    <div class="item">
+      <div class="num">05</div>
+      <div class="item-body">
+        <h3><a href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/" target="_blank" rel="noopener">Spanner Graph 推出开源 SpannerCG：用代码图让编码 agent 少用约 50% token、少约 65% 工具调用</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Google Cloud 发布开源的代码图索引器与 MCP 工具 SpannerCG：把代码仓库建成存放在 Spanner 里的代码图，让 agent 通过确定性搜索与图遍历做精确的代码导航和影响分析，而不是反复 grep、整文件读取。官方称在大型多文件仓库基准上，agent 最多少用 50% token、少做 65% 工具调用；原因是在生产级代码库里 agent 往往要把 40%–60% 的对话轮次和 token 预算花在「找代码」上，而且早期读入的 5 万 token 原文会在后续每一轮被反复计费。SpannerCG 通过 MCP 接入 Claude Code、Google Antigravity、OpenAI Codex 等，源码留在自己环境，只有图元数据存进私有 Spanner 实例；索引一次，全团队共享节省。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">给 Claude Code、Codex 等编码 agent 挂一个代码图 MCP 服务，用图查询替代 grep/整文件读来定位代码和评估改动影响。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">大仓库里 agent 的探索式扫描吃掉 40%–60% 的轮次与预算，容易中途撞上配额、速率或上下文上限，且早期读入的文件会在每轮被重复计费。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">团队已大规模铺开编码 agent 且被 token 配额卡住的值得试点；50%/65% 是官方基准数字，需要在自家仓库复测，另外方案依赖 Spanner 作为图存储，有接入成本。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><span class="tag">落地</span><a class="src" href="https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/" target="_blank" rel="noopener">Google Cloud</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">06</div>
+      <div class="item-body">
+        <h3><a href="https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/" target="_blank" rel="noopener">Google Cloud 咨询团队复盘 agent 实时评测流水线：每轮对话异步送 LLM-as-judge 打分，写入 BigQuery 排障</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Google Cloud 咨询团队分享了为对话式 agent 搭的实时评测工作流：每轮对话结束后，应用把用户提示、agent 内部推理、调用的工具与最终回复打包交给消息层，由独立 worker 送入 Gen AI 评测服务，按安全、事实依据（grounding）和工具使用质量打分，结果写入 BigQuery 供查询，用户无需等待第二个模型评分。逐轮分数让排障变轻：例如多步骤问题里答案与检索结果冲突，可以立刻靠低 grounding 分定位并回放原始 payload，修改提示或工具 schema 后再用真实对话验证。小批量测试正常，但按每日 100 万次交互压测时流水线出现三个相互叠加的问题，包括服务器算力不足、连接超时等；文章讲了这些问题与对应的修正。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">给 agent 加一条旁路的逐轮评测流水线：异步评分、落库、可回放，用来在用户投诉前发现偏离规范、参数错误或与检索事实冲突的回答。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">多步骤 agent 上线后模型漂移、传错工具参数、答案与检索事实冲突，若没有持续评测往往要等客户反馈才发现。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">正在把 agent 推上生产的团队值得读它的压测踩坑部分（小批量没事、百万量级才暴露问题）；方案绑定 Google 的评测服务与 BigQuery，核心思路——异步评分、不阻塞用户——可以迁移。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">落地</span><a class="src" href="https://cloud.google.com/blog/topics/consulting/fix-production-issues-faster-with-real-time-agent-evaluation/" target="_blank" rel="noopener">Google Cloud</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">07</div>
+      <div class="item-body">
+        <h3><a href="https://openai.com/business/customer-stories/qodo/" target="_blank" rel="noopener">Qodo 用 GPT-5.6 做代码评审：速度为 GPT-5.5 的 1.5 倍、token 少 50%，GPT-6 让被采纳的 bug 发现占比再涨 20%</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>OpenAI 客户案例（12 月 18 日）：代码评审公司 Qodo 在自家评审基准上，GPT-5.6 相比 GPT-5.5 速度提升到 1.5 倍、每次评审 token 减少 50%；GPT-6 相比 GPT-5.6 把用户实际采纳的 bug 发现占比相对提高 20%。案例的背景是代码生成速度已超过传统评审流程能消化的规模，尤其在需要对齐复杂系统、内部规范与历史经验的企业场景；Qodo 以早期的 PR-Agent 起家，如今做成治理平台，并把组织上下文与评审带进 Codex。页面还引用 Qodo 称某企业零售客户每年节省 45 万小时。以上均为客户与厂商自报口径。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">展示了把「组织上下文 + 评审规则」交给模型做 PR 评审、并接入 Codex 工作流的做法，并给出换模型后的速度、token 与采纳率变化。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">AI 把代码生成提速后，人工评审成为新瓶颈，且评审需要结合内部规范与历史代码。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">评估自建或采购 AI 评审的团队可参考它用「被采纳的发现占比」而不是发现数量衡量质量；数字来自厂商案例页、测的是 Qodo 自己的基准，需要在自家仓库验证。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">落地</span><a class="src" href="https://openai.com/business/customer-stories/qodo/" target="_blank" rel="noopener">OpenAI News</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">08</div>
+      <div class="item-body">
+        <h3><a href="https://arxiv.org/abs/2612.29384v1" target="_blank" rel="noopener">论文《Agent Harness 的自诱发活锁》：压缩摘要会丢掉模型需要的文件，六个已发布 harness 复现死循环，其中一次空转 1.32 亿输入 token</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>论文指出编码 agent 可能读到了正确文件却始终无法同时看到它们：harness 为缩短对话把旧消息替换成摘要，摘要可能丢掉模型需要的文件，重读又触发新一轮压缩并丢掉另一个文件。作者用一个读到缺失文件就立刻行动的脚本替换模型，把这种连脚本都被困住的循环称为自诱发活锁，并分析了摘要的「已完成步骤」清单何时会挤占下一步的空间；基于校准运行测得的 harness 代码与请求大小所作的预测，在预先登记的新文件数量/大小设置下与 62 次结果中的 60 次吻合。在六个已发布的 harness 上复现了循环：四个一直循环到计时器（pi harness 为 180 秒）耗尽，另两个因超大请求触到步数或重试上限；其中一次 Hermes harness 在无结果的情况下发送了 1.32 亿输入 token。作者的监控器通过检测未见过的工具调用输出或新的工具/参数组合来判断，在留出设置上停止了全部 48 次脚本运行。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">给出一套判断上下文压缩何时会让 agent 陷入循环的分析方法，以及一个基于「是否出现新信息或新动作」的活锁监控思路。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">长任务里 agent 反复读文件、压缩、再读，既不报错也不前进，只是在静默烧 token。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">自己写或魔改 agent harness 的人值得读，尤其是做上下文压缩与摘要策略的部分；结论来自脚本化替身而非真实模型，实际触发概率要看具体 harness 与任务规模。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">论文</span><a class="src" href="https://arxiv.org/abs/2612.29384v1" target="_blank" rel="noopener">arXiv cs.AI</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">09</div>
+      <div class="item-body">
+        <h3><a href="https://openai.com/business/customer-stories/abundance-wealth-counselors/" target="_blank" rel="noopener">Abundance Wealth Counselors：小型财富管理公司用 ChatGPT、Codex 和自建工具自动化文书、提前发现问题</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>OpenAI 客户案例：Abundance Wealth Counselors 是一家小型财富管理公司，用 ChatGPT 与 Codex 自动化文书工作、搭建内部定制工具，并在问题变大之前发现它们。页面摘要未给出更多量化指标，细节需要看原文。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">展示小团队如何用对话模型加编码 agent 为自己的业务搭内部工具，覆盖文书自动化与风险提示。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">没有专职工程团队的小型金融服务机构，文书与合规检查占掉大量人工时间。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">想看非技术团队如何用 Codex 落地内部工具的可以扫一眼；摘要未披露数字，属厂商案例，参考价值取决于原文细节。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">落地</span><a class="src" href="https://openai.com/business/customer-stories/abundance-wealth-counselors/" target="_blank" rel="noopener">OpenAI News</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">📜</span><span class="sec-title">📜 平台政策与风控</span></div>
+    <div class="item">
+      <div class="num">10</div>
+      <div class="item-body">
+        <h3><a href="https://news.ycombinator.com/item?id=50968353" target="_blank" rel="noopener">Hacker News 热帖：用户称 Opus 5.5 把「生物相关」机器学习代码一律拦下，提示 [bio] 防护触发，Fable 5.2 仍可用</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>一名生物医药博士后发帖称，团队通过折扣的 Claude for Science 订阅使用了约两个月后，近几天 Opus 5.5 开始拒绝处理他们对健康供体血细胞做深度学习分析的代码，只显示会话被防护标记，并给出 [bio] 详情；Fable 5.2 暂时仍能工作，帖子获 1600 多分、500 多条评论。评论里有微生物学研究生反映近一个月 Opus 5.5 对湿实验与生信类提示的拦截增多且不一致。这是用户个例与评论汇总，Anthropic 尚未就该帖作回应，是否与上文 AI 研究安全限制同一机制未知。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">反映了在 Anthropic 防护升级后，生物相关编码任务在 Opus 5.5 上可能被 [bio] 防护拦截，并可暂时切换到 Fable 5.2。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">科研团队在生信/生物 ML 工作流里遇到无法解释的拒绝，却缺少明确的政策口径。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">有生物医药编码需求的团队值得留意并保留回退模型；这是个人报告加评论区经验，不能当作官方范围，等 Anthropic 说明。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">政策</span><a class="src" href="https://news.ycombinator.com/item?id=50968353" target="_blank" rel="noopener">Hacker News</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="board-label"><span>☸️ 基础设施板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🤖☸️</span><span class="sec-title">🤖☸️ K8s × AI</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/" target="_blank" rel="noopener">Kubernetes v1.38：负载感知调度核心进入 Beta，拓扑感知调度与 Pod 组整体放置/抢占逐步成为 kube-scheduler 能力</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>AI/ML 训练、批处理等分布式负载需要调度器把一组 Pod 当作整体：要么全部放下要么都不放，尽量放在网络邻近的位置，并整体抢占而不是逐个 Pod 抢占。自 Kubernetes v1.35 起，负载感知调度（WAS）工作逐版把这些能力放进 kube-scheduler；v1.38 中拓扑感知调度等核心部分进入 Beta。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">原生支持 gang 式的整组调度、拓扑邻近放置与整体抢占，不必完全依赖外部批调度器。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">分布式训练若只放下一部分 Pod 会占着资源却无法开工，造成死锁与浪费。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">在 K8s 上跑大规模训练的平台团队值得对照现有 Kueue/Volcano 等方案评估；摘要仅覆盖到 Beta 范围，具体特性开关与版本要求需看完整发布说明。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">K8s</span><a class="src" href="https://kubernetes.io/blog/2026/12/17/kubernetes-v1-38-workload-aware-scheduling/" target="_blank" rel="noopener">Kubernetes Blog</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="flash">
+    <div class="flash-title">⚡ 快讯速览</div>
+    <ul>
+      <li><a href="https://www.qbitai.com/2026/12/517989.html" target="_blank" rel="noopener">Gemini 发布面向并行开发的新一代模型，量子位称编程成本降 30%</a></li>
+      <li><a href="https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">Cloudflare 允许网站为 AI 代理提供搜索端点</a></li>
+      <li><a href="https://www.infoq.cn/article/ofixbeYa8lkBqSaSxvZB?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">Hugging Face 推出容器仓库，用于托管 OCI 镜像及模型</a></li>
+      <li><a href="https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/" target="_blank" rel="noopener">llm-openai-via-codex 0.1a1：复用现有 Codex/ChatGPT 会话访问模型，费用计入已有订阅</a></li>
+      <li><a href="https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html" target="_blank" rel="noopener">HN：Don&#x27;t pay Claude API rates（881 分）</a></li>
+      <li><a href="https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/" target="_blank" rel="noopener">Kubernetes v1.38：更可控的卷文件属主配置（atomic write）</a></li>
+    </ul>
+  </div>
+  <footer class="footer">
+    <div class="logo">AI &amp; 基础设施早报</div>
+    <p>由 Hermes 自动汇编 · 每日 08:30 更新</p>
+  </footer>
+</div>
+<script>
+function toggleExpand(el){ el.classList.toggle('open'); }
+</script>
+</body>
+</html>
