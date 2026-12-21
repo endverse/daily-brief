@@ -1,8 +1,8 @@
 ======================================================================
-处理报告  (原始 252 条)
+处理报告  (原始 179 条)
 ======================================================================
 
-① 过滤: 保留 205 条, 过滤掉 47 条
+① 过滤: 保留 140 条, 过滤掉 39 条
    过滤掉的样例(非AI相关):
      ✗ [GitHub Trending] google/GNM
      ✗ [GitHub Trending] google-research/harness2
@@ -10,52 +10,46 @@
      ✗ [GitHub Trending] openhackai/OpenHack
      ✗ [GitHub Trending] ZigZagBoi1/V14.00-v14.23-Research
      ✗ [GitHub Trending] debpalash/VoiceStudio
+     ✗ [GitHub 升星repo] ChipBeeRegister/Lossless-Scaling-2026
      ✗ [GitHub 升星repo] khanhduytran0/3uFPSync
-     ✗ [GitHub 升星repo] UrbanChameleon/Lossless-Scaling-2026
 
-② 去重: 205 → 172 条 (同批合并 5, 跨天历史去重 28)
+② 去重: 140 → 115 条 (同批合并 0, 跨天历史去重 25)
    跨天去重(此前已发过，跳过):
-     ⏭️  [GitHub Trending] ag-ui-protocol/ag-ui
-     ⏭️  [Orca] v1.4.316
-     ⏭️  [Orca] Orca Mobile iOS symbols mobile-ios-symbols-v0.
-     ⏭️  [Orca] v1.4.315
-     ⏭️  [Orca] Orca Mobile Android android-v0.0.81
-     ⏭️  [Orca] Orca Mobile Android android-v0.0.80
-     ⏭️  [Orca] v1.4.314
-     ⏭️  [Orca] Orca Mobile Android android-v0.0.79
-   跨源合并的事件:
-     ⇉ Benchmarking Embodied Fluid Intelligence  ← ['HuggingFace Papers', 'arXiv cs.AI']
-     ⇉ DangerWorld for Safer Policy: Learning S  ← ['HuggingFace Papers', 'arXiv cs.AI']
-     ⇉ Joint Discrete Diffusion  ← ['HuggingFace Papers', 'arXiv cs.AI']
-     ⇉ Expert-Reviewed Benchmark and Domain-Spe  ← ['HuggingFace Papers', 'arXiv cs.AI']
-     ⇉ In-Context Learning as a Rehearsal of Re  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⏭️  [GitHub Trending] 1jehuang/jcode
+     ⏭️  [InfoQ中国] Cloudflare 允许网站为 AI 代理提供搜索端点
+     ⏭️  [InfoQ中国] Hugging Face 推出容器仓库，用于托管 OCI 镜像及模型
+     ⏭️  [Claude Code] v2.1.353
+     ⏭️  [Codex CLI] rust-v0.180.0-alpha.13
+     ⏭️  [Codex CLI] 0.180.0-alpha.12
+     ⏭️  [Codex CLI] rust-v0.180.0-alpha.11
+     ⏭️  [Codex CLI] rust-v0.180.0-alpha.10
+   (本批无跨源重复标题)
 
 ③ 分类分布:
    【AI 板块】
-     - Agent 工具链: 8 条 (含🔧开源 1)
-     - 沙箱与运行时: 12 条
-     - 模型与研究: 101 条 (含🔧开源 3)
-     - 产品与商业: 7 条
+     - Agent 工具链: 18 条 (含🔧开源 2)
+     - 沙箱与运行时: 4 条
+     - 模型与研究: 57 条 (含🔧开源 2)
      - 安全与治理: 6 条 (含🔧开源 1)
-     - Agent & Skill: 13 条 (含🔧开源 5)
-     - AI 工程落地: 13 条 (含🔧开源 7)
-     - 观点与好文: 4 条
-     - 平台政策与风控: 1 条
+     - Agent & Skill: 11 条 (含🔧开源 3)
+     - AI 工程落地: 9 条 (含🔧开源 5)
+     - 观点与好文: 3 条
+     - 产品与商业: 3 条
    【基础设施】
-     - K8s × AI: 4 条
      - K8s 核心: 1 条
      - 云原生周边: 1 条
+     - K8s × AI: 1 条
      - 公有云: 1 条
 
 ④ 🔥今日重点 (阈值≥13, 最多2条): 选中 2 条
-     🔥 [22分] Qodo reviews code 1.5x as fast with 50% fewer tokens
-        源:OpenAI News 类:产品与商业 跨源:[]
-     🔥 [21分] Benchmarking Embodied Fluid Intelligence
-        源:HuggingFace Papers 类:模型与研究 跨源:['HuggingFace Papers', 'arXiv cs.AI']
+     🔥 [19分] Disrupting the use of Claude in a deceptive recruitment
+        源:Anthropic News 类:模型与研究 跨源:[]
+     🔥 [19分] Anthropic launches roadshow for proposed initial public
+        源:Anthropic News 类:产品与商业 跨源:[]
 
    打分Top5(参考):
-      22分 [OpenAI News ] Qodo reviews code 1.5x as fast with 50% fewer
-      21分 [HuggingFace Papers] Benchmarking Embodied Fluid Intelligence
       19分 [Anthropic News] Disrupting the use of Claude in a deceptive r
       19分 [Anthropic News] Anthropic launches roadshow for proposed init
-      18分 [HuggingFace Papers] Expert-Reviewed Benchmark and Domain-Speciali
+      16分 [Anthropic News] Expanding our partnership with GSA to bring C
+      16分 [Anthropic News] Introducing the Anthropic Cyber MissionWe’re 
+      13分 [HuggingFace Papers] Benchmarking Embodied Fluid Intelligence
