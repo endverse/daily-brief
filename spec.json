@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月20日 · 星期日 · 第085期",
+  "subtitle": "2026年12月21日 · 星期一 · 第086期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **Google 把 Agent Substrate 推到 GKE：单集群 28 秒内拉起 100 万个沙箱、零失败，比已公开基线快 1.9 倍**\nGoogle 扩展 Agent Substrate 用于大规模 agentic RL 与评测，并发布基于它的 RL rollout 栈 env-rl。突发基准中，单个标准 GKE 集群在 28 秒内启动 100 万个并发沙箱且零失败，对比的最近公开基线为 54 秒。\n\n2. **Anthropic 扩大 AI 研究类安全限制：下一代 Opus 起拦截 LLM 预训练研究，并承认 6 月上线的静默削弱防护是错误**\nAnthropic 联创兼 RSO Sam McCandlish 在 12 月 18 日的文章中宣布：从下一代 Opus 模型起，将拦截针对 LLM 预训练的研究；自 Claude Fable 5.2 发布以来，Anthropic 还对公开发布的模型做了有针对性的训练调整，以放慢每代模型在 LLM 研发上的进步，目标是让这些模型在该领域不显著超过 Claude Opus 5.5。官方强调并非拦截所有 AI 研究，金融、推荐、反欺诈等非 LLM 的机器学习工作不是目标，但拦截并不完美，可能误伤 LLM 训练相关工作；拦截对用户可见，被拦的工作可以退回更早的模型继续。"
+   "content": "**🔥 今日重点**\n\n1. **Anthropic 解释 Claude 封号潮：打击转售账号农场、蒸馏与网络攻击，承认有正常账号被误伤**\n12 月 16 日，Anthropic Claude Code 团队的 Lydia Hallie 在 X 上表示，封号变多是因为加强了对滥用的打击，部分正常账号被误封。点名的对象包括转售访问的账号农场、大规模蒸馏和网络攻击；来自不支持地区的使用、以及为绕过旧封禁而注册的账号也在加大处理。\n\n2. **Orca v1.4.314：大项目新建 workspace 最快提速 22 倍、磁盘占用少约 95%，长会话支持后台压缩**\nOrca v1.4.314 让大项目新建 workspace 最快提速 22 倍，在 macOS 以及 Linux 的 Btrfs/XFS 上磁盘占用少约 95%。新增后台压缩：agent 工作时提前生成上下文摘要，支持 Codex、Claude、Pi 和 OpenCode 2.3.1+。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：GPT-Live-1.2 加入全双工视频\n🧭 **Agent 工具链**：e2e 0.23 经 ACP 复用 Claude Code/Codex；jcode\n🏖️ **沙箱与运行时**：microsandbox v0.8.6/0.8.7\n🛠️ **AI 工程落地**：SpannerCG 省约 50% token；agent 实时评测；Qodo 案例\n📜 **平台政策与风控**：Opus 5.5 [bio] 拦截引发争议\n🤖☸️ **K8s × AI**：v1.38 负载感知调度核心进 Beta"
+   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：新版 Olmo 预训练算力少约 70%\n🧭 **Agent 工具链**：Orca 1.4.315；Claude Code 栈式审查；OpenCode GUI 插件\n🏖️ **沙箱与运行时**：agent-sandbox 1.0.15；Kata 安全修复；Firecracker 直通\n🛠️ **AI 工程落地**：TikTok 生成式召回服务；OpenAI 量化人类监督\n💡 **观点与好文**：ChatGPT 为什么不直接让模型写 HTML\n🤖☸️ **K8s × AI**：Dynamo Sidecar 转正；vLLM 专家热点在线迁移\n☸️ **云原生周边**：Istio 的后量子加密配置办法"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 6 个板块 11 条精选 + 6 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 7 个板块 14 条精选 + 5 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-20.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-21.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
