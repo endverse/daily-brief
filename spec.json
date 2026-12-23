@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月21日 · 星期一 · 第086期",
+  "subtitle": "2026年12月22日 · 星期二 · 第087期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **Anthropic 解释 Claude 封号潮：打击转售账号农场、蒸馏与网络攻击，承认有正常账号被误伤**\n12 月 16 日，Anthropic Claude Code 团队的 Lydia Hallie 在 X 上表示，封号变多是因为加强了对滥用的打击，部分正常账号被误封。点名的对象包括转售访问的账号农场、大规模蒸馏和网络攻击；来自不支持地区的使用、以及为绕过旧封禁而注册的账号也在加大处理。\n\n2. **Orca v1.4.314：大项目新建 workspace 最快提速 22 倍、磁盘占用少约 95%，长会话支持后台压缩**\nOrca v1.4.314 让大项目新建 workspace 最快提速 22 倍，在 macOS 以及 Linux 的 Btrfs/XFS 上磁盘占用少约 95%。新增后台压缩：agent 工作时提前生成上下文摘要，支持 Codex、Claude、Pi 和 OpenCode 2.3.1+。"
+   "content": "**🔥 今日重点**\n\n1. **Anthropic 首轮「AI 自我改进限速」试点：14 天等待期把能力研究流量从 12% 压到 0.3%**\n11 月 30 日起，Anthropic 对新一代前沿模型试行 14 天等待期：期内模型只能用于安全工作，不能用于能力研究，以防递归自我改进（RSI）跑得比人类核查更快。首轮试点已完成，官方公布结果并总结经验。\n\n2. **Claude Opus/Sonnet 5.6 发布：Sonnet 5.6 文档审计准确率 94%（对比 5.5 的 65%），但新增安全限制引发开发者「DeClaude」抵制**\n12 月 21 日 Anthropic 同时发布 Opus 5.6 与 Sonnet 5.6，API 定价不变，Sonnet 5.6 成为免费版默认模型。企业文档审计测试中 Sonnet 5.6 检出 540 页模拟文档里 94% 的预设错误（Sonnet 5.5 为 65%），PPT 批注修改任务 1048 项全部完成（5.5 漏 44 项）。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：新版 Olmo 预训练算力少约 70%\n🧭 **Agent 工具链**：Orca 1.4.315；Claude Code 栈式审查；OpenCode GUI 插件\n🏖️ **沙箱与运行时**：agent-sandbox 1.0.15；Kata 安全修复；Firecracker 直通\n🛠️ **AI 工程落地**：TikTok 生成式召回服务；OpenAI 量化人类监督\n💡 **观点与好文**：ChatGPT 为什么不直接让模型写 HTML\n🤖☸️ **K8s × AI**：Dynamo Sidecar 转正；vLLM 专家热点在线迁移\n☸️ **云原生周边**：Istio 的后量子加密配置办法"
+   "content": "**📌 今日看点**\n\n🛠️ **AI 工程落地**：递归语言模型 RLM；Goal Engineering 接棒 Harness；Anthropic 治理框架瘦身省 23%\n🧭 **Agent 工具链**：Orca 1.4.319 自动更新+Threads；Claude Code 接入 Opus/Sonnet 5.6；OpenCode 2.6.7\n🏖️ **沙箱与运行时**：Google GDC Sandbox：45 分钟起气隙外全栈环境\n📜 **平台政策与风控**：Anthropic 发布 Claude 宪法 v2\n📊 **产品与商业**：海光+龙蜥联合优化大模型推理内存管理\n🤖☸️ **K8s × AI**：CNCF：agent 工作负载既非无状态服务也非数据库\n☸️ **K8s 核心技术**：K8s v1.38 kuberc 转正稳定；Seccomp OCI 仓库拉取(alpha)"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 7 个板块 14 条精选 + 5 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 7 个板块 12 条精选 + 10 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-21.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-22.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
