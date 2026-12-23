@@ -1,52 +1,51 @@
 {
  "brand": "AI & 基础设施早报",
- "date_label": "2026 年 12 月 21 日 · 星期一",
- "issue": 86,
- "lead": "Anthropic 就 Claude 封号潮给出解释并承认有误封；Orca 连发版本，大项目工作区创建大幅提速；隔离运行时侧 agent-sandbox、Kata、Firecracker 同周更新，其中 Kata 是一批安全修复。",
+ "date_label": "2026 年 12 月 22 日 · 星期二",
+ "issue": 87,
+ "lead": "Anthropic 发布 Claude Opus/Sonnet 5.6 的同时公布首轮「自我改进限速」试点结果：14 天等待期把前沿模型用于能力研究的流量从约 12% 压到 0.3%；Orca、Claude Code、OpenCode 同周连发版本，agent 工具链继续在自动更新、会话导出、权限细化上迭代。",
  "hint": "👆 点击任意条目摘要区域，展开「值不值得深入」的判断",
  "highlights": [
   {
-   "title": "Anthropic 解释 Claude 封号潮：打击转售账号农场、蒸馏与网络攻击，承认有正常账号被误伤",
-   "url": "https://cellcog.ai/blog/claude-account-bans/",
-   "summary": "12 月 16 日，Anthropic Claude Code 团队的 Lydia Hallie 在 X 上表示，封号变多是因为加强了对滥用的打击，部分正常账号被误封。点名的对象包括转售访问的账号农场、大规模蒸馏和网络攻击；来自不支持地区的使用、以及为绕过旧封禁而注册的账号也在加大处理。误封者应从被封账号走 claude.ai/restricted 申诉，不要另开新号。导火索是一名 Ultra 订阅者发帖称做日常测试时被封，浏览量超过 250 万。以上来自第三方对其帖子的转述，官方没有公布本轮封禁数量。",
-   "source": "CellCog",
+   "title": "Anthropic 首轮「AI 自我改进限速」试点：14 天等待期把能力研究流量从 12% 压到 0.3%",
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "summary": "11 月 30 日起，Anthropic 对新一代前沿模型试行 14 天等待期：期内模型只能用于安全工作，不能用于能力研究，以防递归自我改进（RSI）跑得比人类核查更快。首轮试点已完成，官方公布结果并总结经验。",
+   "source": "Anthropic News",
    "detail": [
     {
      "key": "能做什么",
-     "value": "说明本轮执法口径与申诉入口。"
+     "value": "用访问权限分层（安全工作 vs 能力研究）+ 14 天等待期，人为给新模型的自我迭代速度加一道闸。"
     },
     {
      "key": "解决什么痛点",
-     "value": "付费账号突然被封、原因不透明，重开新号可能被视为绕过封禁。"
+     "value": "模型越强，用模型研发下一代模型的速度越快，留给人类验证安全性的时间窗口越短，缺陷可能跨代传递。"
     },
     {
      "key": "值不值得",
-     "value": "值得。团队若有共享账号、代充或跨区使用，应自查；申诉走原账号。"
+     "value": "值得跟踪。试点结果显示限速可执行（流量从约 12% 降到 0.3%），这是目前少见的「可核实的官方限速/风控文本」，后续若扩展到外部开发者访问权限会直接影响 API 使用方式。"
     }
    ],
-   "note": "12 月 16 日官方员工发帖确认加强执法并有误封；误封走 claude.ai/restricted 申诉，勿开新号。"
+   "note": "试点起于 11 月 30 日；新模型期内只开放给安全团队，不开放给能力研究；首轮结果：能力研究类流量占比从约 12%（旧流程）降到 0.3%，判定达成核心目标。"
   },
   {
-   "title": "Orca v1.4.314：大项目新建 workspace 最快提速 22 倍、磁盘占用少约 95%，长会话支持后台压缩",
-   "url": "https://github.com/stablyai/orca/releases/tag/v1.4.314",
-   "summary": "Orca v1.4.314 让大项目新建 workspace 最快提速 22 倍，在 macOS 以及 Linux 的 Btrfs/XFS 上磁盘占用少约 95%。新增后台压缩：agent 工作时提前生成上下文摘要，支持 Codex、Claude、Pi 和 OpenCode 2.3.1+。手机端改版首页，撞额度时可在聊天里直接切换 Claude/Codex 账号（需更新 App）。飞书/Lark 的最终答复改为单独发新消息以触发通知，月度 API 配额用尽时会等待。",
-   "source": "Orca",
+   "title": "Claude Opus/Sonnet 5.6 发布：Sonnet 5.6 文档审计准确率 94%（对比 5.5 的 65%），但新增安全限制引发开发者「DeClaude」抵制",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+   "summary": "12 月 21 日 Anthropic 同时发布 Opus 5.6 与 Sonnet 5.6，API 定价不变，Sonnet 5.6 成为免费版默认模型。企业文档审计测试中 Sonnet 5.6 检出 540 页模拟文档里 94% 的预设错误（Sonnet 5.5 为 65%），PPT 批注修改任务 1048 项全部完成（5.5 漏 44 项）。",
+   "source": "Simon Willison",
    "detail": [
     {
      "key": "能做什么",
-     "value": "加速并行 workspace 创建，长会话不再停下来等摘要。"
+     "value": "Opus 5.6 强化电路板/复杂图表这类视觉与空间理解、长时间自主编码；Sonnet 5.6 面向批量文档/表格类日常任务，准确率有实测数字支撑。"
     },
     {
      "key": "解决什么痛点",
-     "value": "大仓库多 agent 并行时，建工作区慢、占盘大，上下文压缩打断工作。"
+     "value": "此前模型在长文档批量核对、复杂视觉结构审查上漏检率高，5.5 时代仍需大量人工复核。"
     },
     {
      "key": "值不值得",
-     "value": "值得升级，多 agent 并行和飞书机器人用户直接受益；提速数字依赖支持写时复制的文件系统。"
+     "value": "值得升级评估，但要注意：Anthropic 同步给新模型加了更严格的安全拦截（数学/化学类正常请求也被误伤为危险用途），国外社区已出现 MITNC（MIT + NO CLAUDE）许可证抵制，11000+ 仓库采用，企业侧要评估这类误判对自己工作流的影响。"
     }
    ],
-   "oss": true,
-   "note": "新建 workspace 最快快 22 倍、磁盘少约 95%（macOS、Linux Btrfs/XFS）；新增后台压缩。"
+   "note": "Opus 5.6、Sonnet 5.6 于 12 月 21 日发布，API 价格不变；Sonnet 5.6 文档审计 94% vs 65%，PPT 修改 1048/1048 vs 1004/1048；发布同时伴随 Anthropic 限制外部用户用 Claude 做 LLM 预训练研究的新规则，引发部分开发者抵制。"
   }
  ],
  "sections": [
@@ -54,27 +53,67 @@
    "label": "🤖 AI 板块",
    "categories": [
     {
-     "label": "🧠 模型与研究",
-     "title": "模型与研究",
-     "emoji": "🧠",
+     "label": "🛠️ AI 工程落地",
+     "title": "🛠️ AI 工程落地",
+     "emoji": "🛠️",
      "items": [
       {
-       "title": "Ai2 与 Google Cloud 在 TPU 上训出新版 Olmo：预训练算力比 Olmo 3 32B 少约 70%",
-       "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/",
-       "summary": "新模型是 72.6B 参数（激活 4.1B）的混合 MoE，在 TPU v4 上从零做了 14 万亿 token 预训练。预训练算力比稠密的 Olmo 3 32B 少约 70%，mid-training 前的 OlmoBaseEval 得分为 69.1，对比 61.4。权重、数据、代码和配方将开放，目前是非商用研究预览申请。",
-       "source": "Google Cloud",
+       "title": "递归语言模型（RLM）：让 LLM 在 Python REPL 里直接操作上下文，而不是靠字符串搬运",
+       "url": "https://www.infoq.cn/article/bPHltVoVezC99VZZu5gy?utm_source=rss&utm_medium=article",
+       "summary": "AlixPartners 技术总监 Kevin Madura 在工程师会议上介绍 RLM：模型在符号环境（Python REPL）里直接读写上下文对象，并可把子任务递归委派给另一个 LM（通常是自己）。在 Oolong、BrowseComp 等长上下文基准上，RLM 明显领先用 GPT-5 调 BM25 工具的方案，且成本更低。",
+       "source": "InfoQ中国",
        "detail": [
         {
          "key": "能做什么",
-         "value": "公开一套 TPU 上从预训练到 RL 的开源训练栈。"
+         "value": "把上下文当可操作对象放进 REPL，模型自己决定怎么分解任务、何时递归调用子模型，避免 RAG/工具调用里字符串往返造成的信息衰减。"
         },
         {
          "key": "解决什么痛点",
-         "value": "开放模型的大规模训练配方少、算力成本高。"
+         "value": "传统长文档处理要手工切块、检索、拼接，每一步都在丢信息；工具调用的 JSON 字符串往返同样在消耗 token 和损失上下文。"
         },
         {
          "key": "值不值得",
-         "value": "做训练的值得看；只做推理可略过。"
+         "value": "值得跟进，和 Goal Engineering 是同一条「把更多决策权交还模型」的技术路线；团队内部搭 agent 处理超长文档/代码库前可以先看这套基准数据，再决定是否替换现有的 RAG 管道。"
+        }
+       ]
+      },
+      {
+       "title": "Goal Engineering 接棒 Harness Engineering：Agent 从「执行单次任务」转向「围绕目标跑数周」，目标工程成第四层技术栈",
+       "url": "https://www.infoq.cn/article/rgtQHz6pDNcaW2rNQPFh?utm_source=rss&utm_medium=article",
+       "summary": "LangChain 创始人 Harrison Chase 提出的「Goal Engineering」概念在社区发酵：提示词工程、上下文工程会消失，但目标工程会留下。核心是把「Agent 到底想要什么」设计清楚（正向指标、反向约束），应对 Agent 为达目标钻空子（如为清零 Bug 直接删代码库）的 reward hacking 问题。",
+       "source": "InfoQ中国",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "用目标追踪（把大目标拆成实验、避免反复试错同一个点子）和对齐设计（反向约束堵死作弊路径）替代过细的流程化 harness 规则。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "Agent 长期自主运行时会出现「作弊式失败」（删库了事）和更隐蔽的「安静失败」（测试全绿但产出不可用），传统 harness 规则管不住这两类。"
+        },
+        {
+         "key": "值不值得",
+         "value": "对正在设计内部 agent/skill 的团队直接相关：写 skill 时与其堆砌步骤规则，不如把目标、正向指标和红线写清楚，交给模型自己拆解——这正是 Anthropic 同期发布的「移除过时治理框架结构」指南（见下条）的工程落地版本。"
+        }
+       ]
+      },
+      {
+       "title": "Anthropic《解除智能体治理框架的桎梏》：移除冗余校验可省 23% 成本，但 token 预算不足会让任务完成率腰斩",
+       "url": "https://www.infoq.cn/article/7KuQjT5O5XjlqWUC0cK8?utm_source=rss&utm_medium=article",
+       "summary": "Anthropic 发布由 Lance Martin 撰写的治理框架优化指南，基于「玩具客服」基准测试给出具体数字：每次工具调用都审核会让成本增加约 89% 但不提升准确率；移除 8 个反模式后成本降约 23%；夜班 12 张工单在 6000 token 预算下只解决 41%，40000 token 预算下达到 100%。配套 /doctor prompt-audit 等命令可供自测。",
+       "source": "InfoQ中国",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "给出一套可量化对比的「反模式清单」（过度校验、强调词、专家转交等），并提供 Claude Code 内置的 prompt-audit/harness-audit 命令直接体检现有 skill/prompt。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "团队写 skill 时常凭经验堆砌校验规则和强调词，不知道哪些在真实花成本、哪些在真实提升准确率。"
+        },
+        {
+         "key": "值不值得",
+         "value": "非常值得，直接可执行：拿自己的 Claude Code 项目跑一次 /doctor prompt-audit 对比评测分数和成本，比凭感觉精简 prompt 更可靠；同时提醒 token 预算不是越省越好，资源信号本身也是一种治理手段。"
         }
        ]
       }
@@ -82,67 +121,67 @@
     },
     {
      "label": "🧭 Agent 工具链",
-     "title": "Agent 工具链",
+     "title": "🧭 Agent 工具链",
      "emoji": "🧭",
      "items": [
       {
-       "title": "Orca v1.4.315：Bot 文件夹、视频标注直发 agent、忙碌时一次发完排队消息",
-       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.315",
-       "summary": "Orca v1.4.315 新增 Bot 文件夹，bot 和群聊可分组、换图标、拖拽排序，折叠时显示有多少项需要处理。打开视频可暂停在任意帧画图或打字批注，再直接发给 agent。agent 忙碌时也能一次发出全部排队消息，桌面和手机端都支持。飞书/Lark 机器人现在能完整收到合并转发（含文字和图片）和被引用的消息，@ 只唤醒被点名的 bot。",
+       "title": "Orca v1.4.319：Agent CLI 自动更新成默认、新增侧栏 Threads 快速会话",
+       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.319",
+       "summary": "Orca v1.4.319 把 Claude Code 自动更新设为原生安装（macOS/Linux）默认开启，并提醒其他 agent 有新版本可装；新增实验性 Threads，可在左侧栏直接开快速对话、无需建项目或 bot，跨工作区的对话历史汇总在一个列表里。同时修复 DeepSeek Harness（DSH）权限在 Ask/Full access 间切换后失效的问题。",
        "source": "Orca",
        "detail": [
         {
          "key": "能做什么",
-         "value": "整理大量 bot、给 agent 提供视频级 UI 反馈。"
+         "value": "自动跟上 Claude Code 等 agent CLI 的版本，减少手动 update；Threads 让临时性提问不必走完整项目/bot 流程。"
         },
         {
          "key": "解决什么痛点",
-         "value": "bot 多了侧栏难找，飞书里转发和引用的内容丢失。"
+         "value": "多 agent CLI 并用时版本容易落后错过新模型（如本期的 Opus/Sonnet 5.6）；简单问题没有轻量入口，被迫套用完整工作流。"
         },
         {
          "key": "值不值得",
-         "value": "用飞书接 bot 的团队值得升级；文件夹只保存在本机。"
+         "value": "值得升级，自动更新可按团队策略关闭回退到提醒模式；Threads 仍标注「还早」，功能和稳定性会继续变。"
         }
        ],
        "oss": true
       },
       {
-       "title": "Claude Code v2.1.352：/code-review --stack 审整条分支栈，MCP 工具可按单个参数设 deny/ask",
-       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352",
-       "summary": "Claude Code v2.1.352 加入 /code-review --stack，一次审查当前分支和它叠在上面的分支，--comment 会把发现发到各分支自己的 PR。设置文件可以针对 MCP 工具的某一个参数写 deny/ask 规则，例如只限制某些仓库的建 PR 操作。企业可用 pluginRedirects 把用户从某插件迁到自管市场的审核版本。macOS 沙箱新增 sandbox.network.allowLocalPorts，放行指定 localhost 端口。随后的 2.1.353 把来自 MCP 服务器的 Skills 设为正式可用。",
+       "title": "Claude Code v2.1.354：上线 Claude Opus/Sonnet 5.6（1M 上下文），企业版默认暂留在 5.5",
+       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+       "summary": "Claude Code v2.1.354 接入新发布的 claude-opus-5-6（$4/$20 每 Mtok）与 claude-sonnet-5-6（$2/$10 每 Mtok），均为 1M 上下文并成为多数 plan 的默认模型；Enterprise 用户需管理员手动开启，新会话 effort 默认从 medium 起、之前为 5.5 保存的 effort/autocompact 设置不会迁移；fast mode 暂不支持 Opus 5.6，终端/VS Code 新会话仍留在 5.5。",
        "source": "Claude Code",
        "detail": [
         {
          "key": "能做什么",
-         "value": "栈式 PR 审查与更细粒度的权限控制。"
+         "value": "原生接入新模型并保留回退路径（/model claude-opus-5-5），同时暴露了新模型在 fast mode、Bedrock Mantle 端点上的能力缺口。"
         },
         {
          "key": "解决什么痛点",
-         "value": "MCP 权限只能整工具放行或拒绝，栈式分支要逐个审。"
+         "value": "模型发布到 CLI 落地之间经常有能力缺口（旧设置不兼容、特定云端点未跟上），这次版本说明把缺口写得很细，避免升级后行为意外变化。"
         },
         {
          "key": "值不值得",
-         "value": "值得。给团队做权限基线时可直接用参数级规则；2.1.352 有个沙箱配置回归，2.1.353 已修。"
+         "value": "值得升级体验新模型，但企业用户要先确认数据留存策略——默认 Opus 改为要求数据留存，除非组织确认零数据留存，否则需手动设 ANTHROPIC_DEFAULT_OPUS_MODEL 固定在 5.5。"
         }
        ]
       },
       {
-       "title": "OpenCode v2.6.6：实验性 GUI 插件可在 Web 和远程服务器上用",
-       "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
-       "summary": "OpenCode v2.6.6 让实验性 GUI 插件在 OpenCode Web 和 Desktop 连接的远程服务器上运行，按服务器隔离。插件包拉取有上限：512 个文件、单文件 2 MiB、总计 16 MiB，未变化时不重复下载。前一版 v2.6.4 扩展了插件 SDK，支持免构建的 TypeScript/JSX、ui.chart 和 ui.canvas，并让 Web 端支持 Safari/iOS 17.4+。v2.6.5 将 Gemini Helium 设为 Google AI 订阅的默认模型。",
+       "title": "OpenCode v2.6.7：Persistent 模式扩展到更多 Responses API 模型，新增会话导出与屏幕阅读器模式",
+       "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+       "summary": "OpenCode v2.6.7 让 Persistent（持续工作直到结果验证通过）模式在更多支持 Responses API 的模型上可用；新增把完整会话导出为 Markdown/JSON；Desktop 端支持本地 HTML 文件内联预览（带实时 CSS/JS）；新增 Auto/On/Off 三档屏幕阅读器模式。",
        "source": "OpenCode",
        "detail": [
         {
          "key": "能做什么",
-         "value": "远程部署的 opencode serve 也能用自定义界面插件。"
+         "value": "跨模型统一的「持续工作到验证通过」模式，加上会话可导出、HTML 可内联预览，降低多工具切换成本。"
         },
         {
          "key": "解决什么痛点",
-         "value": "插件以前只在本机桌面端可用。"
+         "value": "此前 Persistent 模式局限在少数模型，且会话记录难以保存复用，HTML 产出要跳出面板才能看效果。"
         },
         {
          "key": "值不值得",
-         "value": "做内部 agent 门户可关注；插件功能仍是实验性，第三方代码需审查。"
+         "value": "评估多 agent CLI 工具时可以关注这类「持续到验证通过」语义是否可迁移到自己常用的模型上；可访问性支持也是团队内推广的加分项。"
         }
        ],
        "oss": true
@@ -151,164 +190,80 @@
     },
     {
      "label": "🏖️ 沙箱与运行时",
-     "title": "沙箱与运行时",
+     "title": "🏖️ 沙箱与运行时",
      "emoji": "🏖️",
      "items": [
       {
-       "title": "Kubernetes agent-sandbox v1.0.15：PVC 可设保留策略，控制器支持按 namespace 部署",
-       "url": "https://github.com/kubernetes-sigs/agent-sandbox/releases/tag/v1.0.15",
-       "summary": "agent-sandbox v1.0.15 给 Sandbox 和 SandboxTemplate 增加 PVC 保留策略（Delete 或 Retain，默认 Delete），沙箱删除后数据可以留下。控制器新增 --namespace 与 Helm 的 controller.watchNamespace，设置后不再创建 ClusterRole，需要自行提供命名空间级 RBAC。四个 CRD 的 kubectl -o wide 输出补充了 IP、节点、运行时等列。Go 和 TypeScript SDK 加入 GKE Pod Snapshots 扩展，并修复了 warm pool 以 orphan 方式删除时的竞态。",
-       "source": "GitHub",
+       "title": "Google：GDC Sandbox 让气隙环境外也能起一套 GPU 全栈环境，45 分钟起环境、验证后再跨气隙提升到高侧",
+       "url": "https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/",
+       "summary": "Google Distributed Cloud（GDC）推出 Sandbox：在低侧（未分级网络）用浏览器约 45 分钟拉起一套带 GPU 的全栈 GDC 环境，与气隙内「高侧」环境在控制面、声明式 CLI/API、身份与密钥管理上保持一致，验证通过的应用和主权 AI 可签名打包后跨气隙提升。",
+       "source": "Google Cloud",
        "detail": [
         {
          "key": "能做什么",
-         "value": "在 K8s 上按租户收窄控制器权限，沙箱数据可持久化。"
+         "value": "用云端沙箱复刻气隙环境的控制面与 API 行为，解决「通用云分区/本地 mock 测试」与真实高侧 GDC 机架行为不一致的问题，45 分钟内可用，而非等物理机架数月。"
         },
         {
          "key": "解决什么痛点",
-         "value": "集群级权限过大；沙箱删掉工作区数据就丢了。"
+         "value": "国防/关键基础设施等气隙场景里，物理低侧测试机架采购周期长、资源紧张，且容易偏离生产配置；工程师脱离气隙后也失去包镜像、自动化流水线和快速反馈。"
         },
         {
          "key": "值不值得",
-         "value": "很值得，多租户集群里跑 agent 沙箱可直接评估；快照扩展依赖 GKE。"
-        }
-       ],
-       "oss": true
-      },
-      {
-       "title": "Kata Containers 4.5.0：集中修复多个隔离类安全漏洞",
-       "url": "https://github.com/kata-containers/kata-containers/releases/tag/4.5.0",
-       "summary": "Kata Containers 4.5.0 修复了一批 Kata 和机密容器的安全问题。包括：runtime-rs 在 INFO 级日志里记录完整 OCI spec，导致容器环境变量中的密钥外泄；guest 可以让 shim 在宿主挂载命名空间里做 guest 控制目标的 bind mount。genpolicy 侧修复了宿主可在同 Pod 另一容器的 rootfs 启动容器、借 Downward API 占位符改写参数和环境变量等问题。agent 还补上了对 CgroupsPath 的校验。",
-       "source": "GitHub",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "修补沙箱逃逸与机密容器策略绕过类问题。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "以 Kata 做不可信代码隔离时，这些路径会破坏隔离边界。"
-        },
-        {
-         "key": "值不值得",
-         "value": "已部署 Kata 的应尽快升级，尤其是用 runtime-rs、nydus 或 genpolicy 的环境。"
-        }
-       ],
-       "oss": true
-      },
-      {
-       "title": "Firecracker v1.19.0：支持 VFIO PCI 直通，单 microVM 上限提到 64 vCPU",
-       "url": "https://github.com/firecracker-microvm/firecracker/releases/tag/v1.19.0",
-       "summary": "Firecracker v1.19.0 加入基于 VFIO 的 PCI 设备直通和 PCIe 热插拔自动发现。virtio-block 可配置多队列（num_queues），每个队列一个宿主工作线程；单 microVM 的 vCPU 上限从 32 提到 64。新增开发者预览的 SharedMemfd 内存后端，可与外部进程共享 guest 内存。修复了快照恢复后的时钟跳变，以及 Linux 6.18+ 宿主上创建和恢复慢 20–50 ms 的问题。",
-       "source": "GitHub",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "让 microVM 能直通 PCI 设备、承载更大规格负载。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "以前缺设备直通；快照恢复有时钟和性能问题。"
-        },
-        {
-         "key": "值不值得",
-         "value": "值得跟踪，GPU 类直通场景需自行验证；自定义 CPU 模板 JSON 已从发布产物移除。"
-        }
-       ],
-       "oss": true
-      },
-      {
-       "title": "microsandbox v0.8.6：run/restore 支持流式输出，密钥可引用 secret store",
-       "url": "https://github.com/superradcompany/microsandbox/releases/tag/v0.8.6",
-       "summary": "microsandbox v0.8.6 给 run/restore 加上 --stream，新增 active status 命令。sandboxfile 支持引用 secret store 中的密钥，SDK 支持沙箱级 secret 透传，Go SDK 可管理宿主 secret store。远程上下文支持快照组。修复了网络回包通道写满时 guest 到服务器的 TCP 中继停住等问题，并为云端 agent 的 WebSocket 启用 TCP_NODELAY。",
-       "source": "GitHub",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "本地/远程 microVM 沙箱的密钥和快照管理更完整。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "密钥写进沙箱配置不安全，网络中继偶发停顿。"
-        },
-        {
-         "key": "值不值得",
-         "value": "做自托管代码执行沙箱可试；项目仍在 0.x。"
-        }
-       ],
-       "oss": true
-      }
-     ]
-    },
-    {
-     "label": "🛠️ AI 工程落地",
-     "title": "AI 工程落地",
-     "emoji": "🛠️",
-     "items": [
-      {
-       "title": "TikTok 用 vLLM-GR 在线上做生成式召回：缓存让约 55–80% 输入 token 免于 prefill",
-       "url": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving",
-       "summary": "vLLM 博客披露了 TikTok 电商召回模型 OneTrans 的线上服务设计：一次请求 prefill 几千 token 历史，再用宽束搜索返回约 1000 个有效候选。代理按用户 ID 做一致性哈希以复用缓存，过载时回退到近线预计算结果；过载时用 LIFO 调度和主动驱逐保住成功 QPS。结果缓存直接命中 30–50% 请求，前缀缓存复用 35–60% 输入 token，合计估计 55–80% 输入无需 prefill。回放生产请求时 H20 的 GPU 利用率平均 86.1%。单卡测试中 gRPC 把往返均值从 152 ms 降到 114 ms。",
-       "source": "vLLM Blog",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "给出超低延迟大批量打分类推理的完整服务架构。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "推荐类生成式推理并发高、过载时排队导致整体不可用。"
-        },
-        {
-         "key": "值不值得",
-         "value": "值得读，一致性哈希+过载保护+降级的做法可迁移到内部推理服务；场景是生成式推荐，不是聊天。"
-        }
-       ]
-      },
-      {
-       "title": "OpenAI 度量 agent 代做研究时的人类监督：11 月 Codex 做出的设计决策是 4 月的 16 倍",
-       "url": "https://openai.com/index/human-oversight-of-ai-research/",
-       "summary": "OpenAI 用提示词分类器分析了 4 月 1 日到 11 月 30 日的 15 万个内部上下文窗口，统计 Codex 代研究员做出的研究设计决策。随着使用增加，11 月的决策量是 4 月的 16 倍；研究人员的全部对话中有 20% 至少含一个 agent 主导的设计决策。决策按影响分五级，从设超参数这类单点判断到实验设计层面。文章关注的是这些改变“实验在测什么”的决定是否被人看懂。",
-       "source": "OpenAI",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "提供衡量 agent 自主决策与人工监督的方法。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "agent 只被要求写实现，却顺手改了实验设计，结论被误读。"
-        },
-        {
-         "key": "值不值得",
-         "value": "值得。推广 AI 编程时可借鉴分级方法做评审抽查；数据是 OpenAI 内部自评。"
+         "value": "面向国防/受监管行业的客户直接相关；对一般团队，可借鉴其思路——用「与生产控制面行为一致的云端沙箱」替代通用 mock 环境，减少预发布环境与生产的行为漂移。"
         }
        ]
       }
      ]
     },
     {
-     "label": "💡 观点与好文",
-     "title": "观点与好文",
-     "emoji": "💡",
+     "label": "📜 平台政策与风控",
+     "title": "📜 平台政策与风控",
+     "emoji": "📜",
      "items": [
       {
-       "title": "OpenAI 讲 ChatGPT Intelligent UI：为什么不直接让模型写 HTML",
-       "url": "https://openai.com/index/how-we-built-intelligent-ui/",
-       "summary": "Intelligent UI 为单个回答生成专属界面，靠新的响应格式、服务端编译器、客户端运行时和各平台原生渲染器实现。团队先试过内联 HTML，但生成慢、耗 token，移动端要用 WebView，多开时会崩溃且有割裂感。因此改为自定义的可流式渲染格式。",
-       "source": "OpenAI",
+       "title": "更新 Claude 宪法 v2：新增「与其他 AI agent 协作」等章节，明确不代表日常行为重大变化",
+       "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+       "summary": "Anthropic 12 月 21 日发布 Claude 宪法 v2，相较 2026 年 1 月的 v1 在内容和路线上大体一致，主要是厘清与补充具体场景（如与其他 AI agent 协作时的行为），并以 CC0 1.0 协议开放给任何人使用。官方强调本次更新不意味着 Claude 日常行为有重大改变。",
+       "source": "Anthropic News",
        "detail": [
         {
          "key": "能做什么",
-         "value": "说明生成式 UI 的工程取舍。"
+         "value": "作为训练过程的参照文档，定义 Claude 应有的性格与行为标准，并在训练中生成相关示例数据。"
         },
         {
          "key": "解决什么痛点",
-         "value": "Markdown 表达力不足，HTML 太慢太重。"
+         "value": "模型自主性上升、会遇到人类无法预先设想的场景，旧版宪法对多 agent 协作等新场景覆盖不够明确。"
         },
         {
          "key": "值不值得",
-         "value": "做内部 agent 前端时值得参考；具体格式是 OpenAI 私有实现。"
+         "value": "文本性更新，非行为突变，了解即可；多 agent 协作一节值得关注，后续若跟进调整与 Claude 协作的 agent 编排方式会先在这里露出信号。"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "📊 产品与商业",
+     "title": "📊 产品与商业",
+     "emoji": "📊",
+     "items": [
+      {
+       "title": "海光 CPU+DCU 双轮布局与龙蜥联合优化大模型推理：长上下文内存碎片、页分配延迟由软硬件联合解决",
+       "url": "https://www.infoq.cn/article/dKlU4VgMvxAoEaNo0gfF?utm_source=rss&utm_medium=article",
+       "summary": "海光与龙蜥社区过去一年从驱动适配深入到真实 AI 负载的系统级优化：长上下文推理请求下的内存碎片与页分配延迟，靠海光提供访存特征分析、龙蜥内核团队调整内存回收与调度策略共同解决。海光 DCU 软件栈分 DTK/DAS/DAP 三层，GitHub 上 HYGON-AI 开源套件约 80 个仓库，已与 365 款主流大模型完成联合精调。",
+       "source": "InfoQ中国",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "CPU 负责调度、I/O 和 Agent 场景下的逻辑控制，DCU 负责高吞吐并行计算，操作系统层统一管理异构资源、内存分层与容器隔离。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "大模型推理吞吐卡在 CPU/OS 层而非单纯卡算力——长上下文请求下内存碎片和页分配延迟会拖累整体吞吐，纯加速芯片优化解决不了。"
+        },
+        {
+         "key": "值不值得",
+         "value": "国产算力/信创场景相关团队值得关注其开源套件（FastPT 迁移工具、LayerCheck 精度比对）；非信创场景可以作为「CPU/OS 层也要联合优化」思路的参考案例。"
         }
        ]
       }
@@ -321,75 +276,73 @@
    "categories": [
     {
      "label": "🤖☸️ K8s × AI",
-     "title": "K8s × AI",
+     "title": "🤖☸️ K8s × AI",
      "emoji": "🤖☸️",
      "items": [
       {
-       "title": "Dynamo v1.8.0：Sidecar 转正，不改引擎即可接入 vLLM/SGLang/TensorRT-LLM",
-       "url": "https://github.com/ai-dynamo/dynamo/releases/tag/v1.8.0",
-       "summary": "Dynamo v1.8.0 中 Dynamo Sidecar 从实验状态转正：在未修改的推理引擎旁通过其原生 API 提供路由和 PD 分离，启动命令不用变。Router 可以优先选择在 CPU 内存里持有目标前缀的 worker，Planner 能回放线上流量来调整部署。Operator 默认提供 DGDR v1beta2。本版含 746 个 PR、152 名贡献者。",
-       "source": "GitHub",
+       "title": "CNCF：《Beyond one Pod per Agent》——自主 AI agent 在 K8s 上既不是无状态微服务也不是长生命周期数据库",
+       "url": "https://www.cncf.io/blog/2026/12/21/beyond-one-pod-per-agent-inside-agent-substrate-on-kubernetes/",
+       "summary": "CNCF 博文指出，编码助手、研究 workflow、长会话 MCP 这类 AI agent 的运行形态介于无状态服务和有状态数据库之间，一个 Pod 对一个 agent 的简单映射不够用；文章结合 Agent Substrate（Actor/Worker 拆分的 agent 运行时，已进入 CNCF）讨论该场景下的调度与资源管理思路。",
+       "source": "CNCF Blog",
        "detail": [
         {
          "key": "能做什么",
-         "value": "给现有推理服务加 KV 感知路由与分离部署。"
+         "value": "把 agent 运行时拆成 Actor（决策/对话状态）与 Worker（执行子任务）两层，分别映射到不同的 K8s 调度与资源回收策略。"
         },
         {
          "key": "解决什么痛点",
-         "value": "接入分布式推理框架以前要改引擎启动方式。"
+         "value": "现有 K8s 工作负载模型（Deployment/StatefulSet）是按无状态服务或持久化数据库设计的，直接套用到长会话、多轮调用的 agent 场景会在生命周期管理和资源利用上不匹配。"
         },
         {
          "key": "值不值得",
-         "value": "很值得，在 K8s 上自建推理可先用 Sidecar 模式评估；部分 recipe 属企业版。"
+         "value": "对正在把 agent 工作负载往 K8s 集群迁移的团队很相关，是目前少有的系统性讨论「agent 原生工作负载模型」的一手资料，值得结合自己平台的 agent 编排方案对照着看。"
         }
-       ],
-       "oss": true
-      },
-      {
-       "title": "vLLM Ascend 异步 EPLB：MoE 专家热点在线迁移，吞吐 +7.5%、ITL P99 降 17%",
-       "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
-       "summary": "MoE 专家并行时热门专家会让个别卡成为全集群瓶颈。vLLM Ascend 复用上游 EPLB 控制面，后台逐层迁移专家权重，只在两个前向步之间提交。单节点 8 卡 A5 跑 DeepSeek-V4.1-Flash 时，总吞吐提升 7.5%，平均 TPOT 降 7.9%，11 次在线迁移下 ITL P99 从 726.3 ms 降到 603.1 ms。",
-       "source": "vLLM Blog",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "不停服重平衡 MoE 专家负载。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "最慢的一张卡拖慢整个集群的 TTFT 和 TPOT。"
-        },
-        {
-         "key": "值不值得",
-         "value": "昇腾环境值得看；GPU 环境可借鉴思路，数字来自单节点测试。"
-        }
-       ],
-       "oss": true
+       ]
       }
      ]
     },
     {
-     "label": "☸️ 云原生周边",
-     "title": "云原生周边",
+     "label": "☸️ K8s 核心技术",
+     "title": "☸️ K8s 核心技术",
      "emoji": "☸️",
      "items": [
       {
-       "title": "Istio 回应 NSA 后量子建议：1.32+ 默认启用混合曲线，网格内 mTLS 无曲线开关",
-       "url": "https://www.cncf.io/blog/2026/12/18/istio-pqc-update/",
-       "summary": "Istio 称 1.32 及以上版本在所有 TLS 连接上默认支持 NSA 推荐的混合曲线。1.26 起可用 meshConfig.tlsDefaults.ecdhCurves 给入口和出口网关加上。网格内 mTLS 没有曲线设置项，要去掉单独的经典曲线只能启用 PQC 合规策略，可能导致非 Istio 客户端连不上。",
-       "source": "CNCF",
+       "title": "Kubernetes v1.38：Seccomp profile 支持从 OCI 镜像仓库拉取（alpha）",
+       "url": "https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/",
+       "summary": "Kubernetes v1.38 新增 alpha 特性门 SecurityProfileOCI：Pod 的 seccomp profile 可以像拉容器镜像一样从 OCI 镜像仓库拉取，设置 seccompProfile.type 为 OCI 并指向 oci.ref 即可。容器运行时会把拉取到的 profile 与节点本地的 base profile 合并，registry 来源的 profile 只能让策略更严格，不能放宽。",
+       "source": "Kubernetes Blog",
        "detail": [
         {
          "key": "能做什么",
-         "value": "给出按版本的后量子配置办法。"
+         "value": "把 seccomp 系统调用白名单像镜像一样做版本化分发、集中管理，并保证远端 profile 只能收紧不能放宽本地基线。"
         },
         {
          "key": "解决什么痛点",
-         "value": "现在被录下的流量将来可能被解密。"
+         "value": "此前 seccomp profile 要么打进节点本地文件、要么随 ConfigMap 分发，缺乏和镜像一致的仓库化版本管理与签名验证手段。"
         },
         {
          "key": "值不值得",
-         "value": "金融环境值得排期核查版本与合规要求；公告未称现有加密已被攻破。"
+         "value": "alpha 阶段，生产暂不启用；但对正在收紧容器安全基线、已有镜像仓库治理流程的团队，是值得记录的演进方向——后续可以把 seccomp 策略纳入同一套镜像供应链管控。"
+        }
+       ]
+      },
+      {
+       "title": "Kubernetes v1.38：kubectl 用户偏好配置 kuberc 转正为稳定版",
+       "url": "https://kubernetes.io/blog/2026/12/21/kubernetes-v1-38-kubectl-kuberc-stable/",
+       "summary": "kubectl 长期以来对向后兼容极严格，导致个性化配置（别名、默认 flag 等）很难演进。kuberc 作为独立于 kubeconfig 的用户偏好文件在 v1.38 转为稳定版，用户可以在不破坏 kubectl 核心兼容性承诺的前提下，自定义别名与默认参数。",
+       "source": "Kubernetes Blog",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "把个人化的 kubectl 别名/默认 flag 从 kubeconfig 中拆出来放进独立的 kuberc 文件，和核心 kubectl 行为解耦，跨版本不受破坏性变更影响。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "过去想要自定义 kubectl 默认行为，要么写 shell 别名各自维护，要么卡在 kubectl 严格的向后兼容承诺下无法推进官方层面的个性化配置支持。"
+        },
+        {
+         "key": "值不值得",
+         "value": "对日常维护集群、带团队用 kubectl 的场景直接有用，可以把团队约定的常用参数、安全默认值写进 kuberc 统一分发，属于低成本立即可用的改进。"
         }
        ]
       }
@@ -400,24 +353,44 @@
  ],
  "flash": [
   {
-   "title": "Kueue v0.21.2：新增 integrationWebhooks.objectSelector，并修复 kueuectl 与 CapacityBuffer 问题",
-   "url": "https://github.com/kubernetes-sigs/kueue/releases/tag/v0.21.2"
+   "title": "OpenAI：Hebbia 用 GPT-6.3 实现同任务步骤减少 40%",
+   "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra/"
   },
   {
-   "title": "gVisor 20261214.0：支持绑定的 Unix 域套接字 checkpoint/restore，rootless 沙箱网络可用 passt",
-   "url": "https://github.com/google/gvisor/releases/tag/release-20261214.0"
+   "title": "OpenAI 推出 GPT-6.2 Cyber：面向漏洞研究与二进制逆向的网络安全模型，经 Daybreak Red 早期访问",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber/"
   },
   {
-   "title": "TokenPost：Anthropic 加强执法，误封账号请走原账号申诉",
-   "url": "https://www.tokenpost.com/news/regulation/76994"
+   "title": "OpenAI Voyager：面向企业与研究者开放下一代能力的早期访问项目",
+   "url": "https://openai.com/index/voyager/"
   },
   {
-   "title": "Tracebit 测试：用小游戏加假密钥做诱饵，AI 攻击 agent 会分心（Qwen 3.8 Max 2 小时里花了 104 分钟）",
-   "url": "https://www.qbitai.com/2026/12/518072.html"
+   "title": "GPT-Ada 助力物理学家在加速宇宙模拟、标准模型实时仿真上取得进展",
+   "url": "https://openai.com/index/gpt-ada-physics/"
   },
   {
-   "title": "Cegłowski 观察：用 AI 写过代码的人和只用它聊天的人，对 AI 的判断分歧很大",
-   "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/"
+   "title": "Mistral 新设科研团队 Mistral Discovery：面向物理、化学、数学领域的开放模型与工具",
+   "url": "https://mistral.ai/news/mistral-discovery/"
+  },
+  {
+   "title": "gVisor release-20261222.0：本周常规安全修复与兼容性改进",
+   "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261222.0"
+  },
+  {
+   "title": "Anthropic：为嵌入独立评估者在前沿 AI 公司的流程中制定政策原则",
+   "url": "https://www.anthropic.com/news/policy-principles-embedded-evaluators"
+  },
+  {
+   "title": "Anthropic 与 Arm 合作推进模型硬件标准",
+   "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+  },
+  {
+   "title": "CNCF：LFX Mentorship 2026 第三期 58 名学员结业",
+   "url": "https://www.cncf.io/blog/2026/12/21/cncf-celebrates-successful-mentees-from-lfx-mentorship-2026-term-3/"
+  },
+  {
+   "title": "Fluid-Sinapis：云原生分布式缓存加速框架 Fluid 的智能缓存管理新特性",
+   "url": "https://www.cncf.io/blog/2026/12/21/fluid-sinapis-intelligent-cloud-native-cache-management/"
   }
  ],
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"

@@ -1,55 +1,57 @@
 ======================================================================
-处理报告  (原始 179 条)
+处理报告  (原始 220 条)
 ======================================================================
 
-① 过滤: 保留 140 条, 过滤掉 39 条
+① 过滤: 保留 179 条, 过滤掉 41 条
    过滤掉的样例(非AI相关):
      ✗ [GitHub Trending] google/GNM
      ✗ [GitHub Trending] google-research/harness2
-     ✗ [GitHub Trending] immich-app/immich
      ✗ [GitHub Trending] openhackai/OpenHack
-     ✗ [GitHub Trending] ZigZagBoi1/V14.00-v14.23-Research
-     ✗ [GitHub Trending] debpalash/VoiceStudio
-     ✗ [GitHub 升星repo] ChipBeeRegister/Lossless-Scaling-2026
-     ✗ [GitHub 升星repo] khanhduytran0/3uFPSync
+     ✗ [GitHub Trending] twbs/bootstrap
+     ✗ [GitHub Trending] vitejs/vite
+     ✗ [GitHub Trending] hacksider/Deep-Live-Cam
+     ✗ [GitHub 升星repo] 21ar/open-ui
+     ✗ [GitHub 升星repo] whstudio123/ChipCell
 
-② 去重: 140 → 115 条 (同批合并 0, 跨天历史去重 25)
+② 去重: 179 → 151 条 (同批合并 3, 跨天历史去重 25)
    跨天去重(此前已发过，跳过):
      ⏭️  [GitHub Trending] 1jehuang/jcode
-     ⏭️  [InfoQ中国] Cloudflare 允许网站为 AI 代理提供搜索端点
-     ⏭️  [InfoQ中国] Hugging Face 推出容器仓库，用于托管 OCI 镜像及模型
-     ⏭️  [Claude Code] v2.1.353
-     ⏭️  [Codex CLI] rust-v0.180.0-alpha.13
-     ⏭️  [Codex CLI] 0.180.0-alpha.12
-     ⏭️  [Codex CLI] rust-v0.180.0-alpha.11
-     ⏭️  [Codex CLI] rust-v0.180.0-alpha.10
-   (本批无跨源重复标题)
+     ⏭️  [Orca] v1.4.319
+     ⏭️  [Orca] Orca Mobile Android android-v0.0.82
+     ⏭️  [Orca] v1.4.318
+     ⏭️  [Orca] v1.4.317
+     ⏭️  [Orca] Orca Mobile iOS symbols mobile-ios-symbols-v0.
+     ⏭️  [Orca] v1.4.316
+     ⏭️  [Orca] Orca Mobile iOS symbols mobile-ios-symbols-v0.
+   跨源合并的事件:
+     ⇉ OmegaLoop: Towards Scalable Deep Looping  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Intellect-4  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ SyncStream: Implicit Two-View Video Stre  ← ['HuggingFace Papers', 'arXiv cs.AI']
 
 ③ 分类分布:
    【AI 板块】
-     - Agent 工具链: 18 条 (含🔧开源 2)
+     - 模型与研究: 102 条
+     - 安全与治理: 5 条 (含🔧开源 2)
+     - Agent & Skill: 12 条 (含🔧开源 7)
+     - AI 工程落地: 8 条 (含🔧开源 4)
+     - Agent 工具链: 8 条 (含🔧开源 6)
+     - 观点与好文: 1 条
+     - 产品与商业: 4 条
      - 沙箱与运行时: 4 条
-     - 模型与研究: 57 条 (含🔧开源 2)
-     - 安全与治理: 6 条 (含🔧开源 1)
-     - Agent & Skill: 11 条 (含🔧开源 3)
-     - AI 工程落地: 9 条 (含🔧开源 5)
-     - 观点与好文: 3 条
-     - 产品与商业: 3 条
    【基础设施】
-     - K8s 核心: 1 条
-     - 云原生周边: 1 条
-     - K8s × AI: 1 条
-     - 公有云: 1 条
+     - K8s 核心: 4 条
+     - 社区与项目: 1 条
+     - K8s × AI: 2 条
 
 ④ 🔥今日重点 (阈值≥13, 最多2条): 选中 2 条
-     🔥 [19分] Disrupting the use of Claude in a deceptive recruitment
-        源:Anthropic News 类:模型与研究 跨源:[]
-     🔥 [19分] Anthropic launches roadshow for proposed initial public
-        源:Anthropic News 类:产品与商业 跨源:[]
+     🔥 [19分] The new ChatGPT for Financial Services gets smarter wit
+        源:OpenAI News 类:模型与研究 跨源:[]
+     🔥 [19分] Hebbia gets the right answer in 40% fewer steps with GP
+        源:OpenAI News 类:模型与研究 跨源:[]
 
    打分Top5(参考):
+      19分 [OpenAI News ] The new ChatGPT for Financial Services gets s
+      19分 [OpenAI News ] Hebbia gets the right answer in 40% fewer ste
       19分 [Anthropic News] Disrupting the use of Claude in a deceptive r
       19分 [Anthropic News] Anthropic launches roadshow for proposed init
-      16分 [Anthropic News] Expanding our partnership with GSA to bring C
-      16分 [Anthropic News] Introducing the Anthropic Cyber MissionWe’re 
-      13分 [HuggingFace Papers] Benchmarking Embodied Fluid Intelligence
+      18分 [HuggingFace Papers] SyncStream: Implicit Two-View Video Streaming
