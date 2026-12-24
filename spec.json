@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月22日 · 星期二 · 第087期",
+  "subtitle": "2026年12月23日 · 星期三 · 第088期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **Anthropic 首轮「AI 自我改进限速」试点：14 天等待期把能力研究流量从 12% 压到 0.3%**\n11 月 30 日起，Anthropic 对新一代前沿模型试行 14 天等待期：期内模型只能用于安全工作，不能用于能力研究，以防递归自我改进（RSI）跑得比人类核查更快。首轮试点已完成，官方公布结果并总结经验。\n\n2. **Claude Opus/Sonnet 5.6 发布：Sonnet 5.6 文档审计准确率 94%（对比 5.5 的 65%），但新增安全限制引发开发者「DeClaude」抵制**\n12 月 21 日 Anthropic 同时发布 Opus 5.6 与 Sonnet 5.6，API 定价不变，Sonnet 5.6 成为免费版默认模型。企业文档审计测试中 Sonnet 5.6 检出 540 页模拟文档里 94% 的预设错误（Sonnet 5.5 为 65%），PPT 批注修改任务 1048 项全部完成（5.5 漏 44 项）。"
+   "content": "**🔥 今日重点**\n\n1. **Uber 验证智能体技能：双盲对比下「查询数据仓库」技能胜率 87%，不用技能时工具报错多 6 倍**\nUber 在隔离环境里让同一组提示词分别带技能和不带技能运行，由不知情的评审选出更优输出；「查询数据仓库」技能的回答胜率为 87%。不带技能时工具调用多 13%、工具报错是带技能的 6 倍、耗时增加 31%。\n\n2. **Kyverno 用「自动化优先、AI 其次」应对维护者疲劳：333 个开放 PR 里 133 个被标为可评审，AI agent 关进 OpenShell 沙箱**\nKyverno 有 333 个开放 PR 和 534 个开放 issue，维护者要反复判断「PR 是否就绪、是否重复、合并顺序」。他们分三层处理：第 0 层是 CodeRabbit、Copilot 评审加 AGENTS.md；第 1 层是不用模型、不带密钥的 GitHub Actions，给 PR 自动打 ready-for-review、needs-author-action、merge-conflicts、stale 等标签，同样的提示评论已发过 815 次；第 2 层是 Kyverno Assistant，先确定性地算出项目完整上下文再交给模型，并整体运行在 CNCF 项目 OpenShell 沙箱里。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🛠️ **AI 工程落地**：递归语言模型 RLM；Goal Engineering 接棒 Harness；Anthropic 治理框架瘦身省 23%\n🧭 **Agent 工具链**：Orca 1.4.319 自动更新+Threads；Claude Code 接入 Opus/Sonnet 5.6；OpenCode 2.6.7\n🏖️ **沙箱与运行时**：Google GDC Sandbox：45 分钟起气隙外全栈环境\n📜 **平台政策与风控**：Anthropic 发布 Claude 宪法 v2\n📊 **产品与商业**：海光+龙蜥联合优化大模型推理内存管理\n🤖☸️ **K8s × AI**：CNCF：agent 工作负载既非无状态服务也非数据库\n☸️ **K8s 核心技术**：K8s v1.38 kuberc 转正稳定；Seccomp OCI 仓库拉取(alpha)"
+   "content": "**📌 今日看点**\n\n🧭 **Agent 工具链**：Orca v1.4.321：侧栏分区可定制、终端 pane 跨标签拖拽、bot 聊天批量关闭\n🏖️ **沙箱与运行时**：E2B Python SDK 2.68.1 精简依赖\n🛠️ **AI 工程落地**：Agent 跑第 100 次的三关：知识时效、权限隔离、失败恢复\n🧩 **Agent & Skill**：NVIDIA NOCA 开源 computer-use agent；reverse-api-engineer\n🧠 **模型与研究**：ChatGPT 金融版升级 GPT-6.3 Astra；DeepSWE-Pro 长程编码基准\n🛡️ **安全与治理**：DeepMind 安全监督 agent：攻击成功率比纯 AI 监控低 4 倍；OpenAI 安全案例\n💡 **观点与好文**：Boris Cherny：Claude Code 路线图从 4-6 个月缩到 1 个月\n☸️ **K8s 核心技术**：K8s v1.38 Alpha：Pod 级 PID 上限 limits.pids"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 7 个板块 12 条精选 + 10 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 8 个板块 11 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-22.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-23.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
