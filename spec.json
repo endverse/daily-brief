@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月23日 · 星期三 · 第088期",
+  "subtitle": "2026年12月24日 · 星期四 · 第089期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **Uber 验证智能体技能：双盲对比下「查询数据仓库」技能胜率 87%，不用技能时工具报错多 6 倍**\nUber 在隔离环境里让同一组提示词分别带技能和不带技能运行，由不知情的评审选出更优输出；「查询数据仓库」技能的回答胜率为 87%。不带技能时工具调用多 13%、工具报错是带技能的 6 倍、耗时增加 31%。\n\n2. **Kyverno 用「自动化优先、AI 其次」应对维护者疲劳：333 个开放 PR 里 133 个被标为可评审，AI agent 关进 OpenShell 沙箱**\nKyverno 有 333 个开放 PR 和 534 个开放 issue，维护者要反复判断「PR 是否就绪、是否重复、合并顺序」。他们分三层处理：第 0 层是 CodeRabbit、Copilot 评审加 AGENTS.md；第 1 层是不用模型、不带密钥的 GitHub Actions，给 PR 自动打 ready-for-review、needs-author-action、merge-conflicts、stale 等标签，同样的提示评论已发过 815 次；第 2 层是 Kyverno Assistant，先确定性地算出项目完整上下文再交给模型，并整体运行在 CNCF 项目 OpenShell 沙箱里。"
+   "content": "**🔥 今日重点**\n\n1. **Claude Code 作者 Boris Cherny 公开新工作流：95% 任务在 Claude 桌面应用 Code 标签的云端 Project 中完成，不再本地多开终端**\nBoris Cherny 在 X 上发长帖，称他已基本不打开本地 CLI 终端。他在 Claude 桌面应用的 Code 标签里建 Project，约 95% 的工作都这样完成，每次只同时推进几个 Project，并直接交付宏大的系统级任务。\n\n2. **亚马逊云科技开源 Agent Tokenomics Framework：用 EventBridge + DynamoDB 记录每轮 Token 成本，给 AgentCore 上的多智能体设硬预算**\n该框架是一个参考实现，针对多智能体应用循环执行、反复调用工具和上下文膨胀导致的成本失控；账单数据可能延迟数小时，告警触发前费用可能已经花出去。示例应用是基于 Strands Agents SDK 的电商客服，用 Claude Sonnet 5.5 做编排智能体、Claude Haiku 5.5 做专用智能体；每轮结束向 Amazon EventBridge 发布含 Token 数、模型 ID 和美元成本的用量事件，由 Lambda 写入 DynamoDB。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧭 **Agent 工具链**：Orca v1.4.321：侧栏分区可定制、终端 pane 跨标签拖拽、bot 聊天批量关闭\n🏖️ **沙箱与运行时**：E2B Python SDK 2.68.1 精简依赖\n🛠️ **AI 工程落地**：Agent 跑第 100 次的三关：知识时效、权限隔离、失败恢复\n🧩 **Agent & Skill**：NVIDIA NOCA 开源 computer-use agent；reverse-api-engineer\n🧠 **模型与研究**：ChatGPT 金融版升级 GPT-6.3 Astra；DeepSWE-Pro 长程编码基准\n🛡️ **安全与治理**：DeepMind 安全监督 agent：攻击成功率比纯 AI 监控低 4 倍；OpenAI 安全案例\n💡 **观点与好文**：Boris Cherny：Claude Code 路线图从 4-6 个月缩到 1 个月\n☸️ **K8s 核心技术**：K8s v1.38 Alpha：Pod 级 PID 上限 limits.pids"
+   "content": "**📌 今日看点**\n\n🧭 **Agent 工具链**：Orca v1.4.322 跨窗口拖拽与重开聊天；Claude Code v2.1.358\n🏖️ **沙箱与运行时**：Pydantic Monty 亚毫秒沙箱；Anthropic sandbox-runtime\n🛠️ **AI 工程落地**：公募基金 Agent Skill 日报；上汽大众测试用例 Agent"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 8 个板块 11 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 3 个板块 6 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-23.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-24.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
