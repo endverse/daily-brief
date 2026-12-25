@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI &amp; 基础设施早报 · 2026 年 12 月 24 日 · 星期四</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15130f; --paper:#e9e2d6; --red:#d7382f; --sub:#6d6459;
+    --line:#c9bfae; --card:#f3eee3; --tagbg:#e4dccc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{background:#d8cfbe}
+  body{color:var(--ink);font-family:"Noto Serif SC","Songti SC",SimSun,serif;
+    line-height:1.8;font-size:16px;
+    background:radial-gradient(circle at 30% 12%, rgba(255,255,255,.28), transparent 30%),
+      linear-gradient(135deg, rgba(21,19,15,.035) 0 1px, transparent 1px 8px),var(--paper);
+    padding:0 0 70px;}
+  .paper{max-width:680px;margin:0 auto;
+    background:radial-gradient(circle at 70% 8%, rgba(255,255,255,.22), transparent 34%),var(--paper);
+    box-shadow:0 0 40px rgba(21,19,15,.12);min-height:100vh}
+  .masthead{padding:30px 28px 22px;border-bottom:3px double var(--ink)}
+  .brandbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .issue-badge{background:var(--red);color:#fff;padding:3px 10px;font-weight:700;
+    letter-spacing:1px;border-radius:2px}
+  .title{font-size:46px;font-weight:900;letter-spacing:3px;line-height:1.15;margin:14px 0 6px;text-align:center}
+  .title .amp{color:var(--red)}
+  .dateline{text-align:center;font-size:13px;letter-spacing:4px;color:var(--sub);
+    display:flex;align-items:center;justify-content:center;gap:12px}
+  .dateline::before,.dateline::after{content:"";height:1px;width:40px;background:var(--line)}
+  .hint{text-align:center;font-size:12px;color:var(--sub);padding:12px 28px 0;letter-spacing:1px}
+  .hint b{color:var(--red)}
+  .lead{padding:20px 28px;font-size:15px;color:#3a352d;border-bottom:1px dashed var(--line);position:relative}
+  .lead .q{font-size:52px;color:var(--red);font-weight:900;line-height:0;
+    position:relative;top:14px;margin-right:4px;font-family:Georgia,serif}
+  .hot{padding:24px 28px;border-bottom:1px dashed var(--line);
+    background:linear-gradient(180deg,rgba(215,56,47,.05),transparent)}
+  .hot-kicker{display:inline-block;background:var(--ink);color:var(--paper);
+    font-size:12px;letter-spacing:3px;padding:4px 12px;font-weight:700;margin-bottom:14px}
+  .hot h2{font-size:26px;font-weight:900;line-height:1.35;margin-bottom:10px}
+  .hot h2 a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--red)}
+  .hot p{font-size:15px;color:#3a352d;margin-bottom:8px}
+  .hot .note{font-size:14px;color:var(--sub);border-left:3px solid var(--red);padding-left:12px;margin-top:10px}
+  .section{padding:22px 28px 6px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .sec-emoji{font-size:20px}
+  .sec-title{font-size:21px;font-weight:900;letter-spacing:1px}
+  .sec-en{margin-left:auto;font-size:11px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .board-label{text-align:center;font-size:13px;letter-spacing:6px;color:var(--red);
+    font-weight:700;padding:26px 0 4px;text-transform:uppercase}
+  .board-label span{border-bottom:2px solid var(--red);padding-bottom:4px}
+  .item{padding:15px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px}
+  .item:last-child{border-bottom:none}
+  .num{font-size:22px;font-weight:900;color:var(--red);line-height:1.2;min-width:30px;font-family:Georgia,serif}
+  .item-body{flex:1;min-width:0}
+  .item h3{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:5px}
+  .item h3 a{color:var(--ink);text-decoration:none}
+  .item h3 a:hover{color:var(--red)}
+  .item p{font-size:14.5px;color:#4a453c;margin-bottom:8px}
+  /* ==== 点击展开：决策导向详情（grid-rows 丝滑动画） ==== */
+  .expand{position:relative;cursor:pointer;border-radius:4px;transition:background .25s ease;padding:2px 6px;margin:0 -6px}
+  .expand:hover{background:rgba(215,56,47,.05)}
+  .expand p{font-size:14.5px;color:#4a453c;margin-bottom:0}
+  .brief-text{overflow:hidden;transition:opacity .3s ease,max-height .4s ease}
+  .detail-wrap{display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease .04s}
+  .detail-wrap>.detail-inner{overflow:hidden;min-height:0}
+  .expand.open .detail-wrap{grid-template-rows:1fr;opacity:1}
+  .expand.open .brief-text{opacity:0;max-height:0;margin:0}
+  .detail-text{font-size:14.5px;padding-top:2px}
+  .dt-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line)}
+  .dt-row:last-child{border-bottom:none}
+  .dt-key{flex-shrink:0;width:88px;font-weight:700;color:var(--red);font-size:13px;letter-spacing:1px}
+  .dt-val{flex:1;font-size:14px;color:#3a352d;line-height:1.7}
+  .toggle{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--red);
+    letter-spacing:1px;font-weight:500;user-select:none;margin-top:6px}
+  .toggle .chev{transition:transform .35s cubic-bezier(.22,.61,.36,1);display:inline-block}
+  .expand.open .toggle .chev{transform:rotate(180deg)}
+  .expand.open .toggle .lbl-more{display:none}
+  .toggle .lbl-less{display:none}
+  .expand.open .toggle .lbl-less{display:inline}
+  .meta{font-size:12px;color:var(--sub);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .tag{background:var(--tagbg);color:#6a5f4d;padding:2px 9px;border-radius:2px;font-size:11px;letter-spacing:1px}
+  .tag.oss{background:#dfe8d8;color:#4a6b3a}
+  .src{color:var(--red);text-decoration:none;font-weight:500}
+  .src::after{content:" ↗";font-size:10px}
+  .flash{padding:20px 28px}
+  .flash-title{font-size:15px;font-weight:900;letter-spacing:2px;margin-bottom:10px;color:var(--sub)}
+  .flash ul{list-style:none}
+  .flash li{font-size:14px;padding:7px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px}
+  .flash li::before{content:"▪";color:var(--red);flex-shrink:0}
+  .flash li a{color:var(--ink);text-decoration:none}
+  .flash li a:hover{color:var(--red);text-decoration:underline}
+  .footer{padding:28px;text-align:center;border-top:3px double var(--ink);margin-top:14px}
+  .footer .logo{font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+  .footer .logo .amp{color:var(--red)}
+  .footer p{font-size:12px;color:var(--sub);letter-spacing:1px;line-height:1.9}
+  @media (max-width:480px){.title{font-size:36px}.hot h2{font-size:22px}
+    .section,.masthead,.lead,.hot,.flash{padding-left:20px;padding-right:20px}.dt-key{width:72px}}
+</style>
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="brandbar"><span></span><span class="issue-badge">第 089 期</span></div>
+    <h1 class="title">AI &amp; 基础设施早报</h1>
+    <div class="dateline">2026 年 12 月 24 日 · 星期四</div>
+  </header>
+  <div class="hint">👆 点击任意条目摘要区域，展开「值不值得深入」的判断</div>
+  <div class="lead"><span class="q">“</span>今天的主线是「agent 怎么跑得更放心」：Claude Code 作者 Boris Cherny 公开把 95% 的开发搬到云端 Project，亚马逊云科技开源 Agent Tokenomics 框架给多智能体设硬预算；Orca 发布 v1.4.322 支持跨窗口拖拽与重开已关闭聊天，Pydantic 的 Monty 把 AI 生成代码的沙箱启动压到 1 毫秒以内。</div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://www.qbitai.com/2026/12/519147.html" target="_blank" rel="noopener">Claude Code 作者 Boris Cherny 公开新工作流：95% 任务在 Claude 桌面应用 Code 标签的云端 Project 中完成，不再本地多开终端</a></h2>
+    <p>Boris Cherny 在 X 上发长帖，称他已基本不打开本地 CLI 终端。他在 Claude 桌面应用的 Code 标签里建 Project，约 95% 的工作都这样完成，每次只同时推进几个 Project，并直接交付宏大的系统级任务。接单后 Claude 自行编排 Subagents 拆解，只在真正需要人类拍板时才向上求助，其余约 5% 的零散任务在 Slack 里用 Tag 唤醒。他认为本地同一代码库开多份检出、在多个标签间切换解阻塞，会让人沦为上下文切换的协调者。</p>
+    <div class="note">据量子位转述 Boris Cherny 的 X 长文：以 Project 为单位推进任务，Claude 编排 Subagents，需要人类决策时才上报；其余约 5% 的任务通过 Slack Tag 触发。文中的 95% 为本人自述数据。</div>
+  </div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://www.infoq.cn/article/gVI3R84XyoOflhtsJRkb?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">亚马逊云科技开源 Agent Tokenomics Framework：用 EventBridge + DynamoDB 记录每轮 Token 成本，给 AgentCore 上的多智能体设硬预算</a></h2>
+    <p>该框架是一个参考实现，针对多智能体应用循环执行、反复调用工具和上下文膨胀导致的成本失控；账单数据可能延迟数小时，告警触发前费用可能已经花出去。示例应用是基于 Strands Agents SDK 的电商客服，用 Claude Sonnet 5.5 做编排智能体、Claude Haiku 5.5 做专用智能体；每轮结束向 Amazon EventBridge 发布含 Token 数、模型 ID 和美元成本的用量事件，由 Lambda 写入 DynamoDB。控制平面按智能体、用户、时间窗口展示开支，只读 Advisor 智能体回答成本问题。框架提供五种可用开关切换的优化模式：提示词缓存、滑动窗口与摘要式上下文管理、LLM 评判器路由简单提示词到低成本模型、系统提示词优化，以及 AgentCore Memory 基线。</p>
+    <div class="note">框架将应用平面与控制平面分离：应用平面发布含 Token 数、模型 ID、美元成本的用量事件，控制平面读取 DynamoDB 指标表展示开支；五种优化模式可通过功能开关切换，无须重新部署。</div>
+  </div>
+  <div class="board-label"><span>🤖 AI 板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧭</span><span class="sec-title">🧭 Agent 工具链</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/stablyai/orca/releases/tag/v1.4.322" target="_blank" rel="noopener">Orca v1.4.322：跨窗口拖拽 bot/工作区/标签，⌘⇧T 重开已关闭聊天，支持与 Muse Code 对话</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>v1.4.322 允许把 bot、工作区、项目或标签拖进兼容的另一个 Orca 窗口，也可把文件拖出到其他应用。⌘⇧T（Windows/Linux 为 Ctrl+Shift+T）可恢复刚关闭的聊天，连同 pin 与标签颜色。聊天与 bot 现在可选 Muse Code，在 Orca 里查看其回复、工具调用和用量；设置中可开启提示建议，并选择发送快捷键为 Enter、Shift+Enter 或 ⌘/Ctrl+Enter。GitHub PR 旁新增 Approve 与 Review 入口，可直接评论或请求修改。同批 v1.4.320 还加入账号自动切换后继续被限额打断聊天（Beta）的能力。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">多 agent 工作台新增跨窗口拖拽、重开聊天、接入 Muse Code 与 PR 评审入口。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">多窗口、多 agent 并行时，误关聊天和在窗口间搬运工作的成本。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">已在用 Orca 的值得升级；Muse Code 支持是否对你有用取决于是否使用该 agent。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/stablyai/orca/releases/tag/v1.4.322" target="_blank" rel="noopener">Orca Releases</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358" target="_blank" rel="noopener">Claude Code v2.1.358：Windows 下 auto mode 可检查 Git Bash 中目标未明写的 rm（如 cd out &amp;&amp; rm -rf *）</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>此前该类命令在 Windows 的 Git Bash 里 auto mode 会询问或拒绝，现在会直接解析并检查 rm 的真实目标。同期 v2.1.355 至 v2.1.357 的发布说明只写了「Bug fixes and reliability improvements」。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">让 auto mode 的删除命令检查覆盖通配符等目标未明写的场景。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">危险删除命令的目标被 cd 与通配符隐藏时，权限判断不准。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">仅 Windows 用户相关，变更很小，了解即可。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/anthropics/claude-code/releases/tag/v2.1.358" target="_blank" rel="noopener">Claude Code Releases</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🏖️</span><span class="sec-title">🏖️ 沙箱与运行时</span></div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/pydantic/monty" target="_blank" rel="noopener">pydantic/monty：Rust 写的 Python 沙箱，池中启动小于 1ms，对比沙箱服务约 1500ms；文件系统、环境变量、网络在沙箱内不存在</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Monty 为 LLM 生成的代码提供进程内沙箱，MIT 协议，可通过 Python、JS/TS、Rust 安装。官方称从运行中的池里新建沙箱不到 1ms（托管版 Agent Sandboxes 经网络约 20ms），而典型沙箱服务约 1500ms。沙箱内没有文件系统、环境变量和网络，只能通过传入的函数与挂载访问宿主，实现隔离是靠语言层面「默认什么都没有」而非容器。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">以 Rust 实现的受限 Python 解释器，通过显式传入的函数和挂载与宿主交互，提供亚毫秒级启动。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">容器或 microVM 沙箱启动与成本太重，不适合每次工具调用都新建沙箱。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得评估：对 agent 写的小段 Python 计算/数据处理很合适；但它是受限 Python 子集而非完整环境，不能替代需要跑任意依赖和系统调用的场景（那仍需 gVisor/microVM）。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/pydantic/monty" target="_blank" rel="noopener">GitHub Trending</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">04</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/anthropics/sandbox-runtime" target="_blank" rel="noopener">anthropics/sandbox-runtime（srt）：用 sandbox-exec / bubblewrap 加代理网络过滤，在 OS 层限制任意进程的文件与网络，无需容器</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>srt 是为 Claude Code 开发并开源的轻量沙箱预览版，npm 全局安装，macOS 使用 sandbox-exec、Linux 使用 bubblewrap，网络则经代理按允许列表放行。示例里 curl anthropic.com 通过、curl example.com 被允许列表拦截，读取 ~/.ssh/id_rsa 返回 Operation not permitted。可用于约束 agent、本地 MCP server、bash 命令等任意进程。项目当前仍为 Beta 研究预览，API 与配置格式可能变化。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">在不用容器的前提下，用原生 OS 隔离原语对进程做文件与网络访问限制。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">本机跑 agent 或 MCP server 时，既要限制其读 SSH 密钥等敏感文件，又不想引入容器开销。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得试用，尤其是在个人开发机上给 agent 加一层防护；限制是 Beta，且 OS 级沙箱的强度不及 gVisor/microVM 这类内核或虚拟化边界。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/anthropics/sandbox-runtime" target="_blank" rel="noopener">GitHub Trending</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🛠️</span><span class="sec-title">🛠️ AI 工程落地</span></div>
+    <div class="item">
+      <div class="num">05</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/TD1Ja5hxkUspAEWrRLIX?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">头部公募基金投研培训：2 天 4 个模块，用 Agent Skill 让研究员日报每句话都连着证据</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>管理规模过万亿的公募基金与极客时间企业版合作，让非技术背景的投研团队熟悉 Claude Code 等工具。训练按真实工作流展开：先写任务卡，再抽取证据，最后生成日报，形成「AI 抽证据、人下判断」的协作方式。要解决的核心矛盾是通用大模型会编数字、合规边界模糊、口径混用，而日报每一句都连着客户资金和基金经理判断。培训设计遵循战略导向、分层培养、实战驱动、内容前瞻四条原则，不同岗位分开交付。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">用「任务卡 → 证据抽取 → 日报生成」的 Agent Skill 流程，让产出的每个结论都能回溯到证据。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">金融场景最怕错数字、错口径、错出处，通用模型直接写日报风险高。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得金融行业同行参考其流程设计；文章偏培训案例，缺少量化的效率指标。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.infoq.cn/article/TD1Ja5hxkUspAEWrRLIX?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">06</div>
+      <div class="item-body">
+        <h3><a href="https://www.qbitai.com/2026/12/519077.html" target="_blank" rel="noopener">上汽大众与浪潮信息在内网部署 ADAS 测试用例生成 Agent：原本团队一个多月的用例编写缩短到几天</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>高阶智驾项目的几千条需求拆下来是上万条测试用例，人工平均一小时只能写五六条，团队要连续写 4 到 6 周，而整个测试周期只有 4 到 6 个月。例如需求里的「大雨不退出」需要翻气象国标，抠出毫米级降水量定义再写入用例表。现在企业内网的 Agent 系统自动生成用例，再由工程师审核，几天可完成，工程师把时间还给实车测试。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">在内网部署测试用例生成 Agent，把需求拆解、跨领域查证和用例成稿交给 Agent，人负责审核。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">大量重复文档工作挤占了实车验证时间。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">工程化落地的好例子（有周期对比），但文章为厂商合作稿，准确率与审核比例未披露。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.qbitai.com/2026/12/519077.html" target="_blank" rel="noopener">量子位</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="flash">
+    <div class="flash-title">⚡ 快讯速览</div>
+    <ul>
+      <li><a href="https://github.com/pingdotgg/t3code" target="_blank" rel="noopener">pingdotgg/t3code：从任意电脑或手机控制 Claude Code、Codex 等 agent 的开源项目</a></li>
+      <li><a href="https://simonwillison.net/2026/Dec/23/datasette-edit/" target="_blank" rel="noopener">Simon Willison 的 Datasette 圣诞日历 Day 23：Datasette Edit</a></li>
+      <li><a href="https://www.qbitai.com/2026/12/519214.html" target="_blank" rel="noopener">量子位：谷歌亲自复盘 Gemini 上桌之路</a></li>
+      <li><a href="https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/" target="_blank" rel="noopener">CNCF：How to build your own DBaaS</a></li>
+    </ul>
+  </div>
+  <footer class="footer">
+    <div class="logo">AI &amp; 基础设施早报</div>
+    <p>由 Hermes 自动汇编 · 每日 08:30 更新</p>
+  </footer>
+</div>
+<script>
+function toggleExpand(el){ el.classList.toggle('open'); }
+</script>
+</body>
+</html>
