@@ -1,51 +1,51 @@
 {
  "brand": "AI & 基础设施早报",
- "date_label": "2026 年 12 月 23 日 · 星期三",
- "issue": 88,
- "lead": "今天的主线是「怎么让 agent 做的事可验证、可隔离」：Uber 用双盲 A/B 加调用链审计验证 agent 技能是否真有效，Kyverno 把维护者用的 AI agent 关进 OpenShell 沙箱；Orca 发布 v1.4.321，Google DeepMind 披露内置的 agent 安全监督机制，Kubernetes v1.38 新增 Pod 级 PID 上限，正好给 agent 沙箱补上一道 fork 炸弹防线。",
+ "date_label": "2026 年 12 月 24 日 · 星期四",
+ "issue": 89,
+ "lead": "今天的主线是「agent 怎么跑得更放心」：Claude Code 作者 Boris Cherny 公开把 95% 的开发搬到云端 Project，亚马逊云科技开源 Agent Tokenomics 框架给多智能体设硬预算；Orca 发布 v1.4.322 支持跨窗口拖拽与重开已关闭聊天，Pydantic 的 Monty 把 AI 生成代码的沙箱启动压到 1 毫秒以内。",
  "hint": "👆 点击任意条目摘要区域，展开「值不值得深入」的判断",
  "highlights": [
   {
-   "title": "Uber 验证智能体技能：双盲对比下「查询数据仓库」技能胜率 87%，不用技能时工具报错多 6 倍",
-   "url": "https://www.infoq.cn/article/iJjwo0ADasjXiAthrzyi?utm_source=rss&utm_medium=article",
-   "source": "InfoQ 中文",
-   "summary": "Uber 在隔离环境里让同一组提示词分别带技能和不带技能运行，由不知情的评审选出更优输出；「查询数据仓库」技能的回答胜率为 87%。不带技能时工具调用多 13%、工具报错是带技能的 6 倍、耗时增加 31%。因为模型会迭代，团队还会逐段删除技能指令再测，确认每一段是否仍在起作用。除质量对比外，Uber 还单独审计调用链：看智能体调用了哪个版本的技能、顺序是否合规，以及是智能体主动选用还是用户指定。",
+   "title": "Claude Code 作者 Boris Cherny 公开新工作流：95% 任务在 Claude 桌面应用 Code 标签的云端 Project 中完成，不再本地多开终端",
+   "url": "https://www.qbitai.com/2026/12/519147.html",
+   "source": "量子位",
+   "summary": "Boris Cherny 在 X 上发长帖，称他已基本不打开本地 CLI 终端。他在 Claude 桌面应用的 Code 标签里建 Project，约 95% 的工作都这样完成，每次只同时推进几个 Project，并直接交付宏大的系统级任务。接单后 Claude 自行编排 Subagents 拆解，只在真正需要人类拍板时才向上求助，其余约 5% 的零散任务在 Slack 里用 Tag 唤醒。他认为本地同一代码库开多份检出、在多个标签间切换解阻塞，会让人沦为上下文切换的协调者。",
    "detail": [
     {
      "key": "能做什么",
-     "value": "把「技能是否有效」当成可实验的问题：隔离环境 A/B（带技能 vs 不带）+ 盲评，再用指令消融和调用链审计验证流程是否被真正遵循；技能经 CI 准入与分层发布，核心技能平台强管控、领域技能由团队自治。"
+     "value": "把开发入口从本地多终端 + git worktree 迁到云端 Project：一次给大任务，由 Subagents 自行编排，仅在卡点向人冒泡。"
     },
     {
      "key": "解决什么痛点",
-     "value": "团队写了很多 skill 却没有证据证明它们让 agent 更好：只看输出可能是模型自己做对的，也无法确认 agent 是否按流程走。"
+     "value": "本地并行开多个会话时，人要不停切换并给模型解阻塞，吞吐受限于人的注意力。"
     },
     {
      "key": "值不值得",
-     "value": "值得深入。做法本身不依赖 Uber 的内部平台，A/B + 消融 + 调用链审计可以直接套到自己的 skill 库上；使用记录不含提示词或文件内容，隐私面也干净。限制：需要一套可重复的隔离评测环境和足够的测试提示词，成本主要在评测集建设。"
+     "value": "值得对照自己的并行 agent 流程：结论来自本人自述，且依赖 Claude 桌面应用与云端能力；对于必须在内网或私有环境跑的代码仓库，迁移门槛要单独评估。"
     }
    ],
-   "note": "评测在隔离环境运行，不在开发者笔记本上，以暴露本地路径、缓存文档、系统工具带来的隐性依赖；技能开发者能看到成本、延迟、错误等指标，使用记录不含提示词和文件内容。"
+   "note": "据量子位转述 Boris Cherny 的 X 长文：以 Project 为单位推进任务，Claude 编排 Subagents，需要人类决策时才上报；其余约 5% 的任务通过 Slack Tag 触发。文中的 95% 为本人自述数据。"
   },
   {
-   "title": "Kyverno 用「自动化优先、AI 其次」应对维护者疲劳：333 个开放 PR 里 133 个被标为可评审，AI agent 关进 OpenShell 沙箱",
-   "url": "https://www.cncf.io/blog/2026/12/23/fighting-maintainer-fatigue-in-kyverno-automation-first-ai-second-and-an-openshell-sandbox-around-it-all/",
-   "source": "CNCF Blog",
-   "summary": "Kyverno 有 333 个开放 PR 和 534 个开放 issue，维护者要反复判断「PR 是否就绪、是否重复、合并顺序」。他们分三层处理：第 0 层是 CodeRabbit、Copilot 评审加 AGENTS.md；第 1 层是不用模型、不带密钥的 GitHub Actions，给 PR 自动打 ready-for-review、needs-author-action、merge-conflicts、stale 等标签，同样的提示评论已发过 815 次；第 2 层是 Kyverno Assistant，先确定性地算出项目完整上下文再交给模型，并整体运行在 CNCF 项目 OpenShell 沙箱里。issue 侧 519/534 已归入五个评审队列，新 issue 由 12 月 1 日上线的 GitHub Agentic Workflow 分流。",
+   "title": "亚马逊云科技开源 Agent Tokenomics Framework：用 EventBridge + DynamoDB 记录每轮 Token 成本，给 AgentCore 上的多智能体设硬预算",
+   "url": "https://www.infoq.cn/article/gVI3R84XyoOflhtsJRkb?utm_source=rss&utm_medium=article",
+   "source": "InfoQ 中文",
+   "summary": "该框架是一个参考实现，针对多智能体应用循环执行、反复调用工具和上下文膨胀导致的成本失控；账单数据可能延迟数小时，告警触发前费用可能已经花出去。示例应用是基于 Strands Agents SDK 的电商客服，用 Claude Sonnet 5.5 做编排智能体、Claude Haiku 5.5 做专用智能体；每轮结束向 Amazon EventBridge 发布含 Token 数、模型 ID 和美元成本的用量事件，由 Lambda 写入 DynamoDB。控制平面按智能体、用户、时间窗口展示开支，只读 Advisor 智能体回答成本问题。框架提供五种可用开关切换的优化模式：提示词缓存、滑动窗口与摘要式上下文管理、LLM 评判器路由简单提示词到低成本模型、系统提示词优化，以及 AgentCore Memory 基线。",
    "detail": [
     {
      "key": "能做什么",
-     "value": "分层治理：规则类工作用无模型的 Actions 解决，只有分流用一个受限 agent；确定性脚本先挖出关联 PR、首个包含修复的版本、重复 issue，再让模型做判断；agent 整体放进 OpenShell 沙箱运行。"
+     "value": "把 agent 的 Token 成本变成实时用量事件流，并提供缓存、上下文管理、模型路由等五种可开关的优化模式与基准对比。"
     },
     {
      "key": "解决什么痛点",
-     "value": "AI 让提 PR 变便宜，维护者的判断成为瓶颈；同时读取公开 issue 的 agent 可能被一条精心构造的评论带偏，直接跑在维护者机器上又贴着 SSH 密钥、云凭证和有合并权限的 GitHub token。"
+     "value": "云账单延迟数小时，失控循环在告警前已烧掉预算。"
     },
     {
      "key": "值不值得",
-     "value": "值得深入。它同时覆盖「AI 落地」和「agent 隔离」两件事，且有具体数字（815 次提示、133/333 可评审、519/534 入队）。限制：文中沙箱部分是机制层面的描述，具体策略与时延开销需要看 kyverno/assistant 与 OpenShell 文档。"
+     "value": "值得借鉴「每轮上报用量事件 + 按 agent/用户/窗口聚合」的结构，思路不绑定 AWS；但示例强绑定 Bedrock AgentCore 与 Strands，需自行迁移。"
     }
    ],
-   "note": "数据来自 CNCF 博客（LFX 导师文章）：Kyverno 为 CNCF 毕业项目；PR 标签与提醒由无模型的可复用 GitHub Actions 完成，issue 分流由 GitHub Agentic Workflow 在 12 月 1 日上线。"
+   "note": "框架将应用平面与控制平面分离：应用平面发布含 Token 数、模型 ID、美元成本的用量事件，控制平面读取 DynamoDB 指标表展示开支；五种优化模式可通过功能开关切换，无须重新部署。"
   }
  ],
  "sections": [
@@ -58,23 +58,44 @@
      "emoji": "🧭",
      "items": [
       {
-       "title": "Orca v1.4.321：可自定义侧栏分区、终端 pane 可跨标签拖拽且保留会话，bot 侧聊天可命令行批量关闭",
-       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.321",
+       "title": "Orca v1.4.322：跨窗口拖拽 bot/工作区/标签，⌘⇧T 重开已关闭聊天，支持与 Muse Code 对话",
+       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.322",
        "source": "Orca Releases",
        "oss": true,
-       "summary": "v1.4.320/321 让左侧栏的 Projects、Bots、Threads 分区可显示、隐藏和调整大小，终端 pane（包括标签里唯一的 pane）可拖到同一工作区的其他终端标签，会话、聊天和草稿一起保留。开启 Auto-switch（Beta）后，切换宿主账号时可就地继续被用量限制中断的聊天和终端，并保留 worker 分配。v1.4.321 新增 `orca bot chats close <chat-id>` 一次最多关闭 100 个侧聊天，历史保留且可用 open 重新打开；侧栏的 worker 行会显示 Claude、Codex、Antigravity 等所运行 agent 的图标。此外还有浏览器标签和 HTML 预览的触控板双指缩放，以及 bot 在 Telegram、Discord、飞书/Lark 群里退出会话的能力。",
+       "summary": "v1.4.322 允许把 bot、工作区、项目或标签拖进兼容的另一个 Orca 窗口，也可把文件拖出到其他应用。⌘⇧T（Windows/Linux 为 Ctrl+Shift+T）可恢复刚关闭的聊天，连同 pin 与标签颜色。聊天与 bot 现在可选 Muse Code，在 Orca 里查看其回复、工具调用和用量；设置中可开启提示建议，并选择发送快捷键为 Enter、Shift+Enter 或 ⌘/Ctrl+Enter。GitHub PR 旁新增 Approve 与 Review 入口，可直接评论或请求修改。同批 v1.4.320 还加入账号自动切换后继续被限额打断聊天（Beta）的能力。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "多 agent 并行工作台的日常体验迭代：界面分区可配置、终端会话可跨标签迁移，账号切换时能接续被限额打断的会话，bot 侧聊天可批量清理。"
+         "value": "多 agent 工作台新增跨窗口拖拽、重开聊天、接入 Muse Code 与 PR 评审入口。"
         },
         {
          "key": "解决什么痛点",
-         "value": "同时开多个 agent 会话后侧栏拥挤、会话被限额打断后要手动重来、聊天列表越积越多。"
+         "value": "多窗口、多 agent 并行时，误关聊天和在窗口间搬运工作的成本。"
         },
         {
          "key": "值不值得",
-         "value": "如果已在用 Orca 并开多个 worker，值得升级：账号自动切换接续是实打实的省事功能，但仍标 Beta；Windows ARM64 本次仍停在 1.4.317。"
+         "value": "已在用 Orca 的值得升级；Muse Code 支持是否对你有用取决于是否使用该 agent。"
+        }
+       ]
+      },
+      {
+       "title": "Claude Code v2.1.358：Windows 下 auto mode 可检查 Git Bash 中目标未明写的 rm（如 cd out && rm -rf *）",
+       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+       "source": "Claude Code Releases",
+       "oss": true,
+       "summary": "此前该类命令在 Windows 的 Git Bash 里 auto mode 会询问或拒绝，现在会直接解析并检查 rm 的真实目标。同期 v2.1.355 至 v2.1.357 的发布说明只写了「Bug fixes and reliability improvements」。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "让 auto mode 的删除命令检查覆盖通配符等目标未明写的场景。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "危险删除命令的目标被 cd 与通配符隐藏时，权限判断不准。"
+        },
+        {
+         "key": "值不值得",
+         "value": "仅 Windows 用户相关，变更很小，了解即可。"
         }
        ]
       }
@@ -86,23 +107,44 @@
      "emoji": "🏖️",
      "items": [
       {
-       "title": "E2B Python SDK 2.68.1：去掉 packaging 与 wcmatch 依赖，升级 connectrpc 0.14.0",
-       "url": "https://github.com/e2b-dev/E2B/releases/tag/%40e2b%2Fpython-sdk%402.68.1",
-       "source": "E2B Releases",
+       "title": "pydantic/monty：Rust 写的 Python 沙箱，池中启动小于 1ms，对比沙箱服务约 1500ms；文件系统、环境变量、网络在沙箱内不存在",
+       "url": "https://github.com/pydantic/monty",
+       "source": "GitHub Trending",
        "oss": true,
-       "summary": "补丁版本去掉了 packaging（envd 版本检查改用内置的小型 Version）和 wcmatch（模板文件 glob 改用 .dockerignore 匹配器）两个依赖，并把 connectrpc 升到 v0.14.0、protobuf-py 升到 v0.7.0 后重新生成 envd Connect 桩代码。行为变化只有一处：复制源命中被忽略目录时，现在仍会带上被 `!` 规则重新包含的路径。同批发布的 code-interpreter-python 2.11.16 与 acp-python 0.1.5 随之更新依赖。",
+       "summary": "Monty 为 LLM 生成的代码提供进程内沙箱，MIT 协议，可通过 Python、JS/TS、Rust 安装。官方称从运行中的池里新建沙箱不到 1ms（托管版 Agent Sandboxes 经网络约 20ms），而典型沙箱服务约 1500ms。沙箱内没有文件系统、环境变量和网络，只能通过传入的函数与挂载访问宿主，实现隔离是靠语言层面「默认什么都没有」而非容器。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "精简 E2B Python SDK 的依赖树，并修正模板构建时 .dockerignore 的取反规则匹配。"
+         "value": "以 Rust 实现的受限 Python 解释器，通过显式传入的函数和挂载与宿主交互，提供亚毫秒级启动。"
         },
         {
          "key": "解决什么痛点",
-         "value": "依赖越少，嵌入自家 agent 平台时冲突越少；模板 glob 与 Docker 的 .dockerignore 语义不一致会让构建结果出乎意料。"
+         "value": "容器或 microVM 沙箱启动与成本太重，不适合每次工具调用都新建沙箱。"
         },
         {
          "key": "值不值得",
-         "value": "仅在用 E2B Python SDK 构建模板、且依赖 `!` 重新包含规则时需要关注；纯补丁，不涉及隔离机制，不值得深入。"
+         "value": "值得评估：对 agent 写的小段 Python 计算/数据处理很合适；但它是受限 Python 子集而非完整环境，不能替代需要跑任意依赖和系统调用的场景（那仍需 gVisor/microVM）。"
+        }
+       ]
+      },
+      {
+       "title": "anthropics/sandbox-runtime（srt）：用 sandbox-exec / bubblewrap 加代理网络过滤，在 OS 层限制任意进程的文件与网络，无需容器",
+       "url": "https://github.com/anthropics/sandbox-runtime",
+       "source": "GitHub Trending",
+       "oss": true,
+       "summary": "srt 是为 Claude Code 开发并开源的轻量沙箱预览版，npm 全局安装，macOS 使用 sandbox-exec、Linux 使用 bubblewrap，网络则经代理按允许列表放行。示例里 curl anthropic.com 通过、curl example.com 被允许列表拦截，读取 ~/.ssh/id_rsa 返回 Operation not permitted。可用于约束 agent、本地 MCP server、bash 命令等任意进程。项目当前仍为 Beta 研究预览，API 与配置格式可能变化。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "在不用容器的前提下，用原生 OS 隔离原语对进程做文件与网络访问限制。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "本机跑 agent 或 MCP server 时，既要限制其读 SSH 密钥等敏感文件，又不想引入容器开销。"
+        },
+        {
+         "key": "值不值得",
+         "value": "值得试用，尤其是在个人开发机上给 agent 加一层防护；限制是 Beta，且 OS 级沙箱的强度不及 gVisor/microVM 这类内核或虚拟化边界。"
         }
        ]
       }
@@ -114,224 +156,42 @@
      "emoji": "🛠️",
      "items": [
       {
-       "title": "Agent 跑通第 1 次只要 40 分钟，跑对第 100 次要过三关：知识时效、权限隔离、失败恢复",
-       "url": "https://www.infoq.cn/article/77M7GGdtXu717JMItGma?utm_source=rss&utm_medium=article",
+       "title": "头部公募基金投研培训：2 天 4 个模块，用 Agent Skill 让研究员日报每句话都连着证据",
+       "url": "https://www.infoq.cn/article/TD1Ja5hxkUspAEWrRLIX?utm_source=rss&utm_medium=article",
        "source": "InfoQ 中文",
-       "summary": "文章以 12 月 18 日 AICon 北京站上业务与技术人员 40 分钟用 Amazon Quick 搭出 Agent 的工作坊为引子，指出 demo 碰不到的三个问题。一是第 100 次时资料是否还是最新，例如 HR 改了休假政策、Agent 仍引用旧手册；二是换人提问时是否只看到该看的数据，例如一线销售不应问出只有经理可见的客户记录；三是流程跑到一半出错能否接着跑，例如 CRM 已写入而邮件超时，重跑会产生重复待办。结论是选题阶段就要同时考虑业务价值与可维护性，业务负责定义规则，技术负责基础设施。",
+       "summary": "管理规模过万亿的公募基金与极客时间企业版合作，让非技术背景的投研团队熟悉 Claude Code 等工具。训练按真实工作流展开：先写任务卡，再抽取证据，最后生成日报，形成「AI 抽证据、人下判断」的协作方式。要解决的核心矛盾是通用大模型会编数字、合规边界模糊、口径混用，而日报每一句都连着客户资金和基金经理判断。培训设计遵循战略导向、分层培养、实战驱动、内容前瞻四条原则，不同岗位分开交付。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "把 agent 规模化落地的失败点归纳为知识更新、数据权限、流程幂等/可恢复三类，并讨论业务与技术的分工。"
+         "value": "用「任务卡 → 证据抽取 → 日报生成」的 Agent Skill 流程，让产出的每个结论都能回溯到证据。"
         },
         {
          "key": "解决什么痛点",
-         "value": "demo 阶段容易成功，上线后才暴露知识过期、越权读取和重跑产生副作用。"
+         "value": "金融场景最怕错数字、错口径、错出处，通用模型直接写日报风险高。"
         },
         {
          "key": "值不值得",
-         "value": "值得作为落地检查清单读：三类问题具体且贴近企业场景。但文章偏经验归纳，没有给出量化指标，且以 Amazon Quick 为背景。"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "🧩 Agent & Skill",
-     "title": "🧩 Agent & Skill",
-     "emoji": "🧩",
-     "items": [
-      {
-       "title": "NVIDIA/NOCA：面向桌面、浏览器与终端工作流的开源 computer-use agent 与 CLI，运行在隔离的目标机器上",
-       "url": "https://github.com/NVIDIA/NOCA",
-       "source": "GitHub Trending",
-       "oss": true,
-       "summary": "NVIDIA Open Computer Agent（NOCA）是一个 computer-use agent 加 CLI，覆盖桌面、浏览器和终端三类工作流，并强调操作发生在隔离的目标机器上，而不是用户本机。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "通过 CLI 驱动 agent 在隔离的目标机器上完成桌面、浏览器、终端操作。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "computer-use agent 直接操作本机的风险高，需要把执行环境与控制端分离。"
-        },
-        {
-         "key": "值不值得",
-         "value": "值得在做 agent 隔离时参考其「控制端与目标机分离」的形态；README 级信息有限，成熟度和指标未知。"
+         "value": "值得金融行业同行参考其流程设计；文章偏培训案例，缺少量化的效率指标。"
         }
        ]
       },
       {
-       "title": "kalil0321/reverse-api-engineer：把任意网站逆向成带类型的 API 客户端，可配合 Claude Code、Codex、Cursor、OpenCode",
-       "url": "https://github.com/kalil0321/reverse-api-engineer",
-       "source": "GitHub Trending",
-       "oss": true,
-       "summary": "项目目标是把任意网站逆向成带类型的 API 客户端，并声明可与 Claude Code、Codex、Cursor 与 OpenCode 配合使用。",
+       "title": "上汽大众与浪潮信息在内网部署 ADAS 测试用例生成 Agent：原本团队一个多月的用例编写缩短到几天",
+       "url": "https://www.qbitai.com/2026/12/519077.html",
+       "source": "量子位",
+       "summary": "高阶智驾项目的几千条需求拆下来是上万条测试用例，人工平均一小时只能写五六条，团队要连续写 4 到 6 周，而整个测试周期只有 4 到 6 个月。例如需求里的「大雨不退出」需要翻气象国标，抠出毫米级降水量定义再写入用例表。现在企业内网的 Agent 系统自动生成用例，再由工程师审核，几天可完成，工程师把时间还给实车测试。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "让编码 agent 分析网站请求并生成带类型的 API 客户端。"
+         "value": "在内网部署测试用例生成 Agent，把需求拆解、跨领域查证和用例成稿交给 Agent，人负责审核。"
         },
         {
          "key": "解决什么痛点",
-         "value": "没有公开 API 的网站集成需要手工抓包和写客户端。"
+         "value": "大量重复文档工作挤占了实车验证时间。"
         },
         {
          "key": "值不值得",
-         "value": "使用前需确认目标站点的服务条款与授权；仅有项目简介，效果和稳定性未验证。"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "🧠 模型与研究",
-     "title": "🧠 模型与研究",
-     "emoji": "🧠",
-     "items": [
-      {
-       "title": "ChatGPT for Financial Services 升级到 GPT-6.3 Astra：金融推理、金融搜索、公司筛选和数据源扩展",
-       "url": "https://openai.com/index/chatgpt-financial-services-updates/",
-       "source": "OpenAI News",
-       "summary": "OpenAI 更新面向金融行业的 ChatGPT，换用 GPT-6.3 Astra，官方列出的改进包括更强的金融推理、更好的金融搜索、公司筛选工具和扩充的金融数据。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "在 ChatGPT 金融版里提供金融推理、搜索、公司筛选和更多数据。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "通用模型在金融研究场景缺少数据源和筛选工具。"
-        },
-        {
-         "key": "值不值得",
-         "value": "官方页未给基准数字；若做金融场景 agent，可对比其数据与筛选能力，暂不必深入。"
-        }
-       ]
-      },
-      {
-       "title": "DeepSWE-Pro：227 个任务、94 个仓库、22 种语言，衡量编码 agent 在相互依赖需求下的长程任务",
-       "url": "https://arxiv.org/abs/2612.37611v1",
-       "source": "arXiv cs.AI",
-       "summary": "DeepSWE-Pro 在 DeepSWE 基础上加入以相互依赖需求为中心的仓库级任务，共 227 个原创任务、94 个仓库、22 种语言。研究关注 agent 的满足率如何随工程要求和任务结构变化，以及哪些需求即使通过多数功能检查也仍未满足。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "提供更难的长程仓库级软件工程基准，并分析未满足的需求类型。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "现有基准常在功能检查通过后就判成功，掩盖了相互依赖需求的失败。"
-        },
-        {
-         "key": "值不值得",
-         "value": "评估选型 coding agent 时可参考其任务设计；具体各模型得分摘要未给出。"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "🛡️ 安全与治理",
-     "title": "🛡️ 安全与治理",
-     "emoji": "🛡️",
-     "items": [
-      {
-       "title": "Google DeepMind 披露内置安全监督 agent：混合规则与 AI 推理，攻击成功率比纯 AI 监控低 4 倍",
-       "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-       "source": "Google DeepMind",
-       "summary": "该安全监督 agent 在自主 agent 行动之前检查多步工作流中的实际动作：常规操作静默放行，检测到的威胁会被自动拦截，发送数据到陌生站点、删除未保存内容等高风险动作会暂停等待批准或直接阻止。官方称对外部开源攻击框架直接攻击时，攻击成功次数比纯 AI 监控少 4 倍，第三方评估里约少 3 倍。它已保护谷歌内部数千万次真实开发者操作，并开始在 Antigravity 的 Auto 模式（先覆盖运行命令和访问链接）与 Gemini 应用的代码执行中向个人用户推出。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "把规则代码与安全工具和选择性 AI 推理结合，在 agent 动作执行前做检查：放行、拦截或要求批准。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "静态规则应付不了开放任务，单独的 AI 监控器自己也可能被注入欺骗。"
-        },
-        {
-         "key": "值不值得",
-         "value": "值得借鉴「规则 + 选择性 AI」的分层思路，尤其是高风险动作转人工批准的设计；数据为厂商自测与第三方评估，且未开源。"
-        }
-       ]
-      },
-      {
-       "title": "OpenAI 更新安全案例（safety cases）做法：用于决定训练运行是否启动或暂停",
-       "url": "https://openai.com/index/openai-safety-cases-update/",
-       "source": "OpenAI News",
-       "summary": "OpenAI 说明他们用安全案例来决定启动或暂停一次训练运行，并解释团队如何评估对齐、隔离（containment）和监控三个方面。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "用结构化的安全论证决定训练是否继续。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "前沿训练运行需要明确的停止依据。"
-        },
-        {
-         "key": "值不值得",
-         "value": "偏治理流程，没有可直接落地的技术细节；了解即可。"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "💡 观点与好文",
-     "title": "💡 观点与好文",
-     "emoji": "💡",
-     "items": [
-      {
-       "title": "Boris Cherny：Claude Code 团队的路线图从 4-6 个月缩到 1 个月，直至放弃长期路线图，近乎 100% 代码由 Claude 写",
-       "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
-       "source": "Simon Willison",
-       "summary": "Boris Cherny 称 Claude Code 2025 年 2 月发布时，Claude 只写了 Anthropic 合并代码的个位数百分比；15 个月后超过 80%，现在接近 100%，他本人已一年多没有手写代码。团队第一份路线图用了 4-6 个月完成，后一份 2-3 个月，再后来 1 个月，如今已放弃长期路线图。这是本人自述，未经第三方核实。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "提供一个 AI 原生团队的自述节奏：代码占比与规划周期的变化。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "判断「AI 到底改变了研发流程多少」缺少一手数据点。"
-        },
-        {
-         "key": "值不值得",
-         "value": "可作观点参考；数据为自述，不宜当作行业基准。"
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "label": "☸️ 基础设施板块",
-   "categories": [
-    {
-     "label": "☸️ K8s 核心技术",
-     "title": "☸️ K8s 核心技术",
-     "emoji": "☸️",
-     "items": [
-      {
-       "title": "Kubernetes v1.38 Alpha：Pod 级 PID 上限 spec.resources.limits.pids，只能收紧、不能超过节点 podPidsLimit",
-       "url": "https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/",
-       "source": "Kubernetes Blog",
-       "summary": "此前只能通过 kubelet 的 podPidsLimit 给节点上所有 Pod 设同一个 PID 上限。v1.38 在开启 PerPodPIDLimit feature gate 后，可在 Pod 上写 spec.resources.limits.pids，kubelet 取 Pod 值与节点值中较小者；例如节点 4096、Pod 512，则 cgroup 的 pids.max 为 512。Pod 请求值高于节点上限时会被截到节点值并产生 PIDLimitCapped 警告事件；pids 只有 limit，不支持 requests。官方以 AI agent 沙箱这类运行不受信代码的 Pod 作为典型受益场景。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "允许单个 Pod 声明自己的 PID 上限，节点 podPidsLimit 仍是管理员设定的天花板。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "一个节点值要么放太松让不可信负载有 fork 炸弹空间，要么收太紧饿死监控、日志、mesh 代理等基础设施 Pod。"
-        },
-        {
-         "key": "值不值得",
-         "value": "对自建 agent 沙箱的集群值得关注：给沙箱 Pod 单独收紧 PID 很实用；但目前是 Alpha，需要手动开 feature gate，不宜上生产。"
+         "value": "工程化落地的好例子（有周期对比），但文章为厂商合作稿，准确率与审核比例未披露。"
         }
        ]
       }
@@ -342,20 +202,20 @@
  ],
  "flash": [
   {
-   "title": "Moonshot 发布 Kimi K3.2 Flash 文档：1M token 上下文、支持工具调用与视觉输入；文档页注明平台尚未开放，需联系销售",
-   "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+   "title": "pingdotgg/t3code：从任意电脑或手机控制 Claude Code、Codex 等 agent 的开源项目",
+   "url": "https://github.com/pingdotgg/t3code"
   },
   {
-   "title": "Boris Cherny 长文《We are entering the software singularity》：把编程分成机器码、高级语言、提示 AI 三个时代，用「摩擦」衡量成本",
-   "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html"
+   "title": "Simon Willison 的 Datasette 圣诞日历 Day 23：Datasette Edit",
+   "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/"
   },
   {
-   "title": "InfoQ：AI 智能体时代的架构即代码，FINOS CALM 的实践启示",
-   "url": "https://www.infoq.cn/article/INArW2rW1RWsE5JAmUQX?utm_source=rss&utm_medium=article"
+   "title": "量子位：谷歌亲自复盘 Gemini 上桌之路",
+   "url": "https://www.qbitai.com/2026/12/519214.html"
   },
   {
-   "title": "CNCF：Remediating CVEs across the stack，多层 Kubernetes 环境连续出现 CVE 时的识别、测试与补丁落地",
-   "url": "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack/"
+   "title": "CNCF：How to build your own DBaaS",
+   "url": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/"
   }
  ],
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"

@@ -1,56 +1,59 @@
 ======================================================================
-处理报告  (原始 243 条)
+处理报告  (原始 226 条)
 ======================================================================
 
-① 过滤: 保留 194 条, 过滤掉 49 条
+① 过滤: 保留 186 条, 过滤掉 40 条
    过滤掉的样例(非AI相关):
-     ✗ [GitHub Trending] pydantic/pydantic
-     ✗ [GitHub Trending] apache/kafka
-     ✗ [GitHub Trending] solidjs/solid
-     ✗ [GitHub Trending] sveltejs/svelte
-     ✗ [GitHub Trending] golang/go
-     ✗ [GitHub Trending] dmlc/xgboost
-     ✗ [GitHub Trending] electron/electron
-     ✗ [GitHub Trending] eslint/eslint
+     ✗ [GitHub Trending] hacksider/Deep-Live-Cam
+     ✗ [GitHub Trending] x119/OpenIHU
+     ✗ [GitHub 升星repo] houlong-xiong/Harmonic-Reasoning
+     ✗ [GitHub 升星repo] imetn/homelab-os
+     ✗ [GitHub 升星repo] graphviceroymodify/Lossless-Scaling-Desktop
+     ✗ [GitHub 升星repo] owencherry/ASPNET-CVE-2026-142748-Hardening
+     ✗ [GitHub 升星repo] owencherry/CVE-2026-142748-Defender
+     ✗ [GitHub 升星repo] zidhuship/silvex
 
-② 去重: 194 → 162 条 (同批合并 2, 跨天历史去重 30)
+② 去重: 186 → 143 条 (同批合并 6, 跨天历史去重 37)
    跨天去重(此前已发过，跳过):
+     ⏭️  [GitHub Trending] NVIDIA/NOCA
+     ⏭️  [GitHub Trending] stablyai/orca
+     ⏭️  [GitHub Trending] kalil0321/reverse-api-engineer
+     ⏭️  [Hacker News] OpenAI Codex now refuses to compose original m
+     ⏭️  [Orca] v1.4.322
+     ⏭️  [Orca] Orca Mobile Android android-v0.0.83
      ⏭️  [Orca] v1.4.321
      ⏭️  [Orca] v1.4.320
-     ⏭️  [Orca] Orca Mobile iOS symbols mobile-ios-symbols-v0.
-     ⏭️  [Orca] v1.4.319
-     ⏭️  [Orca] Orca Mobile Android android-v0.0.82
-     ⏭️  [Orca] v1.4.318
-     ⏭️  [Orca] v1.4.317
-     ⏭️  [Orca] Orca Mobile iOS symbols mobile-ios-symbols-v0.
    跨源合并的事件:
-     ⇉ VoxWM: A Self-Evolving Voxel World Model  ← ['HuggingFace Papers', 'arXiv cs.AI']
-     ⇉ Nested-MoE: Learning a Model Family Acro  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Asynchronous RL Done Right: Balance the   ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Polyphase Looped Language Models  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Session Master Kit: Running a Long-Lived  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ WebsiteBench: Can AI Agents Rebuild Webs  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ The Geometry of Action-Induced Change in  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Agent-Venus: Advancing the Capability-Sa  ← ['HuggingFace Papers', 'arXiv cs.AI']
 
 ③ 分类分布:
    【AI 板块】
-     - 模型与研究: 109 条 (含🔧开源 2)
-     - 安全与治理: 4 条 (含🔧开源 1)
+     - 模型与研究: 96 条 (含🔧开源 3)
      - Agent & Skill: 13 条 (含🔧开源 5)
-     - AI 工程落地: 12 条 (含🔧开源 6)
-     - Agent 工具链: 4 条 (含🔧开源 2)
-     - 产品与商业: 4 条
-     - 观点与好文: 1 条
-     - 沙箱与运行时: 4 条
+     - 安全与治理: 6 条 (含🔧开源 1)
+     - Agent 工具链: 4 条 (含🔧开源 3)
+     - AI 工程落地: 11 条 (含🔧开源 5)
+     - 沙箱与运行时: 3 条 (含🔧开源 2)
+     - 产品与商业: 3 条
    【基础设施】
-     - K8s × AI: 3 条 (含🔧开源 1)
-     - K8s 核心: 6 条
+     - K8s × AI: 1 条 (含🔧开源 1)
+     - K8s 核心: 4 条
      - 社区与项目: 2 条
 
 ④ 🔥今日重点 (阈值≥13, 最多2条): 选中 2 条
+     🔥 [21分] Session Master Kit: Running a Long-Lived Autonomous Loo
+        源:HuggingFace Papers 类:模型与研究 跨源:['HuggingFace Papers', 'arXiv cs.AI']
      🔥 [19分] The new ChatGPT for Financial Services gets smarter wit
         源:OpenAI News 类:模型与研究 跨源:[]
-     🔥 [19分] Disrupting the use of Claude in a deceptive recruitment
-        源:Anthropic News 类:模型与研究 跨源:[]
 
    打分Top5(参考):
+      21分 [HuggingFace Papers] Session Master Kit: Running a Long-Lived Auto
       19分 [OpenAI News ] The new ChatGPT for Financial Services gets s
       19分 [Anthropic News] Disrupting the use of Claude in a deceptive r
       19分 [Anthropic News] Anthropic launches roadshow for proposed init
-      17分 [Simon Willison] Claude 5.6 Sonnet and Opus, provided Anthropi
-      16分 [Anthropic News] Expanding our partnership with GSA to bring C
+      17分 [HuggingFace Papers] WebsiteBench: Can AI Agents Rebuild Websites 
