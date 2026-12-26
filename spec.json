@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月24日 · 星期四 · 第089期",
+  "subtitle": "2026年12月25日 · 星期五 · 第090期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **Claude Code 作者 Boris Cherny 公开新工作流：95% 任务在 Claude 桌面应用 Code 标签的云端 Project 中完成，不再本地多开终端**\nBoris Cherny 在 X 上发长帖，称他已基本不打开本地 CLI 终端。他在 Claude 桌面应用的 Code 标签里建 Project，约 95% 的工作都这样完成，每次只同时推进几个 Project，并直接交付宏大的系统级任务。\n\n2. **亚马逊云科技开源 Agent Tokenomics Framework：用 EventBridge + DynamoDB 记录每轮 Token 成本，给 AgentCore 上的多智能体设硬预算**\n该框架是一个参考实现，针对多智能体应用循环执行、反复调用工具和上下文膨胀导致的成本失控；账单数据可能延迟数小时，告警触发前费用可能已经花出去。示例应用是基于 Strands Agents SDK 的电商客服，用 Claude Sonnet 5.5 做编排智能体、Claude Haiku 5.5 做专用智能体；每轮结束向 Amazon EventBridge 发布含 Token 数、模型 ID 和美元成本的用量事件，由 Lambda 写入 DynamoDB。"
+   "content": "**🔥 今日重点**\n\n1. **一个销冠 Agent 项目：FDE 如何把工业地产销冠的经验做成新人可调用的 AI 销售教练**\n工业地产新人销售开第一单往往要熬一年到一年半，3～6 个月内大量流失。分享者王爽爽复盘团队为一家工业地产公司交付的 AI 销售教练：最初的通用建议是「尽快再次联系客户、强调园区优势」，听不出毛病却等于没说，因为没弄清客户犹豫的原因是预算、选址还是内部审批。\n\n2. **腾讯云联合 MiniMax 完成 20 余项沙箱优化：Agent Runtime 把 6.4 万沙箱并发就绪、环境镜像 M×N 降为 M+N**\n据腾讯云介绍，随着 MiniMax 从 M2.5 迭代到 M4，其在腾讯云上单日创建的沙箱峰值已超千万个。强化学习中 GPU 负责推理与参数更新，沙箱里的代码执行与环境交互消耗 CPU，沙箱准备太慢会让昂贵的 GPU 空等。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧭 **Agent 工具链**：Orca v1.4.322 跨窗口拖拽与重开聊天；Claude Code v2.1.358\n🏖️ **沙箱与运行时**：Pydantic Monty 亚毫秒沙箱；Anthropic sandbox-runtime\n🛠️ **AI 工程落地**：公募基金 Agent Skill 日报；上汽大众测试用例 Agent"
+   "content": "**📌 今日看点**\n\n🧭 **Agent 工具链**：Orca v1.4.323 固定 bot、需要你徽标、Claude 子智能体追踪\n🛠️ **AI 工程落地**：Snowflake Cortex 评估优化降本；+AI 七步法场景挖掘\n💡 **观点与好文**：FDE 应用现状：缺的是把 Demo 送进生产的人"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 3 个板块 6 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 3 个板块 4 条精选 + 4 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-24.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-25.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
