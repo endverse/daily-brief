@@ -1,51 +1,51 @@
 {
  "brand": "AI & 基础设施早报",
- "date_label": "2026 年 12 月 24 日 · 星期四",
- "issue": 89,
- "lead": "今天的主线是「agent 怎么跑得更放心」：Claude Code 作者 Boris Cherny 公开把 95% 的开发搬到云端 Project，亚马逊云科技开源 Agent Tokenomics 框架给多智能体设硬预算；Orca 发布 v1.4.322 支持跨窗口拖拽与重开已关闭聊天，Pydantic 的 Monty 把 AI 生成代码的沙箱启动压到 1 毫秒以内。",
+ "date_label": "2026 年 12 月 25 日 · 星期五",
+ "issue": 90,
+ "lead": "今天的主线是「AI 怎么真正落进业务与训练流水线」：一个工业地产 AI 销售教练项目把销冠经验写成 Skill 硬规则，腾讯云与 MiniMax 披露大模型强化学习的沙箱底座如何做到数万沙箱同时就绪；Orca 发布 v1.4.323，支持固定 bot、「需要你」徽标与 Claude 子智能体追踪。",
  "hint": "👆 点击任意条目摘要区域，展开「值不值得深入」的判断",
  "highlights": [
   {
-   "title": "Claude Code 作者 Boris Cherny 公开新工作流：95% 任务在 Claude 桌面应用 Code 标签的云端 Project 中完成，不再本地多开终端",
-   "url": "https://www.qbitai.com/2026/12/519147.html",
-   "source": "量子位",
-   "summary": "Boris Cherny 在 X 上发长帖，称他已基本不打开本地 CLI 终端。他在 Claude 桌面应用的 Code 标签里建 Project，约 95% 的工作都这样完成，每次只同时推进几个 Project，并直接交付宏大的系统级任务。接单后 Claude 自行编排 Subagents 拆解，只在真正需要人类拍板时才向上求助，其余约 5% 的零散任务在 Slack 里用 Tag 唤醒。他认为本地同一代码库开多份检出、在多个标签间切换解阻塞，会让人沦为上下文切换的协调者。",
+   "title": "一个销冠 Agent 项目：FDE 如何把工业地产销冠的经验做成新人可调用的 AI 销售教练",
+   "url": "https://www.infoq.cn/article/1tObez0eIqwVvO0rCCQq?utm_source=rss&utm_medium=article",
+   "source": "InfoQ 中文",
+   "summary": "工业地产新人销售开第一单往往要熬一年到一年半，3～6 个月内大量流失。分享者王爽爽复盘团队为一家工业地产公司交付的 AI 销售教练：最初的通用建议是「尽快再次联系客户、强调园区优势」，听不出毛病却等于没说，因为没弄清客户犹豫的原因是预算、选址还是内部审批。团队后来把销冠的判断方式拆出来，并把业务规则写进 Skill 的硬约束，例如不能一上来就报公司名、不能过早报价、不能过度承诺优惠。她把 FDE 的工作概括为七个动作：选对目标、重设流程、理清数据、明确解法、搭工作栈、校准 AI、业务飞轮。",
    "detail": [
     {
      "key": "能做什么",
-     "value": "把开发入口从本地多终端 + git worktree 迁到云端 Project：一次给大任务，由 Subagents 自行编排，仅在卡点向人冒泡。"
+     "value": "把岗位专家的隐性经验萃取为 Skill 与规则，交付成新人随时可调用的教练智能体。"
     },
     {
      "key": "解决什么痛点",
-     "value": "本地并行开多个会话时，人要不停切换并给模型解阻塞，吞吐受限于人的注意力。"
+     "value": "通用模型给出的建议正确但空泛，业务坑点不是模型自己能学会的，必须前置写成规则。"
     },
     {
      "key": "值不值得",
-     "value": "值得对照自己的并行 agent 流程：结论来自本人自述，且依赖 Claude 桌面应用与云端能力；对于必须在内网或私有环境跑的代码仓库，迁移门槛要单独评估。"
+     "value": "值得参考其「先找错在哪、再把规则写进 Skill」的做法；文章由课程方整理，含推广内容，缺少量化的业绩指标。"
     }
    ],
-   "note": "据量子位转述 Boris Cherny 的 X 长文：以 Project 为单位推进任务，Claude 编排 Subagents，需要人类决策时才上报；其余约 5% 的任务通过 Slack Tag 触发。文中的 95% 为本人自述数据。"
+   "note": "文中强调：业务硬约束要写进 Skill，而不是指望模型自行学会；七个动作构成闭环，飞轮转起来后又回到选目标。"
   },
   {
-   "title": "亚马逊云科技开源 Agent Tokenomics Framework：用 EventBridge + DynamoDB 记录每轮 Token 成本，给 AgentCore 上的多智能体设硬预算",
-   "url": "https://www.infoq.cn/article/gVI3R84XyoOflhtsJRkb?utm_source=rss&utm_medium=article",
+   "title": "腾讯云联合 MiniMax 完成 20 余项沙箱优化：Agent Runtime 把 6.4 万沙箱并发就绪、环境镜像 M×N 降为 M+N",
+   "url": "https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898?utm_source=rss&utm_medium=article",
    "source": "InfoQ 中文",
-   "summary": "该框架是一个参考实现，针对多智能体应用循环执行、反复调用工具和上下文膨胀导致的成本失控；账单数据可能延迟数小时，告警触发前费用可能已经花出去。示例应用是基于 Strands Agents SDK 的电商客服，用 Claude Sonnet 5.5 做编排智能体、Claude Haiku 5.5 做专用智能体；每轮结束向 Amazon EventBridge 发布含 Token 数、模型 ID 和美元成本的用量事件，由 Lambda 写入 DynamoDB。控制平面按智能体、用户、时间窗口展示开支，只读 Advisor 智能体回答成本问题。框架提供五种可用开关切换的优化模式：提示词缓存、滑动窗口与摘要式上下文管理、LLM 评判器路由简单提示词到低成本模型、系统提示词优化，以及 AgentCore Memory 基线。",
+   "summary": "据腾讯云介绍，随着 MiniMax 从 M2.5 迭代到 M4，其在腾讯云上单日创建的沙箱峰值已超千万个。强化学习中 GPU 负责推理与参数更新，沙箱里的代码执行与环境交互消耗 CPU，沙箱准备太慢会让昂贵的 GPU 空等。腾讯云举例：一轮实验 2000 个任务、每个并行 32 种解法，需要同时备好 6.4 万个沙箱，少数迟迟未就绪就会拖慢整轮。为此对 Agent Runtime 做了并行无锁调度、轻量化网络和弹性块存储改造，还支持把运行中的沙箱状态复制成多份，让模型从同一状态探索不同路径、无需重复执行前 79 步；并把任务环境与 Harness 镜像拆开，需要维护的镜像由 M×N 份降为 M+N 份。目前已支持 10 多家模型厂商做后训练。",
    "detail": [
     {
      "key": "能做什么",
-     "value": "把 agent 的 Token 成本变成实时用量事件流，并提供缓存、上下文管理、模型路由等五种可开关的优化模式与基准对比。"
+     "value": "面向 RL 后训练的沙箱底座：大规模并发就绪、沙箱状态克隆、任务环境与 Harness 镜像解耦。"
     },
     {
      "key": "解决什么痛点",
-     "value": "云账单延迟数小时，失控循环在告警前已烧掉预算。"
+     "value": "沙箱就绪慢会拖住 GPU，且环境与 Harness 组合使镜像数量成倍增长。"
     },
     {
      "key": "值不值得",
-     "value": "值得借鉴「每轮上报用量事件 + 按 agent/用户/窗口聚合」的结构，思路不绑定 AWS；但示例强绑定 Bedrock AgentCore 与 Strands，需自行迁移。"
+     "value": "值得看其问题拆解（批量就绪比单个启动更关键、状态克隆省重复步骤）；文章为厂商披露，除 79 步等示例外缺少公开基准。"
     }
    ],
-   "note": "框架将应用平面与控制平面分离：应用平面发布含 Token 数、模型 ID、美元成本的用量事件，控制平面读取 DynamoDB 指标表展示开支；五种优化模式可通过功能开关切换，无须重新部署。"
+   "note": "这是 RL 后训练视角的沙箱需求：衡量标准从单个沙箱启动速度转向数万沙箱能否同时就绪。"
   }
  ],
  "sections": [
@@ -58,93 +58,23 @@
      "emoji": "🧭",
      "items": [
       {
-       "title": "Orca v1.4.322：跨窗口拖拽 bot/工作区/标签，⌘⇧T 重开已关闭聊天，支持与 Muse Code 对话",
-       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.322",
+       "title": "Orca v1.4.323：可固定 bot 与群聊，「需要你」橙色徽标，Claude Chat 可下钻子智能体",
+       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.323",
        "source": "Orca Releases",
        "oss": true,
-       "summary": "v1.4.322 允许把 bot、工作区、项目或标签拖进兼容的另一个 Orca 窗口，也可把文件拖出到其他应用。⌘⇧T（Windows/Linux 为 Ctrl+Shift+T）可恢复刚关闭的聊天，连同 pin 与标签颜色。聊天与 bot 现在可选 Muse Code，在 Orca 里查看其回复、工具调用和用量；设置中可开启提示建议，并选择发送快捷键为 Enter、Shift+Enter 或 ⌘/Ctrl+Enter。GitHub PR 旁新增 Approve 与 Review 入口，可直接评论或请求修改。同批 v1.4.320 还加入账号自动切换后继续被限额打断聊天（Beta）的能力。",
+       "summary": "v1.4.323 允许从 bot、群聊或文件夹菜单选择 Pin 并拖拽排序，Bots 页的橙色徽标会统计待处理请求，点文件夹数字即可不展开直接审阅。Claude Chat 里可打开某个子智能体查看其指令、步骤与答案，在 ultramode 下追踪每个子智能体的进度。Codex 聊天中的大截图改为后台加载，滚动更流畅；切换工作区时远程终端不再等待缓慢的 Git 操作。另外，GitHub 大 PR 评审可显示行数并对列表中任意文件评论，粘贴仓库页面 URL 即可克隆；删除工作区前会检查 Git 状态可能漏报的已跟踪文件改动。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "多 agent 工作台新增跨窗口拖拽、重开聊天、接入 Muse Code 与 PR 评审入口。"
+         "value": "多 agent 工作台新增固定、待处理徽标、子智能体下钻与大 PR 评审增强。"
         },
         {
          "key": "解决什么痛点",
-         "value": "多窗口、多 agent 并行时，误关聊天和在窗口间搬运工作的成本。"
+         "value": "bot 与聊天变多后，找不到谁在等人决策、也看不到子智能体做了什么。"
         },
         {
          "key": "值不值得",
-         "value": "已在用 Orca 的值得升级；Muse Code 支持是否对你有用取决于是否使用该 agent。"
-        }
-       ]
-      },
-      {
-       "title": "Claude Code v2.1.358：Windows 下 auto mode 可检查 Git Bash 中目标未明写的 rm（如 cd out && rm -rf *）",
-       "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
-       "source": "Claude Code Releases",
-       "oss": true,
-       "summary": "此前该类命令在 Windows 的 Git Bash 里 auto mode 会询问或拒绝，现在会直接解析并检查 rm 的真实目标。同期 v2.1.355 至 v2.1.357 的发布说明只写了「Bug fixes and reliability improvements」。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "让 auto mode 的删除命令检查覆盖通配符等目标未明写的场景。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "危险删除命令的目标被 cd 与通配符隐藏时，权限判断不准。"
-        },
-        {
-         "key": "值不值得",
-         "value": "仅 Windows 用户相关，变更很小，了解即可。"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "label": "🏖️ 沙箱与运行时",
-     "title": "🏖️ 沙箱与运行时",
-     "emoji": "🏖️",
-     "items": [
-      {
-       "title": "pydantic/monty：Rust 写的 Python 沙箱，池中启动小于 1ms，对比沙箱服务约 1500ms；文件系统、环境变量、网络在沙箱内不存在",
-       "url": "https://github.com/pydantic/monty",
-       "source": "GitHub Trending",
-       "oss": true,
-       "summary": "Monty 为 LLM 生成的代码提供进程内沙箱，MIT 协议，可通过 Python、JS/TS、Rust 安装。官方称从运行中的池里新建沙箱不到 1ms（托管版 Agent Sandboxes 经网络约 20ms），而典型沙箱服务约 1500ms。沙箱内没有文件系统、环境变量和网络，只能通过传入的函数与挂载访问宿主，实现隔离是靠语言层面「默认什么都没有」而非容器。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "以 Rust 实现的受限 Python 解释器，通过显式传入的函数和挂载与宿主交互，提供亚毫秒级启动。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "容器或 microVM 沙箱启动与成本太重，不适合每次工具调用都新建沙箱。"
-        },
-        {
-         "key": "值不值得",
-         "value": "值得评估：对 agent 写的小段 Python 计算/数据处理很合适；但它是受限 Python 子集而非完整环境，不能替代需要跑任意依赖和系统调用的场景（那仍需 gVisor/microVM）。"
-        }
-       ]
-      },
-      {
-       "title": "anthropics/sandbox-runtime（srt）：用 sandbox-exec / bubblewrap 加代理网络过滤，在 OS 层限制任意进程的文件与网络，无需容器",
-       "url": "https://github.com/anthropics/sandbox-runtime",
-       "source": "GitHub Trending",
-       "oss": true,
-       "summary": "srt 是为 Claude Code 开发并开源的轻量沙箱预览版，npm 全局安装，macOS 使用 sandbox-exec、Linux 使用 bubblewrap，网络则经代理按允许列表放行。示例里 curl anthropic.com 通过、curl example.com 被允许列表拦截，读取 ~/.ssh/id_rsa 返回 Operation not permitted。可用于约束 agent、本地 MCP server、bash 命令等任意进程。项目当前仍为 Beta 研究预览，API 与配置格式可能变化。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "在不用容器的前提下，用原生 OS 隔离原语对进程做文件与网络访问限制。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "本机跑 agent 或 MCP server 时，既要限制其读 SSH 密钥等敏感文件，又不想引入容器开销。"
-        },
-        {
-         "key": "值不值得",
-         "value": "值得试用，尤其是在个人开发机上给 agent 加一层防护；限制是 Beta，且 OS 级沙箱的强度不及 gVisor/microVM 这类内核或虚拟化边界。"
+         "value": "已在用 Orca 的值得升级；子智能体追踪对排查多 agent 任务尤其有用。"
         }
        ]
       }
@@ -156,42 +86,69 @@
      "emoji": "🛠️",
      "items": [
       {
-       "title": "头部公募基金投研培训：2 天 4 个模块，用 Agent Skill 让研究员日报每句话都连着证据",
-       "url": "https://www.infoq.cn/article/TD1Ja5hxkUspAEWrRLIX?utm_source=rss&utm_medium=article",
+       "title": "Snowflake Cortex AI Functions 评估与优化框架：用 AI_FUNCTION_EVALUATION 衡量质量，AI_FUNCTION_OPTIMIZATION 找更便宜的配置，推理成本降 89%",
+       "url": "https://www.infoq.cn/article/0bj5ZM8xwoCCOw2jbHEM?utm_source=rss&utm_medium=article",
        "source": "InfoQ 中文",
-       "summary": "管理规模过万亿的公募基金与极客时间企业版合作，让非技术背景的投研团队熟悉 Claude Code 等工具。训练按真实工作流展开：先写任务卡，再抽取证据，最后生成日报，形成「AI 抽证据、人下判断」的协作方式。要解决的核心矛盾是通用大模型会编数字、合规边界模糊、口径混用，而日报每一句都连着客户资金和基金经理判断。培训设计遵循战略导向、分层培养、实战驱动、内容前瞻四条原则，不同岗位分开交付。",
+       "summary": "以交友或客服类消息应用为例，消息量从数千条涨到数千万条时，用 AI 总结对话、识别主题与欺诈风险的成本会快速攀升。仅换更小模型或更短 Prompt 不能保证质量达标，团队需要一套评估方法。Snowflake 的做法是先用 AI_FUNCTION_EVALUATION 在具体场景下度量输出质量，再用 AI_FUNCTION_OPTIMIZATION 自动搜索满足质量要求且推理成本更低的模型与 Prompt 配置，初始结果不达标时也能进一步提升质量。标题称推理成本降低 89%，该数字来自厂商自述。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "用「任务卡 → 证据抽取 → 日报生成」的 Agent Skill 流程，让产出的每个结论都能回溯到证据。"
+         "value": "先评估、再自动搜索满足质量线的最低成本模型与 Prompt 配置。"
         },
         {
          "key": "解决什么痛点",
-         "value": "金融场景最怕错数字、错口径、错出处，通用模型直接写日报风险高。"
+         "value": "降本调参靠手工试错，难以确认质量是否掉线。"
         },
         {
          "key": "值不值得",
-         "value": "值得金融行业同行参考其流程设计；文章偏培训案例，缺少量化的效率指标。"
+         "value": "值得借鉴「先定义质量度量再降本」的流程，不绑定 Snowflake；89% 为厂商示例数据，需在自己的数据上复测。"
         }
        ]
       },
       {
-       "title": "上汽大众与浪潮信息在内网部署 ADAS 测试用例生成 Agent：原本团队一个多月的用例编写缩短到几天",
-       "url": "https://www.qbitai.com/2026/12/519077.html",
-       "source": "量子位",
-       "summary": "高阶智驾项目的几千条需求拆下来是上万条测试用例，人工平均一小时只能写五六条，团队要连续写 4 到 6 周，而整个测试周期只有 4 到 6 个月。例如需求里的「大雨不退出」需要翻气象国标，抠出毫米级降水量定义再写入用例表。现在企业内网的 Agent 系统自动生成用例，再由工程师审核，几天可完成，工程师把时间还给实车测试。",
+       "title": "学 AI 的和干业务的各忙各的：「+AI 七步法」上篇用四步从业务里挖出真场景并算清商业账",
+       "url": "https://www.infoq.cn/article/cRymTMRoB52avJ3T8l2R?utm_source=rss&utm_medium=article",
+       "source": "InfoQ 中文",
+       "summary": "作者称三年多跑了上百家企业，发现推进 AI 最常见的问题是两头脱节：老板想看账本，员工在聊工具；课程听完，回到工位仍手工核对 Excel、逐条催缺料单。文章上篇先说明为什么多数人买了桌面智能体仍只当聊天框使用，再拆解七步法的前四步（场景挖掘），要求在落地第一天就把真实场景找出来并把收益算清；下篇将讲需求澄清与工作台搭建。内容偏方法论与培训经验，案例细节有限。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "在内网部署测试用例生成 Agent，把需求拆解、跨领域查证和用例成稿交给 Agent，人负责审核。"
+         "value": "见摘要。"
         },
         {
          "key": "解决什么痛点",
-         "value": "大量重复文档工作挤占了实车验证时间。"
+         "value": "见摘要。"
         },
         {
          "key": "值不值得",
-         "value": "工程化落地的好例子（有周期对比），但文章为厂商合作稿，准确率与审核比例未披露。"
+         "value": "偏资讯/观点，了解即可。"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "label": "💡 观点与好文",
+     "title": "💡 观点与好文",
+     "emoji": "💡",
+     "items": [
+      {
+       "title": "2026 FDE 应用现状与人才培养实践：AI 不缺 Demo，缺把 Demo 送进生产的人",
+       "url": "https://www.infoq.cn/article/qZhIygPwtDjKYIWiKkV8?utm_source=rss&utm_medium=article",
+       "source": "InfoQ 中文",
+       "summary": "文章围绕前沿部署工程师（FDE）这一角色，讨论企业 AI 落地的瓶颈已从做出 Demo 转为把 Demo 送进生产，并介绍相应的人才培养实践。内容偏行业观察。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "见摘要。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "见摘要。"
+        },
+        {
+         "key": "值不值得",
+         "value": "偏资讯/观点，了解即可。"
         }
        ]
       }
@@ -202,20 +159,20 @@
  ],
  "flash": [
   {
-   "title": "pingdotgg/t3code：从任意电脑或手机控制 Claude Code、Codex 等 agent 的开源项目",
-   "url": "https://github.com/pingdotgg/t3code"
+   "title": "Simon Willison：Datasette 插件的构建与发布流程（Datasette Advent Day 25），用 cookiecutter、GitHub Actions 与 Claude Code",
+   "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/"
   },
   {
-   "title": "Simon Willison 的 Datasette 圣诞日历 Day 23：Datasette Edit",
-   "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/"
+   "title": "Ask HN：Anthropic 会用已选择退出训练的 Claude 轨迹来构建 RL 环境吗？（244 分，165 评论，仅为社区提问）",
+   "url": "https://news.ycombinator.com/item?id=51050528"
   },
   {
-   "title": "量子位：谷歌亲自复盘 Gemini 上桌之路",
-   "url": "https://www.qbitai.com/2026/12/519214.html"
+   "title": "量子位：腾讯云 AI 网关新版本，把模型、MCP、Agent 三类网关合一",
+   "url": "https://www.qbitai.com/2026/12/519436.html"
   },
   {
-   "title": "CNCF：How to build your own DBaaS",
-   "url": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/"
+   "title": "CNCF：How OpenTelemetry context survives a message broker",
+   "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/"
   }
  ],
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
