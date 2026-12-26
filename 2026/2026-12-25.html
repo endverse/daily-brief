@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI &amp; 基础设施早报 · 2026 年 12 月 25 日 · 星期五</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15130f; --paper:#e9e2d6; --red:#d7382f; --sub:#6d6459;
+    --line:#c9bfae; --card:#f3eee3; --tagbg:#e4dccc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{background:#d8cfbe}
+  body{color:var(--ink);font-family:"Noto Serif SC","Songti SC",SimSun,serif;
+    line-height:1.8;font-size:16px;
+    background:radial-gradient(circle at 30% 12%, rgba(255,255,255,.28), transparent 30%),
+      linear-gradient(135deg, rgba(21,19,15,.035) 0 1px, transparent 1px 8px),var(--paper);
+    padding:0 0 70px;}
+  .paper{max-width:680px;margin:0 auto;
+    background:radial-gradient(circle at 70% 8%, rgba(255,255,255,.22), transparent 34%),var(--paper);
+    box-shadow:0 0 40px rgba(21,19,15,.12);min-height:100vh}
+  .masthead{padding:30px 28px 22px;border-bottom:3px double var(--ink)}
+  .brandbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .issue-badge{background:var(--red);color:#fff;padding:3px 10px;font-weight:700;
+    letter-spacing:1px;border-radius:2px}
+  .title{font-size:46px;font-weight:900;letter-spacing:3px;line-height:1.15;margin:14px 0 6px;text-align:center}
+  .title .amp{color:var(--red)}
+  .dateline{text-align:center;font-size:13px;letter-spacing:4px;color:var(--sub);
+    display:flex;align-items:center;justify-content:center;gap:12px}
+  .dateline::before,.dateline::after{content:"";height:1px;width:40px;background:var(--line)}
+  .hint{text-align:center;font-size:12px;color:var(--sub);padding:12px 28px 0;letter-spacing:1px}
+  .hint b{color:var(--red)}
+  .lead{padding:20px 28px;font-size:15px;color:#3a352d;border-bottom:1px dashed var(--line);position:relative}
+  .lead .q{font-size:52px;color:var(--red);font-weight:900;line-height:0;
+    position:relative;top:14px;margin-right:4px;font-family:Georgia,serif}
+  .hot{padding:24px 28px;border-bottom:1px dashed var(--line);
+    background:linear-gradient(180deg,rgba(215,56,47,.05),transparent)}
+  .hot-kicker{display:inline-block;background:var(--ink);color:var(--paper);
+    font-size:12px;letter-spacing:3px;padding:4px 12px;font-weight:700;margin-bottom:14px}
+  .hot h2{font-size:26px;font-weight:900;line-height:1.35;margin-bottom:10px}
+  .hot h2 a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--red)}
+  .hot p{font-size:15px;color:#3a352d;margin-bottom:8px}
+  .hot .note{font-size:14px;color:var(--sub);border-left:3px solid var(--red);padding-left:12px;margin-top:10px}
+  .section{padding:22px 28px 6px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .sec-emoji{font-size:20px}
+  .sec-title{font-size:21px;font-weight:900;letter-spacing:1px}
+  .sec-en{margin-left:auto;font-size:11px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .board-label{text-align:center;font-size:13px;letter-spacing:6px;color:var(--red);
+    font-weight:700;padding:26px 0 4px;text-transform:uppercase}
+  .board-label span{border-bottom:2px solid var(--red);padding-bottom:4px}
+  .item{padding:15px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px}
+  .item:last-child{border-bottom:none}
+  .num{font-size:22px;font-weight:900;color:var(--red);line-height:1.2;min-width:30px;font-family:Georgia,serif}
+  .item-body{flex:1;min-width:0}
+  .item h3{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:5px}
+  .item h3 a{color:var(--ink);text-decoration:none}
+  .item h3 a:hover{color:var(--red)}
+  .item p{font-size:14.5px;color:#4a453c;margin-bottom:8px}
+  /* ==== 点击展开：决策导向详情（grid-rows 丝滑动画） ==== */
+  .expand{position:relative;cursor:pointer;border-radius:4px;transition:background .25s ease;padding:2px 6px;margin:0 -6px}
+  .expand:hover{background:rgba(215,56,47,.05)}
+  .expand p{font-size:14.5px;color:#4a453c;margin-bottom:0}
+  .brief-text{overflow:hidden;transition:opacity .3s ease,max-height .4s ease}
+  .detail-wrap{display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease .04s}
+  .detail-wrap>.detail-inner{overflow:hidden;min-height:0}
+  .expand.open .detail-wrap{grid-template-rows:1fr;opacity:1}
+  .expand.open .brief-text{opacity:0;max-height:0;margin:0}
+  .detail-text{font-size:14.5px;padding-top:2px}
+  .dt-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line)}
+  .dt-row:last-child{border-bottom:none}
+  .dt-key{flex-shrink:0;width:88px;font-weight:700;color:var(--red);font-size:13px;letter-spacing:1px}
+  .dt-val{flex:1;font-size:14px;color:#3a352d;line-height:1.7}
+  .toggle{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--red);
+    letter-spacing:1px;font-weight:500;user-select:none;margin-top:6px}
+  .toggle .chev{transition:transform .35s cubic-bezier(.22,.61,.36,1);display:inline-block}
+  .expand.open .toggle .chev{transform:rotate(180deg)}
+  .expand.open .toggle .lbl-more{display:none}
+  .toggle .lbl-less{display:none}
+  .expand.open .toggle .lbl-less{display:inline}
+  .meta{font-size:12px;color:var(--sub);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .tag{background:var(--tagbg);color:#6a5f4d;padding:2px 9px;border-radius:2px;font-size:11px;letter-spacing:1px}
+  .tag.oss{background:#dfe8d8;color:#4a6b3a}
+  .src{color:var(--red);text-decoration:none;font-weight:500}
+  .src::after{content:" ↗";font-size:10px}
+  .flash{padding:20px 28px}
+  .flash-title{font-size:15px;font-weight:900;letter-spacing:2px;margin-bottom:10px;color:var(--sub)}
+  .flash ul{list-style:none}
+  .flash li{font-size:14px;padding:7px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px}
+  .flash li::before{content:"▪";color:var(--red);flex-shrink:0}
+  .flash li a{color:var(--ink);text-decoration:none}
+  .flash li a:hover{color:var(--red);text-decoration:underline}
+  .footer{padding:28px;text-align:center;border-top:3px double var(--ink);margin-top:14px}
+  .footer .logo{font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+  .footer .logo .amp{color:var(--red)}
+  .footer p{font-size:12px;color:var(--sub);letter-spacing:1px;line-height:1.9}
+  @media (max-width:480px){.title{font-size:36px}.hot h2{font-size:22px}
+    .section,.masthead,.lead,.hot,.flash{padding-left:20px;padding-right:20px}.dt-key{width:72px}}
+</style>
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="brandbar"><span></span><span class="issue-badge">第 090 期</span></div>
+    <h1 class="title">AI &amp; 基础设施早报</h1>
+    <div class="dateline">2026 年 12 月 25 日 · 星期五</div>
+  </header>
+  <div class="hint">👆 点击任意条目摘要区域，展开「值不值得深入」的判断</div>
+  <div class="lead"><span class="q">“</span>今天的主线是「AI 怎么真正落进业务与训练流水线」：一个工业地产 AI 销售教练项目把销冠经验写成 Skill 硬规则，腾讯云与 MiniMax 披露大模型强化学习的沙箱底座如何做到数万沙箱同时就绪；Orca 发布 v1.4.323，支持固定 bot、「需要你」徽标与 Claude 子智能体追踪。</div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://www.infoq.cn/article/1tObez0eIqwVvO0rCCQq?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">一个销冠 Agent 项目：FDE 如何把工业地产销冠的经验做成新人可调用的 AI 销售教练</a></h2>
+    <p>工业地产新人销售开第一单往往要熬一年到一年半，3～6 个月内大量流失。分享者王爽爽复盘团队为一家工业地产公司交付的 AI 销售教练：最初的通用建议是「尽快再次联系客户、强调园区优势」，听不出毛病却等于没说，因为没弄清客户犹豫的原因是预算、选址还是内部审批。团队后来把销冠的判断方式拆出来，并把业务规则写进 Skill 的硬约束，例如不能一上来就报公司名、不能过早报价、不能过度承诺优惠。她把 FDE 的工作概括为七个动作：选对目标、重设流程、理清数据、明确解法、搭工作栈、校准 AI、业务飞轮。</p>
+    <div class="note">文中强调：业务硬约束要写进 Skill，而不是指望模型自行学会；七个动作构成闭环，飞轮转起来后又回到选目标。</div>
+  </div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">腾讯云联合 MiniMax 完成 20 余项沙箱优化：Agent Runtime 把 6.4 万沙箱并发就绪、环境镜像 M×N 降为 M+N</a></h2>
+    <p>据腾讯云介绍，随着 MiniMax 从 M2.5 迭代到 M4，其在腾讯云上单日创建的沙箱峰值已超千万个。强化学习中 GPU 负责推理与参数更新，沙箱里的代码执行与环境交互消耗 CPU，沙箱准备太慢会让昂贵的 GPU 空等。腾讯云举例：一轮实验 2000 个任务、每个并行 32 种解法，需要同时备好 6.4 万个沙箱，少数迟迟未就绪就会拖慢整轮。为此对 Agent Runtime 做了并行无锁调度、轻量化网络和弹性块存储改造，还支持把运行中的沙箱状态复制成多份，让模型从同一状态探索不同路径、无需重复执行前 79 步；并把任务环境与 Harness 镜像拆开，需要维护的镜像由 M×N 份降为 M+N 份。目前已支持 10 多家模型厂商做后训练。</p>
+    <div class="note">这是 RL 后训练视角的沙箱需求：衡量标准从单个沙箱启动速度转向数万沙箱能否同时就绪。</div>
+  </div>
+  <div class="board-label"><span>🤖 AI 板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧭</span><span class="sec-title">🧭 Agent 工具链</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/stablyai/orca/releases/tag/v1.4.323" target="_blank" rel="noopener">Orca v1.4.323：可固定 bot 与群聊，「需要你」橙色徽标，Claude Chat 可下钻子智能体</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>v1.4.323 允许从 bot、群聊或文件夹菜单选择 Pin 并拖拽排序，Bots 页的橙色徽标会统计待处理请求，点文件夹数字即可不展开直接审阅。Claude Chat 里可打开某个子智能体查看其指令、步骤与答案，在 ultramode 下追踪每个子智能体的进度。Codex 聊天中的大截图改为后台加载，滚动更流畅；切换工作区时远程终端不再等待缓慢的 Git 操作。另外，GitHub 大 PR 评审可显示行数并对列表中任意文件评论，粘贴仓库页面 URL 即可克隆；删除工作区前会检查 Git 状态可能漏报的已跟踪文件改动。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">多 agent 工作台新增固定、待处理徽标、子智能体下钻与大 PR 评审增强。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">bot 与聊天变多后，找不到谁在等人决策、也看不到子智能体做了什么。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">已在用 Orca 的值得升级；子智能体追踪对排查多 agent 任务尤其有用。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/stablyai/orca/releases/tag/v1.4.323" target="_blank" rel="noopener">Orca Releases</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🛠️</span><span class="sec-title">🛠️ AI 工程落地</span></div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/0bj5ZM8xwoCCOw2jbHEM?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">Snowflake Cortex AI Functions 评估与优化框架：用 AI_FUNCTION_EVALUATION 衡量质量，AI_FUNCTION_OPTIMIZATION 找更便宜的配置，推理成本降 89%</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>以交友或客服类消息应用为例，消息量从数千条涨到数千万条时，用 AI 总结对话、识别主题与欺诈风险的成本会快速攀升。仅换更小模型或更短 Prompt 不能保证质量达标，团队需要一套评估方法。Snowflake 的做法是先用 AI_FUNCTION_EVALUATION 在具体场景下度量输出质量，再用 AI_FUNCTION_OPTIMIZATION 自动搜索满足质量要求且推理成本更低的模型与 Prompt 配置，初始结果不达标时也能进一步提升质量。标题称推理成本降低 89%，该数字来自厂商自述。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">先评估、再自动搜索满足质量线的最低成本模型与 Prompt 配置。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">降本调参靠手工试错，难以确认质量是否掉线。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得借鉴「先定义质量度量再降本」的流程，不绑定 Snowflake；89% 为厂商示例数据，需在自己的数据上复测。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.infoq.cn/article/0bj5ZM8xwoCCOw2jbHEM?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/cRymTMRoB52avJ3T8l2R?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">学 AI 的和干业务的各忙各的：「+AI 七步法」上篇用四步从业务里挖出真场景并算清商业账</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>作者称三年多跑了上百家企业，发现推进 AI 最常见的问题是两头脱节：老板想看账本，员工在聊工具；课程听完，回到工位仍手工核对 Excel、逐条催缺料单。文章上篇先说明为什么多数人买了桌面智能体仍只当聊天框使用，再拆解七步法的前四步（场景挖掘），要求在落地第一天就把真实场景找出来并把收益算清；下篇将讲需求澄清与工作台搭建。内容偏方法论与培训经验，案例细节有限。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">见摘要。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">见摘要。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">偏资讯/观点，了解即可。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.infoq.cn/article/cRymTMRoB52avJ3T8l2R?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">💡</span><span class="sec-title">💡 观点与好文</span></div>
+    <div class="item">
+      <div class="num">04</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/qZhIygPwtDjKYIWiKkV8?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">2026 FDE 应用现状与人才培养实践：AI 不缺 Demo，缺把 Demo 送进生产的人</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>文章围绕前沿部署工程师（FDE）这一角色，讨论企业 AI 落地的瓶颈已从做出 Demo 转为把 Demo 送进生产，并介绍相应的人才培养实践。内容偏行业观察。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">见摘要。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">见摘要。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">偏资讯/观点，了解即可。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.infoq.cn/article/qZhIygPwtDjKYIWiKkV8?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="flash">
+    <div class="flash-title">⚡ 快讯速览</div>
+    <ul>
+      <li><a href="https://simonwillison.net/2026/Dec/25/building-datasette-plugins/" target="_blank" rel="noopener">Simon Willison：Datasette 插件的构建与发布流程（Datasette Advent Day 25），用 cookiecutter、GitHub Actions 与 Claude Code</a></li>
+      <li><a href="https://news.ycombinator.com/item?id=51050528" target="_blank" rel="noopener">Ask HN：Anthropic 会用已选择退出训练的 Claude 轨迹来构建 RL 环境吗？（244 分，165 评论，仅为社区提问）</a></li>
+      <li><a href="https://www.qbitai.com/2026/12/519436.html" target="_blank" rel="noopener">量子位：腾讯云 AI 网关新版本，把模型、MCP、Agent 三类网关合一</a></li>
+      <li><a href="https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/" target="_blank" rel="noopener">CNCF：How OpenTelemetry context survives a message broker</a></li>
+    </ul>
+  </div>
+  <footer class="footer">
+    <div class="logo">AI &amp; 基础设施早报</div>
+    <p>由 Hermes 自动汇编 · 每日 08:30 更新</p>
+  </footer>
+</div>
+<script>
+function toggleExpand(el){ el.classList.toggle('open'); }
+</script>
+</body>
+</html>
