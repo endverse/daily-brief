@@ -1,80 +1,158 @@
 {
  "brand": "AI & 基础设施早报",
- "date_label": "2026 年 12 月 25 日 · 星期五",
- "issue": 90,
- "lead": "今天的主线是「AI 怎么真正落进业务与训练流水线」：一个工业地产 AI 销售教练项目把销冠经验写成 Skill 硬规则，腾讯云与 MiniMax 披露大模型强化学习的沙箱底座如何做到数万沙箱同时就绪；Orca 发布 v1.4.323，支持固定 bot、「需要你」徽标与 Claude 子智能体追踪。",
+ "date_label": "2026 年 12 月 26 日 · 星期六",
+ "issue": 91,
+ "lead": "今天的主线是「agent 的运行方式在变」：Claude Code 创始人公开云端并行、verify Skill 与周度 Routines 的完整工作流；Docker、E2B、Vercel 都把 agent 放进 Firecracker microVM；GitHub 发布代理主机协议，让会话在编辑器、手机与云之间续跑。模型侧，蚂蚁开源 Ling-3.3-flash，OpenAI 以 Voyager 计划小范围开放 GPT-Ada。",
  "hint": "👆 点击任意条目摘要区域，展开「值不值得深入」的判断",
  "highlights": [
   {
-   "title": "一个销冠 Agent 项目：FDE 如何把工业地产销冠的经验做成新人可调用的 AI 销售教练",
-   "url": "https://www.infoq.cn/article/1tObez0eIqwVvO0rCCQq?utm_source=rss&utm_medium=article",
+   "title": "Claude Code 创始人 Boris Cherny 公开 12 项最新工作流：任务上云、Auto 模式、verify Skill 与周度 Routines",
+   "url": "https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO?utm_source=rss&utm_medium=article",
    "source": "InfoQ 中文",
-   "summary": "工业地产新人销售开第一单往往要熬一年到一年半，3～6 个月内大量流失。分享者王爽爽复盘团队为一家工业地产公司交付的 AI 销售教练：最初的通用建议是「尽快再次联系客户、强调园区优势」，听不出毛病却等于没说，因为没弄清客户犹豫的原因是预算、选址还是内部审批。团队后来把销冠的判断方式拆出来，并把业务规则写进 Skill 的硬约束，例如不能一上来就报公司名、不能过早报价、不能过度承诺优惠。她把 FDE 的工作概括为七个动作：选对目标、重设流程、理清数据、明确解法、搭工作栈、校准 AI、业务飞轮。",
+   "summary": "Boris Cherny 在 12 月 24 日于 X 公开 12 项 Claude Code 用法，帖子浏览量超过 350 万。他半年前把全部工作迁到云端，Claude 可连续运行数小时到数周，不再受笔记本常开、多份仓库副本与本地编译卡死的限制。他用 Claude Code Projects 让主智能体协调多个子 Agent，只在需要人工时才介入；Auto 模式由另一个 Claude 判断工具调用是否放行。他建议写一个 verify Skill 放进 .claude/skills/，让 Claude 用 iOS 模拟器、Chrome 扩展或 Docker 环境自己端到端验证成果，并把清理死代码、修复不稳定测试、优化 CI 等维护任务设成每周 Routines。给任务只交代目标和验收口径，不逐步限定动作；同时接入 GitHub、Datadog、Slack、BigQuery 等 MCP，并把 docs/PRODUCT.md、docs/DESIGN.md 等产品原则写进仓库。",
    "detail": [
     {
      "key": "能做什么",
-     "value": "把岗位专家的隐性经验萃取为 Skill 与规则，交付成新人随时可调用的教练智能体。"
+     "value": "给出一套可照抄的云端 agent 工作法：Projects 并行、Auto 模式减少确认、verify Skill 自验证、Routines 定期维护、MCP 补足上下文。"
     },
     {
      "key": "解决什么痛点",
-     "value": "通用模型给出的建议正确但空泛，业务坑点不是模型自己能学会的，必须前置写成规则。"
+     "value": "单人同时盯多个会话、本地资源被占满、每步都要点确认，以及 agent 自己无法确认改动是否真的可用。"
     },
     {
      "key": "值不值得",
-     "value": "值得参考其「先找错在哪、再把规则写进 Skill」的做法；文章由课程方整理，含推广内容，缺少量化的业绩指标。"
+     "value": "值得细读：verify Skill 与「把原则写进仓库」两点可直接落到自己的 agent 流程；但路线图取消、代码近 100% 由 AI 完成是 Anthropic 内部语境，不能直接套用。"
     }
    ],
-   "note": "文中强调：业务硬约束要写进 Skill，而不是指望模型自行学会；七个动作构成闭环，飞轮转起来后又回到选目标。"
+   "tag": "AI 落地实践",
+   "note": "要点：12 月 24 日公开 12 项工作流；Anthropic 内部 Claude 合并代码占比接近 100%，路线图周期从 6 个月缩到 1 个月后取消；核心做法是云端运行、verify Skill、周度 Routines 与 MCP 上下文。"
   },
   {
-   "title": "腾讯云联合 MiniMax 完成 20 余项沙箱优化：Agent Runtime 把 6.4 万沙箱并发就绪、环境镜像 M×N 降为 M+N",
-   "url": "https://www.infoq.cn/article/SSZhkXIBkKPQUHFlk898?utm_source=rss&utm_medium=article",
+   "title": "OpenAI 推出 Voyager 合作计划，向部分企业开放内部模型 GPT-Ada",
+   "url": "https://www.infoq.cn/article/SvWcFIumwMF1QyuHVjx3?utm_source=rss&utm_medium=article",
    "source": "InfoQ 中文",
-   "summary": "据腾讯云介绍，随着 MiniMax 从 M2.5 迭代到 M4，其在腾讯云上单日创建的沙箱峰值已超千万个。强化学习中 GPU 负责推理与参数更新，沙箱里的代码执行与环境交互消耗 CPU，沙箱准备太慢会让昂贵的 GPU 空等。腾讯云举例：一轮实验 2000 个任务、每个并行 32 种解法，需要同时备好 6.4 万个沙箱，少数迟迟未就绪就会拖慢整轮。为此对 Agent Runtime 做了并行无锁调度、轻量化网络和弹性块存储改造，还支持把运行中的沙箱状态复制成多份，让模型从同一状态探索不同路径、无需重复执行前 79 步；并把任务环境与 Harness 镜像拆开，需要维护的镜像由 M×N 份降为 M+N 份。目前已支持 10 多家模型厂商做后训练。",
+   "summary": "12 月 21 日 OpenAI 发布 Voyager 前沿合作计划，向 AMD、Shopify、Epic Games 等少数企业与机构开放内部模型 GPT-Ada。官方展示：从书面规格设计 64 位乱序 RISC-V 内核，90% 的设计满足全部要求并超过参考内核；在 SemiAnalysis 的 GDPx 芯片设计测试中得 37.1 分，Claude Fable 5.2 为 15.6 分。用 GPT-Ada 驱动的多智能体改写 Kimi K3.1-Pro 的 GPU 内核后，AMD MI355X 的单位美元推理产出超过运行最佳公开实现的 GB300 NVL72，同等流量的硬件投入可从 1 亿美元降至 2800 万美元。",
    "detail": [
     {
      "key": "能做什么",
-     "value": "面向 RL 后训练的沙箱底座：大规模并发就绪、沙箱状态克隆、任务环境与 Harness 镜像解耦。"
+     "value": "GPT-Ada 能自主协调多个 agent 重写 GPU 内核、调度计算，并在芯片设计等长链条任务上给出可验证结果。"
     },
     {
      "key": "解决什么痛点",
-     "value": "沙箱就绪慢会拖住 GPU，且环境与 Harness 组合使镜像数量成倍增长。"
+     "value": "存量硬件的软件优化空间过去要靠大量底层工程师，现在可用模型规模化挖掘。"
     },
     {
      "key": "值不值得",
-     "value": "值得看其问题拆解（批量就绪比单个启动更关键、状态克隆省重复步骤）；文章为厂商披露，除 79 步等示例外缺少公开基准。"
+     "value": "值得跟踪：数据来自 OpenAI 自测（经 SemiAnalysis 验证），模型暂不公开，且比较对象是「深度优化软件 vs 公开实现」，不能直接推出旧卡更划算。"
     }
    ],
-   "note": "这是 RL 后训练视角的沙箱需求：衡量标准从单个沙箱启动速度转向数万沙箱能否同时就绪。"
+   "tag": "大模型",
+   "note": "要点：12 月 21 日发布；GPT-Ada 暂只向 AMD、Shopify、Epic Games 等企业与研究机构开放；GDPx 芯片设计得分 37.1，硬件预算最低降至原来的 28%。"
   }
  ],
+ "footer": "由 Hermes 自动汇编 · 每日 08:30 更新",
  "sections": [
   {
    "label": "🤖 AI 板块",
    "categories": [
+    {
+     "label": "🧠 模型与研究",
+     "title": "🧠 模型与研究",
+     "emoji": "🧠",
+     "items": [
+      {
+       "title": "蚂蚁百灵开源 Ling-3.3-flash：5600 亿 MoE、激活 250 亿、100 万上下文",
+       "url": "https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te?utm_source=rss&utm_medium=article",
+       "source": "InfoQ 中文",
+       "summary": "12 月 26 日开源的原生多模态模型，MoE 总参数 5600 亿、每 Token 激活 250 亿，支持 100 万 Token 上下文。Artificial Analysis 智能指数从上一代 30 分升到 41 分，单任务平均输出 Token 由 26.7 万降到 19.5 万（约 -27%）。AutomationBench-AA v1.5 平均目标完成度 78.7%，Terminal-Bench 4.1 得 61.1%，已适配平头哥真武芯片。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "开源 Flash 级多模态 MoE，面向长时间 agent 任务，带 Token 用量下降的数据。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "agent 场景下模型质量、Token 成本与响应速度需要同时兼顾。"
+        },
+        {
+         "key": "值不值得",
+         "value": "值得关注：评测多为官方与 AA 数据，上述排名为发布时自述；5600 亿总参数本地部署门槛高。"
+        }
+       ],
+       "oss": true
+      },
+      {
+       "title": "RSIBench：agent 能否改进自己的 harness？Claude Opus 5 在留出任务上提升 8.33 个百分点",
+       "url": "https://huggingface.co/papers/2612.41450",
+       "source": "HuggingFace Papers",
+       "summary": "RSIBench 让 agent 用任务轨迹修改开源 Pi harness、权重固定，只有训练任务变好才替换，并在留出任务上评估。7 个模型、100 个任务覆盖 Terminal、环境学习、软件工程与科学四类。Claude Opus 5 的 RSI lift 为 +8.33pp，GPT-5.5 仅 +0.55pp 且在 Science 留出任务上下降 8.33pp。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "提供「harness 自我改进」的留出集评测方法，量化跨领域迁移。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "自我改进常只在训练任务上有效，缺少泛化评估。"
+        },
+        {
+         "key": "值不值得",
+         "value": "对做 agent harness 的人有参考价值；仍是论文级结果，任务规模仅 100。"
+        }
+       ]
+      }
+     ]
+    },
     {
      "label": "🧭 Agent 工具链",
      "title": "🧭 Agent 工具链",
      "emoji": "🧭",
      "items": [
       {
-       "title": "Orca v1.4.323：可固定 bot 与群聊，「需要你」橙色徽标，Claude Chat 可下钻子智能体",
-       "url": "https://github.com/stablyai/orca/releases/tag/v1.4.323",
-       "source": "Orca Releases",
-       "oss": true,
-       "summary": "v1.4.323 允许从 bot、群聊或文件夹菜单选择 Pin 并拖拽排序，Bots 页的橙色徽标会统计待处理请求，点文件夹数字即可不展开直接审阅。Claude Chat 里可打开某个子智能体查看其指令、步骤与答案，在 ultramode 下追踪每个子智能体的进度。Codex 聊天中的大截图改为后台加载，滚动更流畅；切换工作区时远程终端不再等待缓慢的 Git 操作。另外，GitHub 大 PR 评审可显示行数并对列表中任意文件评论，粘贴仓库页面 URL 即可克隆；删除工作区前会检查 Git 状态可能漏报的已跟踪文件改动。",
+       "title": "GitHub 推出代理主机协议 AHP：让 agent 会话在编辑器、手机与云之间续跑",
+       "url": "https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K?utm_source=rss&utm_medium=article",
+       "source": "InfoQ 中文",
+       "summary": "AHP 是开放协议，把 agent 会话与单个客户端解耦，解决扩展内运行的 agent 在编辑器关闭或重启后停止的问题。协议用 URI 标识通道，必需 root、session、chat，可选终端、MCP 扩展与 OpenTelemetry；客户端发有序操作，主机作为状态权威广播更新，断网后重放队列。GitHub 基于 Copilot SDK 做了 TypeScript 的 VS Code 主机与 Rust 的云端主机，库已提供 Rust、TypeScript、Kotlin、Swift、.NET、Go 版本。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "多 agent 工作台新增固定、待处理徽标、子智能体下钻与大 PR 评审增强。"
+         "value": "定义 agent 会话的共享状态与通道协议，多端可接入同一会话。"
         },
         {
          "key": "解决什么痛点",
-         "value": "bot 与聊天变多后，找不到谁在等人决策、也看不到子智能体做了什么。"
+         "value": "agent 生命周期被编辑器窗口绑死，手机、云端无法接续。"
         },
         {
          "key": "值不值得",
-         "value": "已在用 Orca 的值得升级；子智能体追踪对排查多 agent 任务尤其有用。"
+         "value": "值得读规范：和 Orca 这类多端 agent 工作台思路相近；目前主要服务 Copilot 生态。"
+        }
+       ],
+       "oss": true
+      }
+     ]
+    },
+    {
+     "label": "🏖️ 沙箱与运行时",
+     "title": "🏖️ 沙箱与运行时",
+     "emoji": "🏖️",
+     "items": [
+      {
+       "title": "Docker Sandboxes 以 microVM 取代容器作为 agent 边界，E2B、Vercel Sandbox 同样用 Firecracker",
+       "url": "https://www.startuphub.ai/ai-news/artificial-intelligence/2026/docker-picks-microvms-as-the-agent-boundary",
+       "source": "StartupHub",
+       "summary": "Docker Sandboxes 让每个 AI agent 运行在 microVM 而不是容器里，E2B 与 Vercel Sandbox 也是每个会话一个 Firecracker microVM。Docker 的理由是「LLM 自己决定安全边界不是安全模型，边界必须来自基础设施」，因为同节点容器共用一个内核，runc CVE-2019-5736、CVE-2024-21626 都曾导致逃逸。文中给出 Firecracker 在 125 毫秒内启动 Linux guest、开销低于 5 MiB 的指标，并提到 Kubernetes SIG Apps 的 Agent Sandbox 用预热池做亚秒启动，可插拔 gVisor 或 Kata。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "梳理 container→gVisor→Kata→Firecracker 的隔离层级，并说明为何 agent 需要硬件级边界。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "agent 运行时自己决定装什么、删什么，共享内核的容器隔离不够。"
+        },
+        {
+         "key": "值不值得",
+         "value": "值得读：做 agent 沙箱选型时可作对照；文章为二手综述，指标引自 Firecracker 官方宣称。"
         }
        ]
       }
@@ -86,71 +164,97 @@
      "emoji": "🛠️",
      "items": [
       {
-       "title": "Snowflake Cortex AI Functions 评估与优化框架：用 AI_FUNCTION_EVALUATION 衡量质量，AI_FUNCTION_OPTIMIZATION 找更便宜的配置，推理成本降 89%",
-       "url": "https://www.infoq.cn/article/0bj5ZM8xwoCCOw2jbHEM?utm_source=rss&utm_medium=article",
-       "source": "InfoQ 中文",
-       "summary": "以交友或客服类消息应用为例，消息量从数千条涨到数千万条时，用 AI 总结对话、识别主题与欺诈风险的成本会快速攀升。仅换更小模型或更短 Prompt 不能保证质量达标，团队需要一套评估方法。Snowflake 的做法是先用 AI_FUNCTION_EVALUATION 在具体场景下度量输出质量，再用 AI_FUNCTION_OPTIMIZATION 自动搜索满足质量要求且推理成本更低的模型与 Prompt 配置，初始结果不达标时也能进一步提升质量。标题称推理成本降低 89%，该数字来自厂商自述。",
+       "title": "Anthropic 的 Sholto Douglas：5.6 最聪明但对规则过度谨慎，需定期清理它自建的规则",
+       "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+       "source": "Simon Willison",
+       "summary": "Sholto Douglas 称 5.6 最聪明，但对规则、法律与护栏过于偏执，是内部生产力的最大阻碍。他的建议是定期清理模型给自己写的规则，并让它检查是否对随口提到的约束过度遵守。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "先评估、再自动搜索满足质量线的最低成本模型与 Prompt 配置。"
+         "value": "给出使用新模型时的具体维护动作：清理自建规则、检查过度遵守。"
         },
         {
          "key": "解决什么痛点",
-         "value": "降本调参靠手工试错，难以确认质量是否掉线。"
+         "value": "长期运行的 agent 会累积规则，反而限制自身表现。"
         },
         {
          "key": "值不值得",
-         "value": "值得借鉴「先定义质量度量再降本」的流程，不绑定 Snowflake；89% 为厂商示例数据，需在自己的数据上复测。"
+         "value": "值得一看，但只是一条内部引述，尚无量化数据。"
         }
        ]
       },
       {
-       "title": "学 AI 的和干业务的各忙各的：「+AI 七步法」上篇用四步从业务里挖出真场景并算清商业账",
-       "url": "https://www.infoq.cn/article/cRymTMRoB52avJ3T8l2R?utm_source=rss&utm_medium=article",
-       "source": "InfoQ 中文",
-       "summary": "作者称三年多跑了上百家企业，发现推进 AI 最常见的问题是两头脱节：老板想看账本，员工在聊工具；课程听完，回到工位仍手工核对 Excel、逐条催缺料单。文章上篇先说明为什么多数人买了桌面智能体仍只当聊天框使用，再拆解七步法的前四步（场景挖掘），要求在落地第一天就把真实场景找出来并把收益算清；下篇将讲需求澄清与工作台搭建。内容偏方法论与培训经验，案例细节有限。",
+       "title": "Memory in the Last Place：为 coding agent 设计「最后一位」记忆规则，限制坏记忆的损害",
+       "url": "https://arxiv.org/abs/2612.41406v1",
+       "source": "arXiv cs.AI",
+       "summary": "研究指出：给 coding agent 检索历史 issue 记录作记忆，不合适的记录会让它在本可独立解决的任务上失败。方法是 agent 先不带记忆尝试，只有全部尝试都未通过测试时，才在干净上下文中放入一条记录做最后一次尝试，并带预付损失账户。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "见摘要。"
+         "value": "把记忆放在流程最后一步，并设损失上限。"
         },
         {
          "key": "解决什么痛点",
-         "value": "见摘要。"
+         "value": "记忆检索的负面影响缺少逐次运行的保证。"
         },
         {
          "key": "值不值得",
-         "value": "偏资讯/观点，了解即可。"
+         "value": "思路可借鉴；是论文，需自行验证效果。"
+        }
+       ]
+      },
+      {
+       "title": "GitLab 19.6：Duo /goal 长任务、工作区子智能体与 MCP 工具三级权限",
+       "url": "https://www.infoq.cn/article/titrNZLFJDES6FWC4VKj?utm_source=rss&utm_medium=article",
+       "source": "InfoQ 中文",
+       "summary": "GitLab 19.6 在 Agentic Chat 引入 /goal，工作区子智能体正式可用，定时自动化（Beta）可从 15 分钟到每月运行。管理员可对单个 MCP 工具设 Always Allow、Always Ask、Always Deny，并有 MCP 操作审计事件；Code Review Flow 可批准或提修改，但不取代人工审批。Rapid Diffs 把首个文件显示时间从 4.5 秒降到 1.5 秒。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "把长任务、子智能体、定时流程与 MCP 权限治理放进同一平台。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "agent 权限与行为难以审计。"
+        },
+        {
+         "key": "值不值得",
+         "value": "值得看其 MCP 三级权限设计；多项为 Beta 且限 Premium/Ultimate。"
         }
        ]
       }
      ]
-    },
+    }
+   ]
+  },
+  {
+   "label": "☸️ 基础设施板块",
+   "categories": [
     {
-     "label": "💡 观点与好文",
-     "title": "💡 观点与好文",
-     "emoji": "💡",
+     "label": "云原生周边",
+     "title": "云原生周边",
+     "emoji": "☁️",
      "items": [
       {
-       "title": "2026 FDE 应用现状与人才培养实践：AI 不缺 Demo，缺把 Demo 送进生产的人",
-       "url": "https://www.infoq.cn/article/qZhIygPwtDjKYIWiKkV8?utm_source=rss&utm_medium=article",
-       "source": "InfoQ 中文",
-       "summary": "文章围绕前沿部署工程师（FDE）这一角色，讨论企业 AI 落地的瓶颈已从做出 Demo 转为把 Demo 送进生产，并介绍相应的人才培养实践。内容偏行业观察。",
+       "title": "SPIRE 1.17.0 默认签名曲线由 P-256 改为 P-384，1.16.1 已支持 ML-DSA",
+       "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
+       "source": "CNCF Blog",
+       "summary": "12 月 21 日发布的 SPIRE 1.17.0 把工作负载凭证默认椭圆曲线从 P-256 改成 P-384；显式配置 P-256 的保持不变。升级后首个 token 可能仍是 ES256，轮换后变为 ES384；只接受 ES256 的服务会在收到 ES384 token 时失败。上一版 1.16.1 已加入后量子签名 ML-DSA。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "见摘要。"
+         "value": "SPIRE 默认曲线升级，并以此说明密码敏捷性的衡量方式。"
         },
         {
          "key": "解决什么痛点",
-         "value": "见摘要。"
+         "value": "更换签名算法需要协调大量依赖服务的发布。"
         },
         {
          "key": "值不值得",
-         "value": "偏资讯/观点，了解即可。"
+         "value": "用 SPIRE 的人升级前要先确认下游验签支持 ES384。"
         }
-       ]
+       ],
+       "oss": true
       }
      ]
     }
@@ -159,21 +263,8 @@
  ],
  "flash": [
   {
-   "title": "Simon Willison：Datasette 插件的构建与发布流程（Datasette Advent Day 25），用 cookiecutter、GitHub Actions 与 Claude Code",
-   "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/"
-  },
-  {
-   "title": "Ask HN：Anthropic 会用已选择退出训练的 Claude 轨迹来构建 RL 环境吗？（244 分，165 评论，仅为社区提问）",
-   "url": "https://news.ycombinator.com/item?id=51050528"
-  },
-  {
-   "title": "量子位：腾讯云 AI 网关新版本，把模型、MCP、Agent 三类网关合一",
-   "url": "https://www.qbitai.com/2026/12/519436.html"
-  },
-  {
-   "title": "CNCF：How OpenTelemetry context survives a message broker",
-   "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt/"
+   "title": "gVisor release-20261226.0：内核 clone 时继承调度策略、ioprio 与 mempolicy",
+   "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261226.0"
   }
- ],
- "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
+ ]
 }
