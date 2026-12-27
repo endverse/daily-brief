@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI &amp; 基础设施早报 · 2026 年 12 月 26 日 · 星期六</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15130f; --paper:#e9e2d6; --red:#d7382f; --sub:#6d6459;
+    --line:#c9bfae; --card:#f3eee3; --tagbg:#e4dccc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{background:#d8cfbe}
+  body{color:var(--ink);font-family:"Noto Serif SC","Songti SC",SimSun,serif;
+    line-height:1.8;font-size:16px;
+    background:radial-gradient(circle at 30% 12%, rgba(255,255,255,.28), transparent 30%),
+      linear-gradient(135deg, rgba(21,19,15,.035) 0 1px, transparent 1px 8px),var(--paper);
+    padding:0 0 70px;}
+  .paper{max-width:680px;margin:0 auto;
+    background:radial-gradient(circle at 70% 8%, rgba(255,255,255,.22), transparent 34%),var(--paper);
+    box-shadow:0 0 40px rgba(21,19,15,.12);min-height:100vh}
+  .masthead{padding:30px 28px 22px;border-bottom:3px double var(--ink)}
+  .brandbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .issue-badge{background:var(--red);color:#fff;padding:3px 10px;font-weight:700;
+    letter-spacing:1px;border-radius:2px}
+  .title{font-size:46px;font-weight:900;letter-spacing:3px;line-height:1.15;margin:14px 0 6px;text-align:center}
+  .title .amp{color:var(--red)}
+  .dateline{text-align:center;font-size:13px;letter-spacing:4px;color:var(--sub);
+    display:flex;align-items:center;justify-content:center;gap:12px}
+  .dateline::before,.dateline::after{content:"";height:1px;width:40px;background:var(--line)}
+  .hint{text-align:center;font-size:12px;color:var(--sub);padding:12px 28px 0;letter-spacing:1px}
+  .hint b{color:var(--red)}
+  .lead{padding:20px 28px;font-size:15px;color:#3a352d;border-bottom:1px dashed var(--line);position:relative}
+  .lead .q{font-size:52px;color:var(--red);font-weight:900;line-height:0;
+    position:relative;top:14px;margin-right:4px;font-family:Georgia,serif}
+  .hot{padding:24px 28px;border-bottom:1px dashed var(--line);
+    background:linear-gradient(180deg,rgba(215,56,47,.05),transparent)}
+  .hot-kicker{display:inline-block;background:var(--ink);color:var(--paper);
+    font-size:12px;letter-spacing:3px;padding:4px 12px;font-weight:700;margin-bottom:14px}
+  .hot h2{font-size:26px;font-weight:900;line-height:1.35;margin-bottom:10px}
+  .hot h2 a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--red)}
+  .hot p{font-size:15px;color:#3a352d;margin-bottom:8px}
+  .hot .note{font-size:14px;color:var(--sub);border-left:3px solid var(--red);padding-left:12px;margin-top:10px}
+  .section{padding:22px 28px 6px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .sec-emoji{font-size:20px}
+  .sec-title{font-size:21px;font-weight:900;letter-spacing:1px}
+  .sec-en{margin-left:auto;font-size:11px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .board-label{text-align:center;font-size:13px;letter-spacing:6px;color:var(--red);
+    font-weight:700;padding:26px 0 4px;text-transform:uppercase}
+  .board-label span{border-bottom:2px solid var(--red);padding-bottom:4px}
+  .item{padding:15px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px}
+  .item:last-child{border-bottom:none}
+  .num{font-size:22px;font-weight:900;color:var(--red);line-height:1.2;min-width:30px;font-family:Georgia,serif}
+  .item-body{flex:1;min-width:0}
+  .item h3{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:5px}
+  .item h3 a{color:var(--ink);text-decoration:none}
+  .item h3 a:hover{color:var(--red)}
+  .item p{font-size:14.5px;color:#4a453c;margin-bottom:8px}
+  /* ==== 点击展开：决策导向详情（grid-rows 丝滑动画） ==== */
+  .expand{position:relative;cursor:pointer;border-radius:4px;transition:background .25s ease;padding:2px 6px;margin:0 -6px}
+  .expand:hover{background:rgba(215,56,47,.05)}
+  .expand p{font-size:14.5px;color:#4a453c;margin-bottom:0}
+  .brief-text{overflow:hidden;transition:opacity .3s ease,max-height .4s ease}
+  .detail-wrap{display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease .04s}
+  .detail-wrap>.detail-inner{overflow:hidden;min-height:0}
+  .expand.open .detail-wrap{grid-template-rows:1fr;opacity:1}
+  .expand.open .brief-text{opacity:0;max-height:0;margin:0}
+  .detail-text{font-size:14.5px;padding-top:2px}
+  .dt-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line)}
+  .dt-row:last-child{border-bottom:none}
+  .dt-key{flex-shrink:0;width:88px;font-weight:700;color:var(--red);font-size:13px;letter-spacing:1px}
+  .dt-val{flex:1;font-size:14px;color:#3a352d;line-height:1.7}
+  .toggle{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--red);
+    letter-spacing:1px;font-weight:500;user-select:none;margin-top:6px}
+  .toggle .chev{transition:transform .35s cubic-bezier(.22,.61,.36,1);display:inline-block}
+  .expand.open .toggle .chev{transform:rotate(180deg)}
+  .expand.open .toggle .lbl-more{display:none}
+  .toggle .lbl-less{display:none}
+  .expand.open .toggle .lbl-less{display:inline}
+  .meta{font-size:12px;color:var(--sub);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .tag{background:var(--tagbg);color:#6a5f4d;padding:2px 9px;border-radius:2px;font-size:11px;letter-spacing:1px}
+  .tag.oss{background:#dfe8d8;color:#4a6b3a}
+  .src{color:var(--red);text-decoration:none;font-weight:500}
+  .src::after{content:" ↗";font-size:10px}
+  .flash{padding:20px 28px}
+  .flash-title{font-size:15px;font-weight:900;letter-spacing:2px;margin-bottom:10px;color:var(--sub)}
+  .flash ul{list-style:none}
+  .flash li{font-size:14px;padding:7px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px}
+  .flash li::before{content:"▪";color:var(--red);flex-shrink:0}
+  .flash li a{color:var(--ink);text-decoration:none}
+  .flash li a:hover{color:var(--red);text-decoration:underline}
+  .footer{padding:28px;text-align:center;border-top:3px double var(--ink);margin-top:14px}
+  .footer .logo{font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+  .footer .logo .amp{color:var(--red)}
+  .footer p{font-size:12px;color:var(--sub);letter-spacing:1px;line-height:1.9}
+  @media (max-width:480px){.title{font-size:36px}.hot h2{font-size:22px}
+    .section,.masthead,.lead,.hot,.flash{padding-left:20px;padding-right:20px}.dt-key{width:72px}}
+</style>
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="brandbar"><span></span><span class="issue-badge">第 091 期</span></div>
+    <h1 class="title">AI &amp; 基础设施早报</h1>
+    <div class="dateline">2026 年 12 月 26 日 · 星期六</div>
+  </header>
+  <div class="hint">👆 点击任意条目摘要区域，展开「值不值得深入」的判断</div>
+  <div class="lead"><span class="q">“</span>今天的主线是「agent 的运行方式在变」：Claude Code 创始人公开云端并行、verify Skill 与周度 Routines 的完整工作流；Docker、E2B、Vercel 都把 agent 放进 Firecracker microVM；GitHub 发布代理主机协议，让会话在编辑器、手机与云之间续跑。模型侧，蚂蚁开源 Ling-3.3-flash，OpenAI 以 Voyager 计划小范围开放 GPT-Ada。</div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">Claude Code 创始人 Boris Cherny 公开 12 项最新工作流：任务上云、Auto 模式、verify Skill 与周度 Routines</a></h2>
+    <p>Boris Cherny 在 12 月 24 日于 X 公开 12 项 Claude Code 用法，帖子浏览量超过 350 万。他半年前把全部工作迁到云端，Claude 可连续运行数小时到数周，不再受笔记本常开、多份仓库副本与本地编译卡死的限制。他用 Claude Code Projects 让主智能体协调多个子 Agent，只在需要人工时才介入；Auto 模式由另一个 Claude 判断工具调用是否放行。他建议写一个 verify Skill 放进 .claude/skills/，让 Claude 用 iOS 模拟器、Chrome 扩展或 Docker 环境自己端到端验证成果，并把清理死代码、修复不稳定测试、优化 CI 等维护任务设成每周 Routines。给任务只交代目标和验收口径，不逐步限定动作；同时接入 GitHub、Datadog、Slack、BigQuery 等 MCP，并把 docs/PRODUCT.md、docs/DESIGN.md 等产品原则写进仓库。</p>
+    <div class="note">要点：12 月 24 日公开 12 项工作流；Anthropic 内部 Claude 合并代码占比接近 100%，路线图周期从 6 个月缩到 1 个月后取消；核心做法是云端运行、verify Skill、周度 Routines 与 MCP 上下文。</div>
+  </div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://www.infoq.cn/article/SvWcFIumwMF1QyuHVjx3?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">OpenAI 推出 Voyager 合作计划，向部分企业开放内部模型 GPT-Ada</a></h2>
+    <p>12 月 21 日 OpenAI 发布 Voyager 前沿合作计划，向 AMD、Shopify、Epic Games 等少数企业与机构开放内部模型 GPT-Ada。官方展示：从书面规格设计 64 位乱序 RISC-V 内核，90% 的设计满足全部要求并超过参考内核；在 SemiAnalysis 的 GDPx 芯片设计测试中得 37.1 分，Claude Fable 5.2 为 15.6 分。用 GPT-Ada 驱动的多智能体改写 Kimi K3.1-Pro 的 GPU 内核后，AMD MI355X 的单位美元推理产出超过运行最佳公开实现的 GB300 NVL72，同等流量的硬件投入可从 1 亿美元降至 2800 万美元。</p>
+    <div class="note">要点：12 月 21 日发布；GPT-Ada 暂只向 AMD、Shopify、Epic Games 等企业与研究机构开放；GDPx 芯片设计得分 37.1，硬件预算最低降至原来的 28%。</div>
+  </div>
+  <div class="board-label"><span>🤖 AI 板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧠</span><span class="sec-title">🧠 模型与研究</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">蚂蚁百灵开源 Ling-3.3-flash：5600 亿 MoE、激活 250 亿、100 万上下文</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>12 月 26 日开源的原生多模态模型，MoE 总参数 5600 亿、每 Token 激活 250 亿，支持 100 万 Token 上下文。Artificial Analysis 智能指数从上一代 30 分升到 41 分，单任务平均输出 Token 由 26.7 万降到 19.5 万（约 -27%）。AutomationBench-AA v1.5 平均目标完成度 78.7%，Terminal-Bench 4.1 得 61.1%，已适配平头哥真武芯片。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">开源 Flash 级多模态 MoE，面向长时间 agent 任务，带 Token 用量下降的数据。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">agent 场景下模型质量、Token 成本与响应速度需要同时兼顾。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得关注：评测多为官方与 AA 数据，上述排名为发布时自述；5600 亿总参数本地部署门槛高。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.41450" target="_blank" rel="noopener">RSIBench：agent 能否改进自己的 harness？Claude Opus 5 在留出任务上提升 8.33 个百分点</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>RSIBench 让 agent 用任务轨迹修改开源 Pi harness、权重固定，只有训练任务变好才替换，并在留出任务上评估。7 个模型、100 个任务覆盖 Terminal、环境学习、软件工程与科学四类。Claude Opus 5 的 RSI lift 为 +8.33pp，GPT-5.5 仅 +0.55pp 且在 Science 留出任务上下降 8.33pp。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">提供「harness 自我改进」的留出集评测方法，量化跨领域迁移。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">自我改进常只在训练任务上有效，缺少泛化评估。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">对做 agent harness 的人有参考价值；仍是论文级结果，任务规模仅 100。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://huggingface.co/papers/2612.41450" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧭</span><span class="sec-title">🧭 Agent 工具链</span></div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">GitHub 推出代理主机协议 AHP：让 agent 会话在编辑器、手机与云之间续跑</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>AHP 是开放协议，把 agent 会话与单个客户端解耦，解决扩展内运行的 agent 在编辑器关闭或重启后停止的问题。协议用 URI 标识通道，必需 root、session、chat，可选终端、MCP 扩展与 OpenTelemetry；客户端发有序操作，主机作为状态权威广播更新，断网后重放队列。GitHub 基于 Copilot SDK 做了 TypeScript 的 VS Code 主机与 Rust 的云端主机，库已提供 Rust、TypeScript、Kotlin、Swift、.NET、Go 版本。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">定义 agent 会话的共享状态与通道协议，多端可接入同一会话。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">agent 生命周期被编辑器窗口绑死，手机、云端无法接续。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得读规范：和 Orca 这类多端 agent 工作台思路相近；目前主要服务 Copilot 生态。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🏖️</span><span class="sec-title">🏖️ 沙箱与运行时</span></div>
+    <div class="item">
+      <div class="num">04</div>
+      <div class="item-body">
+        <h3><a href="https://www.startuphub.ai/ai-news/artificial-intelligence/2026/docker-picks-microvms-as-the-agent-boundary" target="_blank" rel="noopener">Docker Sandboxes 以 microVM 取代容器作为 agent 边界，E2B、Vercel Sandbox 同样用 Firecracker</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Docker Sandboxes 让每个 AI agent 运行在 microVM 而不是容器里，E2B 与 Vercel Sandbox 也是每个会话一个 Firecracker microVM。Docker 的理由是「LLM 自己决定安全边界不是安全模型，边界必须来自基础设施」，因为同节点容器共用一个内核，runc CVE-2019-5736、CVE-2024-21626 都曾导致逃逸。文中给出 Firecracker 在 125 毫秒内启动 Linux guest、开销低于 5 MiB 的指标，并提到 Kubernetes SIG Apps 的 Agent Sandbox 用预热池做亚秒启动，可插拔 gVisor 或 Kata。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">梳理 container→gVisor→Kata→Firecracker 的隔离层级，并说明为何 agent 需要硬件级边界。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">agent 运行时自己决定装什么、删什么，共享内核的容器隔离不够。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得读：做 agent 沙箱选型时可作对照；文章为二手综述，指标引自 Firecracker 官方宣称。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.startuphub.ai/ai-news/artificial-intelligence/2026/docker-picks-microvms-as-the-agent-boundary" target="_blank" rel="noopener">StartupHub</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🛠️</span><span class="sec-title">🛠️ AI 工程落地</span></div>
+    <div class="item">
+      <div class="num">05</div>
+      <div class="item-body">
+        <h3><a href="https://simonwillison.net/2026/Dec/26/sholto-douglas/" target="_blank" rel="noopener">Anthropic 的 Sholto Douglas：5.6 最聪明但对规则过度谨慎，需定期清理它自建的规则</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Sholto Douglas 称 5.6 最聪明，但对规则、法律与护栏过于偏执，是内部生产力的最大阻碍。他的建议是定期清理模型给自己写的规则，并让它检查是否对随口提到的约束过度遵守。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">给出使用新模型时的具体维护动作：清理自建规则、检查过度遵守。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">长期运行的 agent 会累积规则，反而限制自身表现。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得一看，但只是一条内部引述，尚无量化数据。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://simonwillison.net/2026/Dec/26/sholto-douglas/" target="_blank" rel="noopener">Simon Willison</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">06</div>
+      <div class="item-body">
+        <h3><a href="https://arxiv.org/abs/2612.41406v1" target="_blank" rel="noopener">Memory in the Last Place：为 coding agent 设计「最后一位」记忆规则，限制坏记忆的损害</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>研究指出：给 coding agent 检索历史 issue 记录作记忆，不合适的记录会让它在本可独立解决的任务上失败。方法是 agent 先不带记忆尝试，只有全部尝试都未通过测试时，才在干净上下文中放入一条记录做最后一次尝试，并带预付损失账户。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">把记忆放在流程最后一步，并设损失上限。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">记忆检索的负面影响缺少逐次运行的保证。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">思路可借鉴；是论文，需自行验证效果。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://arxiv.org/abs/2612.41406v1" target="_blank" rel="noopener">arXiv cs.AI</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">07</div>
+      <div class="item-body">
+        <h3><a href="https://www.infoq.cn/article/titrNZLFJDES6FWC4VKj?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">GitLab 19.6：Duo /goal 长任务、工作区子智能体与 MCP 工具三级权限</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>GitLab 19.6 在 Agentic Chat 引入 /goal，工作区子智能体正式可用，定时自动化（Beta）可从 15 分钟到每月运行。管理员可对单个 MCP 工具设 Always Allow、Always Ask、Always Deny，并有 MCP 操作审计事件；Code Review Flow 可批准或提修改，但不取代人工审批。Rapid Diffs 把首个文件显示时间从 4.5 秒降到 1.5 秒。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">把长任务、子智能体、定时流程与 MCP 权限治理放进同一平台。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">agent 权限与行为难以审计。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得看其 MCP 三级权限设计；多项为 Beta 且限 Premium/Ultimate。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://www.infoq.cn/article/titrNZLFJDES6FWC4VKj?utm_source=rss&amp;utm_medium=article" target="_blank" rel="noopener">InfoQ 中文</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="board-label"><span>☸️ 基础设施板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">☁️</span><span class="sec-title">云原生周边</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/" target="_blank" rel="noopener">SPIRE 1.17.0 默认签名曲线由 P-256 改为 P-384，1.16.1 已支持 ML-DSA</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>12 月 21 日发布的 SPIRE 1.17.0 把工作负载凭证默认椭圆曲线从 P-256 改成 P-384；显式配置 P-256 的保持不变。升级后首个 token 可能仍是 ES256，轮换后变为 ES384；只接受 ES256 的服务会在收到 ES384 token 时失败。上一版 1.16.1 已加入后量子签名 ML-DSA。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">SPIRE 默认曲线升级，并以此说明密码敏捷性的衡量方式。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">更换签名算法需要协调大量依赖服务的发布。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">用 SPIRE 的人升级前要先确认下游验签支持 ES384。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/" target="_blank" rel="noopener">CNCF Blog</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="flash">
+    <div class="flash-title">⚡ 快讯速览</div>
+    <ul>
+      <li><a href="https://github.com/gvisor/gvisor/releases/tag/release-20261226.0" target="_blank" rel="noopener">gVisor release-20261226.0：内核 clone 时继承调度策略、ioprio 与 mempolicy</a></li>
+    </ul>
+  </div>
+  <footer class="footer">
+    <div class="logo">AI &amp; 基础设施早报</div>
+    <p>由 Hermes 自动汇编 · 每日 08:30 更新</p>
+  </footer>
+</div>
+<script>
+function toggleExpand(el){ el.classList.toggle('open'); }
+</script>
+</body>
+</html>
