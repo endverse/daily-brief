@@ -1,53 +1,78 @@
 {
  "brand": "AI & 基础设施早报",
- "date_label": "2026 年 12 月 26 日 · 星期六",
- "issue": 91,
- "lead": "今天的主线是「agent 的运行方式在变」：Claude Code 创始人公开云端并行、verify Skill 与周度 Routines 的完整工作流；Docker、E2B、Vercel 都把 agent 放进 Firecracker microVM；GitHub 发布代理主机协议，让会话在编辑器、手机与云之间续跑。模型侧，蚂蚁开源 Ling-3.3-flash，OpenAI 以 Voyager 计划小范围开放 GPT-Ada。",
+ "date_label": "2026 年 12 月 27 日 · 星期日",
+ "issue": 92,
+ "lead": "今天是年末休整日，新增素材偏少。观点面，Armin Ronacher 的年终复盘讨论资深开源工程师为何不该退出 agent 化开发的讨论；沙箱方面有一篇梳理 Firecracker、gVisor、E2B、microsandbox 的选型指南；论文侧关注多 agent 提示感染的信息流防御与 KV cache 压缩。Claude 封号与 AUP 今天没有新的官方变更。",
  "hint": "👆 点击任意条目摘要区域，展开「值不值得深入」的判断",
  "highlights": [
   {
-   "title": "Claude Code 创始人 Boris Cherny 公开 12 项最新工作流：任务上云、Auto 模式、verify Skill 与周度 Routines",
-   "url": "https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO?utm_source=rss&utm_medium=article",
-   "source": "InfoQ 中文",
-   "summary": "Boris Cherny 在 12 月 24 日于 X 公开 12 项 Claude Code 用法，帖子浏览量超过 350 万。他半年前把全部工作迁到云端，Claude 可连续运行数小时到数周，不再受笔记本常开、多份仓库副本与本地编译卡死的限制。他用 Claude Code Projects 让主智能体协调多个子 Agent，只在需要人工时才介入；Auto 模式由另一个 Claude 判断工具调用是否放行。他建议写一个 verify Skill 放进 .claude/skills/，让 Claude 用 iOS 模拟器、Chrome 扩展或 Docker 环境自己端到端验证成果，并把清理死代码、修复不稳定测试、优化 CI 等维护任务设成每周 Routines。给任务只交代目标和验收口径，不逐步限定动作；同时接入 GitHub、Datadog、Slack、BigQuery 等 MCP，并把 docs/PRODUCT.md、docs/DESIGN.md 等产品原则写进仓库。",
+   "title": "Armin Ronacher 年终复盘 agentic engineering：开源社区不该退出这场讨论",
+   "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+   "source": "Simon Willison",
+   "summary": "Simon Willison 12 月 27 日转评 Armin Ronacher 的年终长文，内容是对 agentic engineering 现状与下一步的复盘。Armin 指出，他过去共事、学习的许多人选择了不参与这一新做法，有些前同事觉得他“走偏了”。他认为这项技术会冲击 Python、Rust、JavaScript 等各个社区，而这些社区的经验与声音恰恰最需要参与讨论。文章还提到，开源与自由软件长期争取的宽松授权已经赢得胜利，但模型在公开信息上训练、先行公司逐步关门的新环境，要求社区重新定位。Simon 表示认同其担忧，称这篇值得慢读。",
    "detail": [
     {
      "key": "能做什么",
-     "value": "给出一套可照抄的云端 agent 工作法：Projects 并行、Auto 模式减少确认、verify Skill 自验证、Routines 定期维护、MCP 补足上下文。"
+     "value": "梳理资深工程师对 agent 化开发的立场、顾虑与社区层面的应对方向，不涉及具体工具操作。"
     },
     {
      "key": "解决什么痛点",
-     "value": "单人同时盯多个会话、本地资源被占满、每步都要点确认，以及 agent 自己无法确认改动是否真的可用。"
+     "value": "工程团队内部对 agent 化开发存在分歧、缺乏来自经验丰富者的反馈这一组织层面的痛点。"
     },
     {
      "key": "值不值得",
-     "value": "值得细读：verify Skill 与「把原则写进仓库」两点可直接落到自己的 agent 流程；但路线图取消、代码近 100% 由 AI 完成是 Anthropic 内部语境，不能直接套用。"
+     "value": "值得读原文：属于观点与方法论，没有基准数据或可复现流程；价值在于理解资深开源维护者的立场，用于团队讨论而非直接落地。"
     }
    ],
+   "oss": false,
    "tag": "AI 落地实践",
-   "note": "要点：12 月 24 日公开 12 项工作流；Anthropic 内部 Claude 合并代码占比接近 100%，路线图周期从 6 个月缩到 1 个月后取消；核心做法是云端运行、verify Skill、周度 Routines 与 MCP 上下文。"
+   "note": "要点：Armin Ronacher 年终复盘 agentic engineering，呼吁经验丰富的开源工程师参与讨论。"
   },
   {
-   "title": "OpenAI 推出 Voyager 合作计划，向部分企业开放内部模型 GPT-Ada",
-   "url": "https://www.infoq.cn/article/SvWcFIumwMF1QyuHVjx3?utm_source=rss&utm_medium=article",
-   "source": "InfoQ 中文",
-   "summary": "12 月 21 日 OpenAI 发布 Voyager 前沿合作计划，向 AMD、Shopify、Epic Games 等少数企业与机构开放内部模型 GPT-Ada。官方展示：从书面规格设计 64 位乱序 RISC-V 内核，90% 的设计满足全部要求并超过参考内核；在 SemiAnalysis 的 GDPx 芯片设计测试中得 37.1 分，Claude Fable 5.2 为 15.6 分。用 GPT-Ada 驱动的多智能体改写 Kimi K3.1-Pro 的 GPU 内核后，AMD MI355X 的单位美元推理产出超过运行最佳公开实现的 GB300 NVL72，同等流量的硬件投入可从 1 亿美元降至 2800 万美元。",
+   "title": "2026 年如何给 AI agent 做沙箱：Firecracker、gVisor 与隔离策略对照",
+   "url": "https://dev.to/aiagentengineering/how-to-sandbox-ai-agents-in-2026-firecracker-gvisor-runtimes-isolation-strategies-14pk",
+   "source": "DEV Community",
+   "summary": "这篇指南的核心判断是：共享内核的 Docker/runc 容器已不足以运行不可信的 agent 代码，应把模型生成或用户提交的代码当作敌对代码。作者把市场分成三层：Firecracker、gVisor、微软 LiteBox 等原语适合自建机群；E2B（托管 API）与 microsandbox（自托管）属于可嵌入运行时；Daytona、Modal、Northflank 属于托管平台，适合需要 GPU、数据本地执行或零运维的场景。Google Agent Sandbox 被归为混合方案，面向已有 Kubernetes 集群、想要预热池和开源方案的团队。文中还给出从容器到 microVM 的五级隔离谱系，逐级说明性能开销与边界强度的取舍。注意：原文发布于 2 月、7 月编辑过，并非今日新发布，各产品的价格与许可细节需以官方文档为准。",
    "detail": [
     {
      "key": "能做什么",
-     "value": "GPT-Ada 能自主协调多个 agent 重写 GPU 内核、调度计算，并在芯片设计等长链条任务上给出可验证结果。"
+     "value": "给出选型框架：按“自建原语 / 嵌入运行时 / 托管平台”三层，对照 Firecracker、gVisor、E2B、microsandbox、Daytona 等方案的适用场景。"
     },
     {
      "key": "解决什么痛点",
-     "value": "存量硬件的软件优化空间过去要靠大量底层工程师，现在可用模型规模化挖掘。"
+     "value": "agent 要执行任意代码，团队不清楚应选容器、gVisor 还是 microVM，以及自建还是托管的取舍。"
     },
     {
      "key": "值不值得",
-     "value": "值得跟踪：数据来自 OpenAI 自测（经 SemiAnalysis 验证），模型暂不公开，且比较对象是「深度优化软件 vs 公开实现」，不能直接推出旧卡更划算。"
+     "value": "值得作为选型入门：分层清晰，但属于综述且为旧文，发布时间早于今天，部分厂商信息（如 Daytona 许可）有出入，落地前应核对官方资料。"
     }
    ],
-   "tag": "大模型",
-   "note": "要点：12 月 21 日发布；GPT-Ada 暂只向 AMD、Shopify、Epic Games 等企业与研究机构开放；GDPx 芯片设计得分 37.1，硬件预算最低降至原来的 28%。"
+   "oss": false,
+   "tag": "沙箱",
+   "note": "要点：共享内核容器不足以隔离不可信 agent 代码；原语、嵌入运行时、托管平台三层选型；旧文新读。"
+  },
+  {
+   "title": "多智能体“提示感染”：用信息流控制挡住跨 agent 传播的注入",
+   "url": "https://huggingface.co/papers/2612.37946",
+   "source": "HuggingFace Papers",
+   "summary": "多智能体系统里，一个被注入的载荷可以借 agent 之间的日常消息扩散，论文称之为 prompt infection，可导致数据外泄和越权操作。现有的架构级防御如 FIDES、CaMeL，只能在单个 agent 内部执行信息流控制（IFC）。这篇论文把 IFC 扩展到多 agent 之间，让信息的来源与敏感标签随 agent 间消息一起传递，而不再依赖对彼此的默认信任。",
+   "detail": [
+    {
+     "key": "能做什么",
+     "value": "把 IFC 思路从单 agent 扩展到多 agent 的消息通道，限制被污染信息在 agent 间的流向。"
+    },
+    {
+     "key": "解决什么痛点",
+     "value": "多个 agent 互相转发消息时，一次注入就能沿信任链扩散，单 agent 防御覆盖不到。"
+    },
+    {
+     "key": "值不值得",
+     "value": "值得关注：做多 agent 编排的团队可参考其威胁模型；仍是论文阶段，摘要未给出落地性能开销。"
+    }
+   ],
+   "oss": false,
+   "tag": "安全",
+   "note": "要点：用信息流控制阻断多 agent 之间的提示感染，扩展 FIDES、CaMeL 的单 agent 范围。"
   }
  ],
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新",
@@ -61,45 +86,137 @@
      "emoji": "🧠",
      "items": [
       {
-       "title": "蚂蚁百灵开源 Ling-3.3-flash：5600 亿 MoE、激活 250 亿、100 万上下文",
-       "url": "https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te?utm_source=rss&utm_medium=article",
-       "source": "InfoQ 中文",
-       "summary": "12 月 26 日开源的原生多模态模型，MoE 总参数 5600 亿、每 Token 激活 250 亿，支持 100 万 Token 上下文。Artificial Analysis 智能指数从上一代 30 分升到 41 分，单任务平均输出 Token 由 26.7 万降到 19.5 万（约 -27%）。AutomationBench-AA v1.5 平均目标完成度 78.7%，Terminal-Bench 4.1 得 61.1%，已适配平头哥真武芯片。",
+       "title": "The 2KB Token：把全层 KV 压成共享 2KB 码，在 Triton 核内直接注意力",
+       "url": "https://huggingface.co/papers/2612.40502",
+       "source": "HuggingFace Papers",
+       "summary": "长上下文推理受限于 KV cache：在 Qwen3-4B 上每个 token 的 K/V 以 bf16 存储要 147 KB，24 GB 显卡只能同时跑 4 个 32k 序列（Llama-3.1-8B 仅 2 个）。论文把一个 token 所有层的 K/V 压缩 64–72 倍成一个共享的 2 KB int4 码，并在融合 Triton 核中直接对其做注意力，无需解压回 bf16。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "开源 Flash 级多模态 MoE，面向长时间 agent 任务，带 Token 用量下降的数据。"
+         "value": "给出一种跨层共享的 KV 压缩与免解压注意力方案，显著降低显存占用。"
         },
         {
          "key": "解决什么痛点",
-         "value": "agent 场景下模型质量、Token 成本与响应速度需要同时兼顾。"
+         "value": "KV cache 占满显存，限制并发长上下文序列数。"
         },
         {
          "key": "值不值得",
-         "value": "值得关注：评测多为官方与 AA 数据，上述排名为发布时自述；5600 亿总参数本地部署门槛高。"
+         "value": "值得跟踪：压缩倍数很高，但摘要未给出精度损失的完整结果，需读正文再判断。"
+        }
+       ],
+       "oss": false
+      },
+      {
+       "title": "3DGameAgentBench：多轮需求变更下评测 coding agent 做 3D 游戏",
+       "url": "https://huggingface.co/papers/2612.41291",
+       "source": "HuggingFace Papers",
+       "summary": "该基准跟踪 65 个浏览器 3D 游戏、共 529 条用户请求。用户会在多轮对话里新增、修改或撤回需求，只测最新请求会漏掉被破坏的旧功能，而复用全部旧测试又会惩罚用户主动撤回的变更。基准根据请求历史为每个保存的构建生成对应测试。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "评测 coding agent 在需求持续变化时是否保持既有功能。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "常规基准只测一次性任务，无法反映多轮改需求的回归问题。"
+        },
+        {
+         "key": "值不值得",
+         "value": "对做 agent 评测的人有参考价值；仅限浏览器 3D 游戏场景。"
+        }
+       ],
+       "oss": false
+      },
+      {
+       "title": "RSI-Galaxy：让 agent 递归改进自己的 harness（提示、规划、工具、记忆）",
+       "url": "https://huggingface.co/papers/2612.41368",
+       "source": "HuggingFace Papers",
+       "summary": "论文认为长链条工具使用任务的可靠性取决于外围 harness，即提示、规划、工具、记忆与上下文工程。RSI-Galaxy 把自我改进分成三个耦合阶段，其中 Evolve 阶段把不变的机制固定在可插拔的固定主循环里。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "提出 harness 自进化框架，将不变机制与可演化部分分离。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "手工调 harness 成本高且难复用。"
+        },
+        {
+         "key": "值不值得",
+         "value": "属于研究探索；摘要信息有限，需读全文评估效果。"
+        }
+       ],
+       "oss": false
+      },
+      {
+       "title": "State in Plain Words：agent 交接时，自然语言如何改写“工作状态”",
+       "url": "https://huggingface.co/papers/2612.40097",
+       "source": "HuggingFace Papers",
+       "summary": "LLM agent 在接力工作时要决定向下一阶段传递什么，而此时还不知道后续什么重要。每次交接都会对信息做选择、压缩与重组，原始记录不可见后，下一阶段只能依据上一阶段的转述。论文研究语言形式如何影响交接后的工作。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "研究 agent 之间用自然语言传递状态时的信息损耗。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "多阶段 agent 接力时，关键细节在摘要中丢失。"
+        },
+        {
+         "key": "值不值得",
+         "value": "对设计 handoff/记忆格式的人有启发；摘要未给量化结论。"
+        }
+       ],
+       "oss": false
+      }
+     ]
+    },
+    {
+     "label": "🧩 Agent & Skill",
+     "title": "🧩 Agent & Skill",
+     "emoji": "🧩",
+     "items": [
+      {
+       "title": "linkedin-skills：12 个面向 LinkedIn 的 Claude Code / Codex skill",
+       "url": "https://github.com/sergebulaev/linkedin-skills",
+       "source": "GitHub Trending",
+       "summary": "仓库提供 12 个同时适用于 Claude Code 与 Codex 的 skill，覆盖写作贴文、撰写评论、分析信息流与规划发布节奏，全部在终端中运行，MIT 许可。可作为“把垂直工作流封装成 skill”的参考样例。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "用 skill 封装社交内容工作流。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "重复性的内容运营任务。"
+        },
+        {
+         "key": "值不值得",
+         "value": "可借鉴 skill 组织方式；内容质量未验证。"
         }
        ],
        "oss": true
       },
       {
-       "title": "RSIBench：agent 能否改进自己的 harness？Claude Opus 5 在留出任务上提升 8.33 个百分点",
-       "url": "https://huggingface.co/papers/2612.41450",
-       "source": "HuggingFace Papers",
-       "summary": "RSIBench 让 agent 用任务轨迹修改开源 Pi harness、权重固定，只有训练任务变好才替换，并在留出任务上评估。7 个模型、100 个任务覆盖 Terminal、环境学习、软件工程与科学四类。Claude Opus 5 的 RSI lift 为 +8.33pp，GPT-5.5 仅 +0.55pp 且在 Science 留出任务上下降 8.33pp。",
+       "title": "agent-sprite-forge：用 agent skill 生成 2D 游戏素材乃至浏览器可玩的小游戏",
+       "url": "https://github.com/0x0funky/agent-sprite-forge",
+       "source": "GitHub Trending",
+       "summary": "这组 agent skill 把一句需求转成 2D 游戏美术：角色、动作、地图，现在还能生成可在浏览器中游玩的完整游戏。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "提供「harness 自我改进」的留出集评测方法，量化跨领域迁移。"
+         "value": "把美术与游戏原型生成封装为 skill。"
         },
         {
          "key": "解决什么痛点",
-         "value": "自我改进常只在训练任务上有效，缺少泛化评估。"
+         "value": "独立开发者缺少美术资源。"
         },
         {
          "key": "值不值得",
-         "value": "对做 agent harness 的人有参考价值；仍是论文级结果，任务规模仅 100。"
+         "value": "可作为 skill 设计案例；产出质量需自行试用。"
         }
-       ]
+       ],
+       "oss": true
       }
      ]
     },
@@ -109,22 +226,22 @@
      "emoji": "🧭",
      "items": [
       {
-       "title": "GitHub 推出代理主机协议 AHP：让 agent 会话在编辑器、手机与云之间续跑",
-       "url": "https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K?utm_source=rss&utm_medium=article",
-       "source": "InfoQ 中文",
-       "summary": "AHP 是开放协议，把 agent 会话与单个客户端解耦，解决扩展内运行的 agent 在编辑器关闭或重启后停止的问题。协议用 URI 标识通道，必需 root、session、chat，可选终端、MCP 扩展与 OpenTelemetry；客户端发有序操作，主机作为状态权威广播更新，断网后重放队列。GitHub 基于 Copilot SDK 做了 TypeScript 的 VS Code 主机与 Rust 的云端主机，库已提供 Rust、TypeScript、Kotlin、Swift、.NET、Go 版本。",
+       "title": "agegr/pi-web：pi coding agent 的 Web 界面",
+       "url": "https://github.com/agegr/pi-web",
+       "source": "GitHub Trending",
+       "summary": "GitHub 趋势项目，为 pi coding agent 提供 Web UI。仓库描述只有一句话，今天未做进一步验证，能力范围与成熟度需自行查看 README。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "定义 agent 会话的共享状态与通道协议，多端可接入同一会话。"
+         "value": "为 pi agent 提供浏览器端操作界面。"
         },
         {
          "key": "解决什么痛点",
-         "value": "agent 生命周期被编辑器窗口绑死，手机、云端无法接续。"
+         "value": "终端之外缺少可视化交互入口。"
         },
         {
          "key": "值不值得",
-         "value": "值得读规范：和 Orca 这类多端 agent 工作台思路相近；目前主要服务 Copilot 生态。"
+         "value": "仅作线索，信息有限。"
         }
        ],
        "oss": true
@@ -137,124 +254,81 @@
      "emoji": "🏖️",
      "items": [
       {
-       "title": "Docker Sandboxes 以 microVM 取代容器作为 agent 边界，E2B、Vercel Sandbox 同样用 Firecracker",
-       "url": "https://www.startuphub.ai/ai-news/artificial-intelligence/2026/docker-picks-microvms-as-the-agent-boundary",
-       "source": "StartupHub",
-       "summary": "Docker Sandboxes 让每个 AI agent 运行在 microVM 而不是容器里，E2B 与 Vercel Sandbox 也是每个会话一个 Firecracker microVM。Docker 的理由是「LLM 自己决定安全边界不是安全模型，边界必须来自基础设施」，因为同节点容器共用一个内核，runc CVE-2019-5736、CVE-2024-21626 都曾导致逃逸。文中给出 Firecracker 在 125 毫秒内启动 Linux guest、开销低于 5 MiB 的指标，并提到 Kubernetes SIG Apps 的 Agent Sandbox 用预热池做亚秒启动，可插拔 gVisor 或 Kata。",
+       "title": "lusor：在云端规模化部署真实 iPhone 与 Android 设备供 agent 使用",
+       "url": "https://github.com/lusor-ai/lusor",
+       "source": "GitHub Trending",
+       "summary": "项目定位是把 agent 带到移动端，在云中部署真实的 iPhone 与 Android 设备。属于“agent 运行环境”类基础设施，与代码沙箱不同，面向的是真机操作。仓库描述有限，今天未验证其隔离与计费方式。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "梳理 container→gVisor→Kata→Firecracker 的隔离层级，并说明为何 agent 需要硬件级边界。"
+         "value": "为 agent 提供云端真机环境。"
         },
         {
          "key": "解决什么痛点",
-         "value": "agent 运行时自己决定装什么、删什么，共享内核的容器隔离不够。"
+         "value": "移动端自动化测试与 agent 操作缺少真机资源。"
         },
         {
          "key": "值不值得",
-         "value": "值得读：做 agent 沙箱选型时可作对照；文章为二手综述，指标引自 Firecracker 官方宣称。"
+         "value": "仅作线索，需进一步核实。"
         }
-       ]
+       ],
+       "oss": true
       }
      ]
     },
     {
-     "label": "🛠️ AI 工程落地",
-     "title": "🛠️ AI 工程落地",
-     "emoji": "🛠️",
+     "label": "🛡️ 安全与治理",
+     "title": "🛡️ 安全与治理",
+     "emoji": "🛡️",
      "items": [
       {
-       "title": "Anthropic 的 Sholto Douglas：5.6 最聪明但对规则过度谨慎，需定期清理它自建的规则",
-       "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
-       "source": "Simon Willison",
-       "summary": "Sholto Douglas 称 5.6 最聪明，但对规则、法律与护栏过于偏执，是内部生产力的最大阻碍。他的建议是定期清理模型给自己写的规则，并让它检查是否对随口提到的约束过度遵守。",
+       "title": "BenchImpossible：通用 coding agent 能否从侧信道里“读出”信息",
+       "url": "https://huggingface.co/papers/2612.39025",
+       "source": "HuggingFace Papers",
+       "summary": "论文构造 BenchImpossible 基准，测试一个通用 coding agent 能否从电表、零食袋、AI 回复节奏等侧信道里提取信息，这类工作传统上需要专门知识。",
        "detail": [
         {
          "key": "能做什么",
-         "value": "给出使用新模型时的具体维护动作：清理自建规则、检查过度遵守。"
+         "value": "评测 coding agent 做侧信道分析的能力。"
         },
         {
          "key": "解决什么痛点",
-         "value": "长期运行的 agent 会累积规则，反而限制自身表现。"
+         "value": "侧信道攻击门槛因 agent 而下降的风险评估。"
         },
         {
          "key": "值不值得",
-         "value": "值得一看，但只是一条内部引述，尚无量化数据。"
-        }
-       ]
-      },
-      {
-       "title": "Memory in the Last Place：为 coding agent 设计「最后一位」记忆规则，限制坏记忆的损害",
-       "url": "https://arxiv.org/abs/2612.41406v1",
-       "source": "arXiv cs.AI",
-       "summary": "研究指出：给 coding agent 检索历史 issue 记录作记忆，不合适的记录会让它在本可独立解决的任务上失败。方法是 agent 先不带记忆尝试，只有全部尝试都未通过测试时，才在干净上下文中放入一条记录做最后一次尝试，并带预付损失账户。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "把记忆放在流程最后一步，并设损失上限。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "记忆检索的负面影响缺少逐次运行的保证。"
-        },
-        {
-         "key": "值不值得",
-         "value": "思路可借鉴；是论文，需自行验证效果。"
-        }
-       ]
-      },
-      {
-       "title": "GitLab 19.6：Duo /goal 长任务、工作区子智能体与 MCP 工具三级权限",
-       "url": "https://www.infoq.cn/article/titrNZLFJDES6FWC4VKj?utm_source=rss&utm_medium=article",
-       "source": "InfoQ 中文",
-       "summary": "GitLab 19.6 在 Agentic Chat 引入 /goal，工作区子智能体正式可用，定时自动化（Beta）可从 15 分钟到每月运行。管理员可对单个 MCP 工具设 Always Allow、Always Ask、Always Deny，并有 MCP 操作审计事件；Code Review Flow 可批准或提修改，但不取代人工审批。Rapid Diffs 把首个文件显示时间从 4.5 秒降到 1.5 秒。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "把长任务、子智能体、定时流程与 MCP 权限治理放进同一平台。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "agent 权限与行为难以审计。"
-        },
-        {
-         "key": "值不值得",
-         "value": "值得看其 MCP 三级权限设计；多项为 Beta 且限 Premium/Ultimate。"
-        }
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "label": "☸️ 基础设施板块",
-   "categories": [
-    {
-     "label": "云原生周边",
-     "title": "云原生周边",
-     "emoji": "☁️",
-     "items": [
-      {
-       "title": "SPIRE 1.17.0 默认签名曲线由 P-256 改为 P-384，1.16.1 已支持 ML-DSA",
-       "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm/",
-       "source": "CNCF Blog",
-       "summary": "12 月 21 日发布的 SPIRE 1.17.0 把工作负载凭证默认椭圆曲线从 P-256 改成 P-384；显式配置 P-256 的保持不变。升级后首个 token 可能仍是 ES256，轮换后变为 ES384；只接受 ES256 的服务会在收到 ES384 token 时失败。上一版 1.16.1 已加入后量子签名 ML-DSA。",
-       "detail": [
-        {
-         "key": "能做什么",
-         "value": "SPIRE 默认曲线升级，并以此说明密码敏捷性的衡量方式。"
-        },
-        {
-         "key": "解决什么痛点",
-         "value": "更换签名算法需要协调大量依赖服务的发布。"
-        },
-        {
-         "key": "值不值得",
-         "value": "用 SPIRE 的人升级前要先确认下游验签支持 ES384。"
+         "value": "偏安全研究视角，摘要未给出成绩，需谨慎看待。"
         }
        ],
-       "oss": true
+       "oss": false
+      }
+     ]
+    },
+    {
+     "label": "📊 产品与商业",
+     "title": "📊 产品与商业",
+     "emoji": "📊",
+     "items": [
+      {
+       "title": "Epoch AI：英伟达 AI 芯片占用全球 EUV 光刻产能的 6–9%，2023 年仅 1%",
+       "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+       "source": "Hacker News",
+       "summary": "Epoch AI 数据洞察显示，英伟达 AI 芯片已占用全球 EUV 光刻产能的 6–9%，2023 年约为 1%。该文在 Hacker News 获 342 分、270 条评论。",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "提供 AI 芯片对先进制程光刻产能占比的量化估算。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "缺少对 AI 算力供给瓶颈的公开数据。"
+        },
+        {
+         "key": "值不值得",
+         "value": "值得一看：属于估算数据，结论依赖 Epoch 的假设。"
+        }
+       ],
+       "oss": false
       }
      ]
     }
@@ -263,8 +337,12 @@
  ],
  "flash": [
   {
-   "title": "gVisor release-20261226.0：内核 clone 时继承调度策略、ioprio 与 mempolicy",
-   "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261226.0"
+   "title": "Simon Willison：用上编码 agent 后，对技术债的容忍度明显下降（Colin Percival 访谈评论）",
+   "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/"
+  },
+  {
+   "title": "Google DeepMind：Gemini 的密码分析专用安全防护",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   }
  ]
 }
