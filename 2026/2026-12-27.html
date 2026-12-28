@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI &amp; 基础设施早报 · 2026 年 12 月 27 日 · 星期日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15130f; --paper:#e9e2d6; --red:#d7382f; --sub:#6d6459;
+    --line:#c9bfae; --card:#f3eee3; --tagbg:#e4dccc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{background:#d8cfbe}
+  body{color:var(--ink);font-family:"Noto Serif SC","Songti SC",SimSun,serif;
+    line-height:1.8;font-size:16px;
+    background:radial-gradient(circle at 30% 12%, rgba(255,255,255,.28), transparent 30%),
+      linear-gradient(135deg, rgba(21,19,15,.035) 0 1px, transparent 1px 8px),var(--paper);
+    padding:0 0 70px;}
+  .paper{max-width:680px;margin:0 auto;
+    background:radial-gradient(circle at 70% 8%, rgba(255,255,255,.22), transparent 34%),var(--paper);
+    box-shadow:0 0 40px rgba(21,19,15,.12);min-height:100vh}
+  .masthead{padding:30px 28px 22px;border-bottom:3px double var(--ink)}
+  .brandbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .issue-badge{background:var(--red);color:#fff;padding:3px 10px;font-weight:700;
+    letter-spacing:1px;border-radius:2px}
+  .title{font-size:46px;font-weight:900;letter-spacing:3px;line-height:1.15;margin:14px 0 6px;text-align:center}
+  .title .amp{color:var(--red)}
+  .dateline{text-align:center;font-size:13px;letter-spacing:4px;color:var(--sub);
+    display:flex;align-items:center;justify-content:center;gap:12px}
+  .dateline::before,.dateline::after{content:"";height:1px;width:40px;background:var(--line)}
+  .hint{text-align:center;font-size:12px;color:var(--sub);padding:12px 28px 0;letter-spacing:1px}
+  .hint b{color:var(--red)}
+  .lead{padding:20px 28px;font-size:15px;color:#3a352d;border-bottom:1px dashed var(--line);position:relative}
+  .lead .q{font-size:52px;color:var(--red);font-weight:900;line-height:0;
+    position:relative;top:14px;margin-right:4px;font-family:Georgia,serif}
+  .hot{padding:24px 28px;border-bottom:1px dashed var(--line);
+    background:linear-gradient(180deg,rgba(215,56,47,.05),transparent)}
+  .hot-kicker{display:inline-block;background:var(--ink);color:var(--paper);
+    font-size:12px;letter-spacing:3px;padding:4px 12px;font-weight:700;margin-bottom:14px}
+  .hot h2{font-size:26px;font-weight:900;line-height:1.35;margin-bottom:10px}
+  .hot h2 a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--red)}
+  .hot p{font-size:15px;color:#3a352d;margin-bottom:8px}
+  .hot .note{font-size:14px;color:var(--sub);border-left:3px solid var(--red);padding-left:12px;margin-top:10px}
+  .section{padding:22px 28px 6px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .sec-emoji{font-size:20px}
+  .sec-title{font-size:21px;font-weight:900;letter-spacing:1px}
+  .sec-en{margin-left:auto;font-size:11px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .board-label{text-align:center;font-size:13px;letter-spacing:6px;color:var(--red);
+    font-weight:700;padding:26px 0 4px;text-transform:uppercase}
+  .board-label span{border-bottom:2px solid var(--red);padding-bottom:4px}
+  .item{padding:15px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px}
+  .item:last-child{border-bottom:none}
+  .num{font-size:22px;font-weight:900;color:var(--red);line-height:1.2;min-width:30px;font-family:Georgia,serif}
+  .item-body{flex:1;min-width:0}
+  .item h3{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:5px}
+  .item h3 a{color:var(--ink);text-decoration:none}
+  .item h3 a:hover{color:var(--red)}
+  .item p{font-size:14.5px;color:#4a453c;margin-bottom:8px}
+  /* ==== 点击展开：决策导向详情（grid-rows 丝滑动画） ==== */
+  .expand{position:relative;cursor:pointer;border-radius:4px;transition:background .25s ease;padding:2px 6px;margin:0 -6px}
+  .expand:hover{background:rgba(215,56,47,.05)}
+  .expand p{font-size:14.5px;color:#4a453c;margin-bottom:0}
+  .brief-text{overflow:hidden;transition:opacity .3s ease,max-height .4s ease}
+  .detail-wrap{display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease .04s}
+  .detail-wrap>.detail-inner{overflow:hidden;min-height:0}
+  .expand.open .detail-wrap{grid-template-rows:1fr;opacity:1}
+  .expand.open .brief-text{opacity:0;max-height:0;margin:0}
+  .detail-text{font-size:14.5px;padding-top:2px}
+  .dt-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line)}
+  .dt-row:last-child{border-bottom:none}
+  .dt-key{flex-shrink:0;width:88px;font-weight:700;color:var(--red);font-size:13px;letter-spacing:1px}
+  .dt-val{flex:1;font-size:14px;color:#3a352d;line-height:1.7}
+  .toggle{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--red);
+    letter-spacing:1px;font-weight:500;user-select:none;margin-top:6px}
+  .toggle .chev{transition:transform .35s cubic-bezier(.22,.61,.36,1);display:inline-block}
+  .expand.open .toggle .chev{transform:rotate(180deg)}
+  .expand.open .toggle .lbl-more{display:none}
+  .toggle .lbl-less{display:none}
+  .expand.open .toggle .lbl-less{display:inline}
+  .meta{font-size:12px;color:var(--sub);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .tag{background:var(--tagbg);color:#6a5f4d;padding:2px 9px;border-radius:2px;font-size:11px;letter-spacing:1px}
+  .tag.oss{background:#dfe8d8;color:#4a6b3a}
+  .src{color:var(--red);text-decoration:none;font-weight:500}
+  .src::after{content:" ↗";font-size:10px}
+  .flash{padding:20px 28px}
+  .flash-title{font-size:15px;font-weight:900;letter-spacing:2px;margin-bottom:10px;color:var(--sub)}
+  .flash ul{list-style:none}
+  .flash li{font-size:14px;padding:7px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px}
+  .flash li::before{content:"▪";color:var(--red);flex-shrink:0}
+  .flash li a{color:var(--ink);text-decoration:none}
+  .flash li a:hover{color:var(--red);text-decoration:underline}
+  .footer{padding:28px;text-align:center;border-top:3px double var(--ink);margin-top:14px}
+  .footer .logo{font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+  .footer .logo .amp{color:var(--red)}
+  .footer p{font-size:12px;color:var(--sub);letter-spacing:1px;line-height:1.9}
+  @media (max-width:480px){.title{font-size:36px}.hot h2{font-size:22px}
+    .section,.masthead,.lead,.hot,.flash{padding-left:20px;padding-right:20px}.dt-key{width:72px}}
+</style>
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="brandbar"><span></span><span class="issue-badge">第 092 期</span></div>
+    <h1 class="title">AI &amp; 基础设施早报</h1>
+    <div class="dateline">2026 年 12 月 27 日 · 星期日</div>
+  </header>
+  <div class="hint">👆 点击任意条目摘要区域，展开「值不值得深入」的判断</div>
+  <div class="lead"><span class="q">“</span>今天是年末休整日，新增素材偏少。观点面，Armin Ronacher 的年终复盘讨论资深开源工程师为何不该退出 agent 化开发的讨论；沙箱方面有一篇梳理 Firecracker、gVisor、E2B、microsandbox 的选型指南；论文侧关注多 agent 提示感染的信息流防御与 KV cache 压缩。Claude 封号与 AUP 今天没有新的官方变更。</div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/" target="_blank" rel="noopener">Armin Ronacher 年终复盘 agentic engineering：开源社区不该退出这场讨论</a></h2>
+    <p>Simon Willison 12 月 27 日转评 Armin Ronacher 的年终长文，内容是对 agentic engineering 现状与下一步的复盘。Armin 指出，他过去共事、学习的许多人选择了不参与这一新做法，有些前同事觉得他“走偏了”。他认为这项技术会冲击 Python、Rust、JavaScript 等各个社区，而这些社区的经验与声音恰恰最需要参与讨论。文章还提到，开源与自由软件长期争取的宽松授权已经赢得胜利，但模型在公开信息上训练、先行公司逐步关门的新环境，要求社区重新定位。Simon 表示认同其担忧，称这篇值得慢读。</p>
+    <div class="note">要点：Armin Ronacher 年终复盘 agentic engineering，呼吁经验丰富的开源工程师参与讨论。</div>
+  </div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://dev.to/aiagentengineering/how-to-sandbox-ai-agents-in-2026-firecracker-gvisor-runtimes-isolation-strategies-14pk" target="_blank" rel="noopener">2026 年如何给 AI agent 做沙箱：Firecracker、gVisor 与隔离策略对照</a></h2>
+    <p>这篇指南的核心判断是：共享内核的 Docker/runc 容器已不足以运行不可信的 agent 代码，应把模型生成或用户提交的代码当作敌对代码。作者把市场分成三层：Firecracker、gVisor、微软 LiteBox 等原语适合自建机群；E2B（托管 API）与 microsandbox（自托管）属于可嵌入运行时；Daytona、Modal、Northflank 属于托管平台，适合需要 GPU、数据本地执行或零运维的场景。Google Agent Sandbox 被归为混合方案，面向已有 Kubernetes 集群、想要预热池和开源方案的团队。文中还给出从容器到 microVM 的五级隔离谱系，逐级说明性能开销与边界强度的取舍。注意：原文发布于 2 月、7 月编辑过，并非今日新发布，各产品的价格与许可细节需以官方文档为准。</p>
+    <div class="note">要点：共享内核容器不足以隔离不可信 agent 代码；原语、嵌入运行时、托管平台三层选型；旧文新读。</div>
+  </div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://huggingface.co/papers/2612.37946" target="_blank" rel="noopener">多智能体“提示感染”：用信息流控制挡住跨 agent 传播的注入</a></h2>
+    <p>多智能体系统里，一个被注入的载荷可以借 agent 之间的日常消息扩散，论文称之为 prompt infection，可导致数据外泄和越权操作。现有的架构级防御如 FIDES、CaMeL，只能在单个 agent 内部执行信息流控制（IFC）。这篇论文把 IFC 扩展到多 agent 之间，让信息的来源与敏感标签随 agent 间消息一起传递，而不再依赖对彼此的默认信任。</p>
+    <div class="note">要点：用信息流控制阻断多 agent 之间的提示感染，扩展 FIDES、CaMeL 的单 agent 范围。</div>
+  </div>
+  <div class="board-label"><span>🤖 AI 板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧠</span><span class="sec-title">🧠 模型与研究</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.40502" target="_blank" rel="noopener">The 2KB Token：把全层 KV 压成共享 2KB 码，在 Triton 核内直接注意力</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>长上下文推理受限于 KV cache：在 Qwen3-4B 上每个 token 的 K/V 以 bf16 存储要 147 KB，24 GB 显卡只能同时跑 4 个 32k 序列（Llama-3.1-8B 仅 2 个）。论文把一个 token 所有层的 K/V 压缩 64–72 倍成一个共享的 2 KB int4 码，并在融合 Triton 核中直接对其做注意力，无需解压回 bf16。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">给出一种跨层共享的 KV 压缩与免解压注意力方案，显著降低显存占用。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">KV cache 占满显存，限制并发长上下文序列数。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得跟踪：压缩倍数很高，但摘要未给出精度损失的完整结果，需读正文再判断。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://huggingface.co/papers/2612.40502" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.41291" target="_blank" rel="noopener">3DGameAgentBench：多轮需求变更下评测 coding agent 做 3D 游戏</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>该基准跟踪 65 个浏览器 3D 游戏、共 529 条用户请求。用户会在多轮对话里新增、修改或撤回需求，只测最新请求会漏掉被破坏的旧功能，而复用全部旧测试又会惩罚用户主动撤回的变更。基准根据请求历史为每个保存的构建生成对应测试。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">评测 coding agent 在需求持续变化时是否保持既有功能。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">常规基准只测一次性任务，无法反映多轮改需求的回归问题。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">对做 agent 评测的人有参考价值；仅限浏览器 3D 游戏场景。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://huggingface.co/papers/2612.41291" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.41368" target="_blank" rel="noopener">RSI-Galaxy：让 agent 递归改进自己的 harness（提示、规划、工具、记忆）</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>论文认为长链条工具使用任务的可靠性取决于外围 harness，即提示、规划、工具、记忆与上下文工程。RSI-Galaxy 把自我改进分成三个耦合阶段，其中 Evolve 阶段把不变的机制固定在可插拔的固定主循环里。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">提出 harness 自进化框架，将不变机制与可演化部分分离。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">手工调 harness 成本高且难复用。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">属于研究探索；摘要信息有限，需读全文评估效果。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://huggingface.co/papers/2612.41368" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">04</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.40097" target="_blank" rel="noopener">State in Plain Words：agent 交接时，自然语言如何改写“工作状态”</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>LLM agent 在接力工作时要决定向下一阶段传递什么，而此时还不知道后续什么重要。每次交接都会对信息做选择、压缩与重组，原始记录不可见后，下一阶段只能依据上一阶段的转述。论文研究语言形式如何影响交接后的工作。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">研究 agent 之间用自然语言传递状态时的信息损耗。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">多阶段 agent 接力时，关键细节在摘要中丢失。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">对设计 handoff/记忆格式的人有启发；摘要未给量化结论。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://huggingface.co/papers/2612.40097" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧩</span><span class="sec-title">🧩 Agent &amp; Skill</span></div>
+    <div class="item">
+      <div class="num">05</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/sergebulaev/linkedin-skills" target="_blank" rel="noopener">linkedin-skills：12 个面向 LinkedIn 的 Claude Code / Codex skill</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>仓库提供 12 个同时适用于 Claude Code 与 Codex 的 skill，覆盖写作贴文、撰写评论、分析信息流与规划发布节奏，全部在终端中运行，MIT 许可。可作为“把垂直工作流封装成 skill”的参考样例。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">用 skill 封装社交内容工作流。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">重复性的内容运营任务。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">可借鉴 skill 组织方式；内容质量未验证。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/sergebulaev/linkedin-skills" target="_blank" rel="noopener">GitHub Trending</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">06</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">agent-sprite-forge：用 agent skill 生成 2D 游戏素材乃至浏览器可玩的小游戏</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>这组 agent skill 把一句需求转成 2D 游戏美术：角色、动作、地图，现在还能生成可在浏览器中游玩的完整游戏。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">把美术与游戏原型生成封装为 skill。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">独立开发者缺少美术资源。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">可作为 skill 设计案例；产出质量需自行试用。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/0x0funky/agent-sprite-forge" target="_blank" rel="noopener">GitHub Trending</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧭</span><span class="sec-title">🧭 Agent 工具链</span></div>
+    <div class="item">
+      <div class="num">07</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/agegr/pi-web" target="_blank" rel="noopener">agegr/pi-web：pi coding agent 的 Web 界面</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>GitHub 趋势项目，为 pi coding agent 提供 Web UI。仓库描述只有一句话，今天未做进一步验证，能力范围与成熟度需自行查看 README。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">为 pi agent 提供浏览器端操作界面。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">终端之外缺少可视化交互入口。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">仅作线索，信息有限。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/agegr/pi-web" target="_blank" rel="noopener">GitHub Trending</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🏖️</span><span class="sec-title">🏖️ 沙箱与运行时</span></div>
+    <div class="item">
+      <div class="num">08</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/lusor-ai/lusor" target="_blank" rel="noopener">lusor：在云端规模化部署真实 iPhone 与 Android 设备供 agent 使用</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>项目定位是把 agent 带到移动端，在云中部署真实的 iPhone 与 Android 设备。属于“agent 运行环境”类基础设施，与代码沙箱不同，面向的是真机操作。仓库描述有限，今天未验证其隔离与计费方式。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">为 agent 提供云端真机环境。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">移动端自动化测试与 agent 操作缺少真机资源。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">仅作线索，需进一步核实。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><a class="src" href="https://github.com/lusor-ai/lusor" target="_blank" rel="noopener">GitHub Trending</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🛡️</span><span class="sec-title">🛡️ 安全与治理</span></div>
+    <div class="item">
+      <div class="num">09</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.39025" target="_blank" rel="noopener">BenchImpossible：通用 coding agent 能否从侧信道里“读出”信息</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>论文构造 BenchImpossible 基准，测试一个通用 coding agent 能否从电表、零食袋、AI 回复节奏等侧信道里提取信息，这类工作传统上需要专门知识。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">评测 coding agent 做侧信道分析的能力。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">侧信道攻击门槛因 agent 而下降的风险评估。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">偏安全研究视角，摘要未给出成绩，需谨慎看待。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://huggingface.co/papers/2612.39025" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">📊</span><span class="sec-title">📊 产品与商业</span></div>
+    <div class="item">
+      <div class="num">10</div>
+      <div class="item-body">
+        <h3><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Epoch AI：英伟达 AI 芯片占用全球 EUV 光刻产能的 6–9%，2023 年仅 1%</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Epoch AI 数据洞察显示，英伟达 AI 芯片已占用全球 EUV 光刻产能的 6–9%，2023 年约为 1%。该文在 Hacker News 获 342 分、270 条评论。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">提供 AI 芯片对先进制程光刻产能占比的量化估算。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">缺少对 AI 算力供给瓶颈的公开数据。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得一看：属于估算数据，结论依赖 Epoch 的假设。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><a class="src" href="https://epoch.ai/data-insights/nvidia-euv-capacity-share" target="_blank" rel="noopener">Hacker News</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="flash">
+    <div class="flash-title">⚡ 快讯速览</div>
+    <ul>
+      <li><a href="https://simonwillison.net/2026/Dec/27/hn-51072289/" target="_blank" rel="noopener">Simon Willison：用上编码 agent 后，对技术债的容忍度明显下降（Colin Percival 访谈评论）</a></li>
+      <li><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener">Google DeepMind：Gemini 的密码分析专用安全防护</a></li>
+    </ul>
+  </div>
+  <footer class="footer">
+    <div class="logo">AI &amp; 基础设施早报</div>
+    <p>由 Hermes 自动汇编 · 每日 08:30 更新</p>
+  </footer>
+</div>
+<script>
+function toggleExpand(el){ el.classList.toggle('open'); }
+</script>
+</body>
+</html>
