@@ -1,16 +1,338 @@
 [
  {
-  "title": "Dedicated cryptanalysis safeguards for Gemini",
-  "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-  "summary": "",
-  "published": "2026-12-27T14:50:31+00:00",
-  "source": "Google DeepMind",
-  "source_cat": "AI-官方",
-  "extra": {},
+  "title": "Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS",
+  "url": "https://huggingface.co/papers/2612.40160",
+  "summary": "Ground radar networks supply near-real-time precipitation observations over large areas, providing essential decision support to transportation managers, aviators, hydrologists, and meteorologists across the contiguous United States (CONUS). For practical reasons, raw radar observations are processed into gridded datasets that enable additional applications to hydrologic modeling, water balance studies, and forecast validation. However, these products are known to degrade substantially in region",
+  "published": "2026-12-23T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 1
+  },
   "board": "AI 板块",
-  "category": "观点与好文",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills",
+  "url": "https://huggingface.co/papers/2612.38166",
+  "summary": "Many audio applications need fast decisions, for example about who is speaking, how, and where, rather than transcripts. Recent JEV models make audio decisions in a single forward pass, without decoding an answer. Training a JEV model, however, remains a challenge: when new skills are added with adapters and no replay, the model stops listening. We propose AF-JEV (Audio-Faithful JEV), a JEV model built on the open-weight Muse Spark Open and trained with Prosody-Contrast Replay (PCR); it performs",
+  "published": "2026-12-22T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 1
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+  "url": "https://huggingface.co/papers/2612.27322",
+  "summary": "Large Language Models (LLMs) are increasingly capable, yet the data and training processes underlying their capabilities often remain opaque. While recent open-source efforts improve reproducibility, they remain largely English-centric, limiting the study of training strategies that treat multiple languages as equally central. To address this, we introduce MinervaE, an open-source multilingual Mixture-of-Experts (MoE) language model with 20B total parameters, of which 3B are active per token. Mi",
+  "published": "2026-12-16T11:47:52.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 6
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 16,
+  "is_hot": false
+ },
+ {
+  "title": "SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos",
+  "url": "https://huggingface.co/papers/2612.40950",
+  "summary": "Robust 4D reconstruction and tracking are crucial for understanding the dynamic world. While recent feed-forward 4D models scale effectively on synthetic data, adapting them to real-world videos remains largely underexplored. Visual foundation models can provide rich and diverse pseudo-labels from real-world videos to complement training data; however, these labels are inherently noisy, redundant, and unevenly distributed across geometry and motion supervision. Thus, effectively transferring thi",
+  "published": "2026-12-23T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 0
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences",
+  "url": "https://huggingface.co/papers/2612.32646",
+  "summary": "Powered by multimodal large language models, egocentric assistants on smart glasses promise to extend human memory by recalling details of daily life that people have forgotten. Yet everyday life is full of familiar routines whose details change from day to day. An assistant must distinguish these similar experiences and recall the right one when needed. Existing benchmarks rely on recorded histories, whose routines are fixed and which are costly to extend, leaving a key question open: can memor",
+  "published": "2026-12-18T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 4
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+  "url": "https://huggingface.co/papers/2612.40707",
+  "summary": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generate static question--answer sets or rely on agents to design and check tasks from scratch, which often yields unreliable tests. We introduce BenchSage, an autonomous pipeline that turns a plain-language request into a verified agent benchmark. BenchSage distills 1167 existing benchmark papers and repositories across 15 domains into 269 reus",
+  "published": "2026-12-23T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 3
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "Motion World Models for Robot Control",
+  "url": "https://huggingface.co/papers/2612.41448",
+  "summary": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning. MWMs adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer. Given the current RGB observation and a language instruction, the Motion Dreamer predicts a video using view tiling to combine camera views and all three modalities in each frame. The predicted motion and geome",
+  "published": "2026-12-23T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 3
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+  "url": "https://huggingface.co/papers/2612.40750",
+  "summary": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space O(N) latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space U from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backb",
+  "published": "2026-12-23T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 2
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+  "url": "https://huggingface.co/papers/2612.37545",
+  "summary": "We present Basil 1B, a one-billion-parameter block diffusion language model trained from scratch to reason about mathematics, code and science. Pretraining and fine-tuning used about 89B tokens and 1,500 H200 GPU-hours on a single node, and the whole pipeline, reinforcement learning included, about 2times10^{21} FLOPs, far less than we estimate for the models we compare with. Basil uses uniform-state diffusion inside blocks of 32 tokens, a diffusion transformer whose middle layers are looped, an",
+  "published": "2026-12-21T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 11
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
   "oss": false,
   "hot_score": 10,
+  "is_hot": false
+ },
+ {
+  "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+  "url": "https://huggingface.co/papers/2612.27098",
+  "summary": "Bridging modalities matters. It determines how a large language model (LLM) perceives, reasons over, and acts upon continuous sensory streams without sacrificing post-trained intelligence. Yet prevailing designs either force the LLM to swallow raw tokens via brute-force alignment that degrades reasoning, or chain frozen models through discrete text harnesses that strip paralinguistic cues, sever gradients, and enforce turn-by-turn waiting. Observing that frozen linear layers backpropagate exact ",
+  "published": "2026-12-20T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 13
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+  "url": "https://huggingface.co/papers/2612.41334",
+  "summary": "Moving large language models between existing GPU and NPU stacks can change their predictions and parameter updates. For AI infrastructure engineers, reproducing, diagnosing, and fixing these discrepancies across software versions can be time-consuming. Users with limited NPU experience may be unsure what to change when their results differ from a GPU baseline. We introduce NumericBridge, an open-source framework for diagnosing and mitigating numerical discrepancies across inference, supervised ",
+  "published": "2026-12-23T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 14
+  },
+  "board": "基础设施",
+  "category": "K8s × AI",
+  "oss": false,
+  "hot_score": 10,
+  "is_hot": false
+ },
+ {
+  "title": "UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation",
+  "url": "https://huggingface.co/papers/2612.37753",
+  "summary": "Video models can now render shots that hold up in an advertisement or a short film. A single prompt still rarely yields a film that a client would accept. Commercial work must follow the brief, keep production craft consistent across shots, and remain accountable and editable after delivery. We present UniVA-Skill, an open-source full-stack harness that equips the UniVA Plan-Act agent for this kind of production. The harness packages production knowledge as 99 Skills and seven Pipelines over 33 ",
+  "published": "2026-12-21T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 6
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 10,
+  "is_hot": false
+ },
+ {
+  "title": "Where Ribs Meet Walls: Junction Evidence for CAD Agents on Partially Scanned Thin-Walled Parts",
+  "url": "https://huggingface.co/papers/2612.40423",
+  "summary": "Coding agents can now write editable CAD programs for 3D scans, yet on thin-walled parts they get the overall shape right and the junctions wrong: where walls, ribs and bosses meet, fillets are left sharp, ribs stop short of their wall, and gussets go missing. Such errors barely change IoU or Chamfer distance, so neither the agent nor standard benchmarks see them. JunctionAgent makes the agent review its model junction by junction and gives it junction evidence for the review: a training-free to",
+  "published": "2026-12-23T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 2
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "HOI-World: Joint Video and 4D Geometry Generation for Hand-Object Interaction",
+  "url": "https://huggingface.co/papers/2612.40471",
+  "summary": "Forecasting hand-object interaction (HOI) in 4D is challenging because severe occlusion and limited HOI annotations make it difficult to learn broad interaction priors from task-specific datasets alone. Meanwhile, large-scale video generation models encode rich semantic and motion regularities, but these priors are not directly accessible for geometry-aware HOI reasoning due to a representation gap between 2D video latents and explicit 3D interaction states. We present HOI-World, which bridges t",
+  "published": "2026-12-23T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 2
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+  "url": "https://huggingface.co/papers/2612.37610",
+  "summary": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-conditioned robotic systems remain limited in accounting for interaction history and physical constraints. We introduce Talk2Switch, a benchmark comprising LIBERO-Goal-Switch for non-reset task switching and Audio-Switch for spoken interaction.",
+  "published": "2026-12-22T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 30
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+  "url": "https://huggingface.co/papers/2612.41456",
+  "summary": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, predicti",
+  "published": "2026-12-23T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 84
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 9,
+  "is_hot": false
+ },
+ {
+  "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+  "url": "https://huggingface.co/papers/2612.34357",
+  "summary": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate. We refer to this as implicit step decay: the angular step, i.e., the update norm relative to the weight norm, decays at a rate dictated by weight growth rather than by the learnin",
+  "published": "2026-12-20T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 53
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "TRACER: Temporal Response-Aware Calibration for Error Reduction in Quantized Causal World Models",
+  "url": "https://huggingface.co/papers/2612.35525",
+  "summary": "Causal world models enable interactive video generation under camera and action control, yet their Diffusion Transformer (DiT) backbones incur prohibitive memory footprints and strict latency bottlenecks. While weight-activation quantization effectively alleviates both costs in bi-directional video diffusion models, directly applying it to causal world models causes severe visual degradation over long-horizon rollouts. We trace this temporal drift to causal context propagation: key/value (K/V) p",
+  "published": "2026-12-20T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 4
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+  "url": "https://huggingface.co/papers/2612.39241",
+  "summary": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often leading to task abandonment or repeated errors. We aim to steer the model away from ",
+  "published": "2026-12-22T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 15
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
+  "url": "https://huggingface.co/papers/2612.40783",
+  "summary": "Reusing execution experience is valuable in embodied manipulation because it lets agents improve across episodes without exploring from scratch. However, existing agentic methods mostly summarize past trajectories as text while keeping sensing and control primitives fixed, leaving agents unable to compute 3D geometry or contact criteria across vision, tactile, and force feedback. In long-horizon manipulation, raw multi-turn visual logs also inflate context and obscure whether failures stem from ",
+  "published": "2026-12-23T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 11
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
+  "is_hot": false
+ },
+ {
+  "title": "Love an Elephant, Write Larger Numbers: Subliminal Traces Carry the Meaning of a Trait",
+  "url": "https://huggingface.co/papers/2612.40074",
+  "summary": "Language models leave hidden traces of their traits in data that never mention them. These traces are usually described as statistical patterns with no semantic relation to the trait. Here we show that they carry what the trait means, and that the meaning can be read from the data. We told Qwen3-4B and Llama-3.2-3B that they love one of 28 animals and asked them only to continue lists of three-digit numbers. The heavier the animal, the larger the numbers (r = 0.69 and 0.63 with log body weight).",
+  "published": "2026-12-22T19:00:00.000Z",
+  "source": "HuggingFace Papers",
+  "source_cat": "AI-研究",
+  "extra": {
+   "upvotes": 10
+  },
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 7,
   "is_hot": false
  },
  {
@@ -142,351 +464,15 @@
   "is_hot": false
  },
  {
-  "title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
-  "url": "https://huggingface.co/papers/2612.35130",
-  "summary": "Designers use existing electronic design automation (EDA) tools to turn specifications into layouts. Can an AI agent build such tools for a given circuit? We call this task MetaEDA. We introduce MetaEDA-Bench, which evaluates agents on the same 15 open-source circuits in 90 standalone tasks and 15 end-to-end tasks. The standalone tasks cover register-transfer level (RTL) design, gate-level netlist construction, placement, clock tree synthesis, detailed routing and repair of design-rule violation",
-  "published": "2026-12-21T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 3
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false
- },
- {
-  "title": "BambooSR: Super-Resolving Dark Matter Detection with Physics-Aware Implicit Neural Representation",
-  "url": "https://huggingface.co/papers/2612.31909",
-  "summary": "Dark matter direct-detection experiments reconstruct rare particle interactions from faint optical signals. In the PandaX-4T detector, the transverse position of an interaction is encoded in a secondary-scintillation (S2) light pattern that is sparsely and irregularly sampled by 169 top-array photomultiplier tubes, with inactive channels and incomplete coverage further degrading reconstruction near the detector wall. We introduce BambooSR, which formulates this readout as a continuous-field supe",
-  "published": "2026-12-18T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 9
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
-  "url": "https://huggingface.co/papers/2612.40749",
-  "summary": "On-Policy Self-Distillation (OPSD) offers an appealing approach to improving the reasoning capabilities of large language models by leveraging privileged context, such as reference solutions or environment feedback. However, recent studies show that such context does not reliably improve reasoning and can even degrade performance. To understand the underlying mechanism of OPSD, we systematically examine how different forms of privileged context affect training performance. Intriguingly, we uncov",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 9
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
-  "url": "https://huggingface.co/papers/2612.37946",
-  "summary": "In LLM-based multi-agent systems, the well-studied problem of prompt injection escalates since a single injected payload can propagate through routine inter-agent messages. This phenomenon is known as prompt infection. By exploiting inter-agent trust, prompt infection can lead to data exfiltration and unauthorized actions. So far, architecture-level defenses, such as FIDES and CaMeL, are limited to enforcing information-flow control (IFC) within one agent. We show that such single-agent IFC brea",
-  "published": "2026-12-21T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 6
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
-  "url": "https://huggingface.co/papers/2612.39025",
-  "summary": "Your electricity meter may know when you leave home. Your snack bag may remember the music playing nearby. Even the rhythm of an AI's reply may reveal which deployment it came from. Extracting information from such side channels has traditionally required specialized expertise, and someone who knows how to read a meter may not know how to listen to a snack bag. Can one general-purpose coding agent do it all? We introduce BenchImpossible, a benchmark of 60 inference tasks across five real-world s",
-  "published": "2026-12-22T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 13
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
-  "url": "https://huggingface.co/papers/2612.40954",
-  "summary": "Embodied AI policies are increasingly capable, but their growing computational demands strain robots' limited onboard compute and energy budgets. Improving efficiency requires a systematic understanding of execution costs and bottlenecks. Yet existing evaluations (1) lack comparable measurement, (2) overlook co-execution interference between high-level policies and low-level control, and (3) often use inference metrics as a proxy for task-level efficiency. As a result, published efficiency numbe",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 3
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring",
-  "url": "https://huggingface.co/papers/2612.37326",
-  "summary": "A safety monitor may need to check the same conversation for several behaviours, including some that are hard to infer from the reply alone. SafeJev-9B compresses a frozen language model's activations once and scores a batch of trained yes/no questions over the resulting vectors. Across six detection tasks on Llama-3.3-70B, it achieves a mean AUROC of 0.768 versus 0.692 for a prompted probe. The gain comes from detecting knowledge denial (0.873 versus 0.378). Without that task the means are 0.74",
-  "published": "2026-12-21T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 8
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-  "url": "https://huggingface.co/papers/2612.40502",
-  "summary": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting ",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 14
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 0,
-  "is_hot": false
- },
- {
-  "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-  "url": "https://huggingface.co/papers/2612.41432",
-  "summary": "Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block, and a looped transformer repeats the block as many times as the input needs. We call this looped weight-space programming. On Maze-Hard, a written transformer with 20K weights solves 100% of the test mazes, yet gradient descent on the same architecture solves 0%. Even with a 16x wider variant, tr",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 10
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-  "url": "https://huggingface.co/papers/2612.41291",
-  "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested. We introduce 3DGameAgentBench, a benchmark that follows 65 browser-based 3D games through 529 user requests. For each saved build, the request history determines which behaviors to test and what each tes",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 229
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 9,
-  "is_hot": false
- },
- {
-  "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
-  "url": "https://huggingface.co/papers/2612.40532",
-  "summary": "We present WEDex, a real-world benchmark in which frontier models control a bimanual robot with two five-fingered hands. Every model uses the same harness: at each decision it sees three camera images and a text state report and answers with tool calls that locate points, move the arms and shape the hands. We evaluate seven models, each at its provider's high reasoning setting, on 33 tasks in 4,305 trials, and a human judge scores every trial against a rubric of steps. With the full harness the ",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 4
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "SpaceNeXt: Spatial Understanding Is All About Language-Geometry Consistency",
-  "url": "https://huggingface.co/papers/2612.30876",
-  "summary": "Previous spatial understanding approaches typically rely on vision-language models (VLMs) to generate spatial answers either directly from video or with the aid of geometric features and tools. However, we observe that these methods often give different answers to semantically equivalent questions about the same scene, revealing an inconsistency between their predictions and the geometry of the referenced objects that is a key bottleneck for their performance. In this paper, we propose SpaceNeXt",
-  "published": "2026-12-17T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 6
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
-  "url": "https://huggingface.co/papers/2612.41368",
-  "summary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - ",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 34
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 10,
-  "is_hot": false
- },
- {
-  "title": "DreamTamer: From Lucky Samples to Reliable Futures in Action Conditioned World Models",
-  "url": "https://huggingface.co/papers/2612.39173",
-  "summary": "Action-conditioned world models (ACWMs) predict future observations from past frames and robot actions, and are increasingly used in place of real-world interaction for policy learning, planning, and evaluation. In these settings, a prediction is useful only if it faithfully reflects the consequences of the given actions. We observe that pretrained ACWMs frequently violate this requirement: under identical observations and actions, changing only the sampling seed can alter the predicted interact",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 5
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
-  "url": "https://huggingface.co/papers/2612.41332",
-  "summary": "Multimodal large language models are increasingly deployed as agents for professional work, making it essential to evaluate whether advances in their capabilities translate into reliable completion of workflows traditionally carried out by human experts. We study this question through computer-aided design (CAD), a representative productivity domain that demands visual-spatial reasoning and long-horizon tool use while providing explicit constraints for reliable evaluation. However, existing CAD ",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 11
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
-  "url": "https://huggingface.co/papers/2612.40097",
-  "summary": "LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall out of view, one stage's interpretation can become the evidence on which the next a",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 13
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
-  "url": "https://huggingface.co/papers/2612.41441",
-  "summary": "Camera redirection aims to replay a monocular source video along a target trajectory. Recent video models generate plausible redirected videos, but evaluations miss clear failures. A generated video may ignore the trajectory, distort the moving subject, or misplace it in the target view. Reliable evaluation needs references along the trajectory, yet existing sources are limited. Synthetic data has a domain gap, multi-camera capture covers only recorded views, and most internet videos come from a",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 15
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
-  "url": "https://huggingface.co/papers/2612.41454",
-  "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA a",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 15
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "SingVL: Strengthening and Unifying Specialist Capabilities in Vision-Language Models",
-  "url": "https://huggingface.co/papers/2612.33738",
-  "summary": "General multimodal competence can coexist with weak local perception, temporal reasoning, perturbed-text recognition, and domain-knowledge application. Improving these abilities separately does not ensure that a single model can use them together. We present SingVL, a unified multimodal model that preserves general capabilities while strengthening and integrating specialist abilities in perception, reasoning, and cognition, and supports rule-guided fast-slow cooperative assessment. Its four-stag",
-  "published": "2026-12-19T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 7
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
-  "url": "https://huggingface.co/papers/2612.41443",
-  "summary": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to g",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 35
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
-  "title": "Nesterov Policy Optimization",
-  "url": "https://huggingface.co/papers/2612.41057",
-  "summary": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In this regime, widely used algorithms such as GRPO and Score Centering variants suffe",
-  "published": "2026-12-23T19:00:00.000Z",
-  "source": "HuggingFace Papers",
-  "source_cat": "AI-研究",
-  "extra": {
-   "upvotes": 14
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 7,
-  "is_hot": false
- },
- {
   "title": "Thysrael/Horizon",
   "url": "https://github.com/Thysrael/Horizon",
-  "summary": "📡 Your own AI-powered news radar. Generates daily briefings in English &amp; Chinese. | 用 AI 构建你专属的新闻雷达",
-  "published": "2026-12-28T00:31:12.990360+00:00",
+  "summary": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
+  "published": "2026-12-29T00:31:16.026588+00:00",
   "source": "GitHub Trending",
   "source_cat": "AI-开源",
   "extra": {
    "trending": true,
-   "stars_today": "1,579"
+   "stars_today": "1,853"
   },
   "board": "AI 板块",
   "category": "AI 工程落地",
@@ -495,134 +481,32 @@
   "is_hot": false
  },
  {
-  "title": "0x0funky/agent-sprite-forge",
-  "url": "https://github.com/0x0funky/agent-sprite-forge",
-  "summary": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
-  "published": "2026-12-28T00:31:12.990360+00:00",
+  "title": "thisnick/agent-wechat",
+  "url": "https://github.com/thisnick/agent-wechat",
+  "summary": "Open source WeChat client alternative for desktop, CLI, API &amp; AI agents (OpenClaw) · 开源微信客户端",
+  "published": "2026-12-29T00:31:16.026588+00:00",
   "source": "GitHub Trending",
   "source_cat": "AI-开源",
   "extra": {
    "trending": true,
-   "stars_today": "770"
+   "stars_today": "841"
   },
   "board": "AI 板块",
   "category": "Agent & Skill",
-  "oss": true,
-  "hot_score": 6,
-  "is_hot": false
- },
- {
-  "title": "sergebulaev/linkedin-skills",
-  "url": "https://github.com/sergebulaev/linkedin-skills",
-  "summary": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
-  "published": "2026-12-28T00:31:12.990360+00:00",
-  "source": "GitHub Trending",
-  "source_cat": "AI-开源",
-  "extra": {
-   "trending": true,
-   "stars_today": "675"
-  },
-  "board": "AI 板块",
-  "category": "Agent 工具链",
   "oss": true,
   "hot_score": 12,
   "is_hot": false
  },
  {
-  "title": "opendatalab/MinerU",
-  "url": "https://github.com/opendatalab/MinerU",
-  "summary": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
-  "published": "2026-12-28T00:31:12.990360+00:00",
+  "title": "BitterSecurity/Decepticon",
+  "url": "https://github.com/BitterSecurity/Decepticon",
+  "summary": "Autonomous Hacking Agent for Red Team",
+  "published": "2026-12-29T00:31:16.026588+00:00",
   "source": "GitHub Trending",
   "source_cat": "AI-开源",
   "extra": {
    "trending": true,
-   "stars_today": "963"
-  },
-  "board": "AI 板块",
-  "category": "Agent & Skill",
-  "oss": true,
-  "hot_score": 6,
-  "is_hot": false
- },
- {
-  "title": "google-gemini/demolab",
-  "url": "https://github.com/google-gemini/demolab",
-  "summary": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
-  "published": "2026-12-28T00:31:12.990360+00:00",
-  "source": "GitHub Trending",
-  "source_cat": "AI-开源",
-  "extra": {
-   "trending": true,
-   "stars_today": "504"
-  },
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": true,
-  "hot_score": 6,
-  "is_hot": false
- },
- {
-  "title": "openai/whisper",
-  "url": "https://github.com/openai/whisper",
-  "summary": "Robust Speech Recognition via Large-Scale Weak Supervision",
-  "published": "2026-12-28T00:31:12.990360+00:00",
-  "source": "GitHub Trending",
-  "source_cat": "AI-开源",
-  "extra": {
-   "trending": true,
-   "stars_today": "204"
-  },
-  "board": "AI 板块",
-  "category": "AI 工程落地",
-  "oss": true,
-  "hot_score": 6,
-  "is_hot": false
- },
- {
-  "title": "yushui2022/Moltskin-Browser",
-  "url": "https://github.com/yushui2022/Moltskin-Browser",
-  "summary": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies &amp; local runtime for AI agents (Claude, GPT/Codex, Antigravity &amp; MCP).",
-  "published": "2026-12-28T00:31:12.990360+00:00",
-  "source": "GitHub Trending",
-  "source_cat": "AI-开源",
-  "extra": {
-   "trending": true,
-   "stars_today": "227"
-  },
-  "board": "AI 板块",
-  "category": "Agent & Skill",
-  "oss": true,
-  "hot_score": 9,
-  "is_hot": false
- },
- {
-  "title": "agegr/pi-web",
-  "url": "https://github.com/agegr/pi-web",
-  "summary": "Web UI for the pi coding agent",
-  "published": "2026-12-28T00:31:12.990360+00:00",
-  "source": "GitHub Trending",
-  "source_cat": "AI-开源",
-  "extra": {
-   "trending": true,
-   "stars_today": "200"
-  },
-  "board": "AI 板块",
-  "category": "Agent 工具链",
-  "oss": true,
-  "hot_score": 6,
-  "is_hot": false
- },
- {
-  "title": "lusor-ai/lusor",
-  "url": "https://github.com/lusor-ai/lusor",
-  "summary": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.",
-  "published": "2026-12-28T00:31:12.990360+00:00",
-  "source": "GitHub Trending",
-  "source_cat": "AI-开源",
-  "extra": {
-   "trending": true,
-   "stars_today": "58"
+   "stars_today": "1,546"
   },
   "board": "AI 板块",
   "category": "Agent & Skill",
@@ -634,12 +518,12 @@
   "title": "NVIDIA/warp",
   "url": "https://github.com/NVIDIA/warp",
   "summary": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
-  "published": "2026-12-28T00:31:12.990360+00:00",
+  "published": "2026-12-29T00:31:16.026588+00:00",
   "source": "GitHub Trending",
   "source_cat": "AI-开源",
   "extra": {
    "trending": true,
-   "stars_today": "230"
+   "stars_today": "680"
   },
   "board": "AI 板块",
   "category": "AI 工程落地",
@@ -648,32 +532,49 @@
   "is_hot": false
  },
  {
-  "title": "User-fpj/-NSFW-AI-Image-Video-Generator",
-  "url": "https://github.com/User-fpj/-NSFW-AI-Image-Video-Generator",
-  "summary": "2026 reviews and comparisons of AI companions, NSFW chat, and AI image and AI video generator platforms. Explore features, pricing, output quality, privacy controls, and limitations to find the right service. Full guides: https://aicompaniondesk.com/",
-  "published": "2026-12-26T18:25:56Z",
-  "source": "GitHub 升星repo",
+  "title": "yushui2022/Moltskin-Browser",
+  "url": "https://github.com/yushui2022/Moltskin-Browser",
+  "summary": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies &amp; local runtime for AI agents (Claude, GPT/Codex, Antigravity &amp; MCP).",
+  "published": "2026-12-29T00:31:16.026588+00:00",
+  "source": "GitHub Trending",
   "source_cat": "AI-开源",
   "extra": {
-   "stars": 2609,
-   "lang": null
+   "trending": true,
+   "stars_today": "532"
   },
   "board": "AI 板块",
-  "category": "安全与治理",
+  "category": "Agent & Skill",
   "oss": true,
-  "hot_score": 5,
+  "hot_score": 9,
   "is_hot": false
  },
  {
-  "title": "SSS-Sunshine/QwenDive",
-  "url": "https://github.com/SSS-Sunshine/QwenDive",
-  "summary": "Full-duplex edge-speech + vision + Windows UIA desktop co-pilot powered by Qwen4-35B-A3B-FP8",
-  "published": "2026-12-26T10:37:48Z",
+  "title": "opendatalab/MinerU",
+  "url": "https://github.com/opendatalab/MinerU",
+  "summary": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+  "published": "2026-12-29T00:31:16.026588+00:00",
+  "source": "GitHub Trending",
+  "source_cat": "AI-开源",
+  "extra": {
+   "trending": true,
+   "stars_today": "1,071"
+  },
+  "board": "AI 板块",
+  "category": "Agent & Skill",
+  "oss": true,
+  "hot_score": 6,
+  "is_hot": false
+ },
+ {
+  "title": "EddizEge/nobody",
+  "url": "https://github.com/EddizEge/nobody",
+  "summary": "A man who does not exist, drawn live in your browser. Pull his cheek, splash him, make it snow, or drag him from 8 to 90. TypeScript, WebGPU and Web Audio: no image files, no 3D scans.",
+  "published": "2026-12-27T20:51:38Z",
   "source": "GitHub 升星repo",
   "source_cat": "AI-开源",
   "extra": {
-   "stars": 275,
-   "lang": "Python"
+   "stars": 595,
+   "lang": "TypeScript"
   },
   "board": "AI 板块",
   "category": "AI 工程落地",
@@ -689,11 +590,28 @@
   "source": "GitHub 升星repo",
   "source_cat": "AI-开源",
   "extra": {
-   "stars": 232,
+   "stars": 338,
    "lang": null
   },
   "board": "AI 板块",
   "category": "安全与治理",
+  "oss": true,
+  "hot_score": 5,
+  "is_hot": false
+ },
+ {
+  "title": "kathaleenprahm/Sentinel-edr-lite",
+  "url": "https://github.com/kathaleenprahm/Sentinel-edr-lite",
+  "summary": "Lightweight behavioral Endpoint Detection & Response (EDR) agent for Windows that monitors suspicious process execution, LOLBins, and encoded PowerShell attacks in real time.",
+  "published": "2026-12-28T16:19:21Z",
+  "source": "GitHub 升星repo",
+  "source_cat": "AI-开源",
+  "extra": {
+   "stars": 215,
+   "lang": null
+  },
+  "board": "AI 板块",
+  "category": "Agent & Skill",
   "oss": true,
   "hot_score": 5,
   "is_hot": false
@@ -706,7 +624,7 @@
   "source": "GitHub 升星repo",
   "source_cat": "AI-开源",
   "extra": {
-   "stars": 207,
+   "stars": 208,
    "lang": "TypeScript"
   },
   "board": "AI 板块",
@@ -716,29 +634,29 @@
   "is_hot": false
  },
  {
-  "title": "lishanglong90/koubou-video-edit",
-  "url": "https://github.com/lishanglong90/koubou-video-edit",
-  "summary": "李尚龙一人公司剪辑秘密首次公开｜竖屏口播视频 AI 剪辑 skill",
-  "published": "2026-12-26T19:41:05Z",
+  "title": "SandAI-org/MAGI-2",
+  "url": "https://github.com/SandAI-org/MAGI-2",
+  "summary": "Inference code for MAGI-2, an open-weight audio-video generation model (T2V, I2V, R2V)",
+  "published": "2026-12-28T14:07:39Z",
   "source": "GitHub 升星repo",
   "source_cat": "AI-开源",
   "extra": {
-   "stars": 190,
+   "stars": 186,
    "lang": "Python"
   },
   "board": "AI 板块",
-  "category": "Agent & Skill",
+  "category": "模型与研究",
   "oss": true,
-  "hot_score": 8,
+  "hot_score": 5,
   "is_hot": false
  },
  {
-  "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-  "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
-  "summary": "Article URL: https://epoch.ai/data-insights/nvidia-euv-capacity-share Comments URL: https://news.ycombinator.com/item?id=51073598 Points: 342 # Comments: 270",
-  "published": "2026-12-27T13:29:24+00:00",
-  "source": "Hacker News",
-  "source_cat": "AI-社区",
+  "title": "告别传统模式：生成式 AI 如何重构直播新生态？",
+  "url": "https://www.infoq.cn/article/c8Fiq0xJpmtZWs2UCkb1?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-28T18:36:52+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
   "extra": {},
   "board": "AI 板块",
   "category": "模型与研究",
@@ -747,66 +665,178 @@
   "is_hot": false
  },
  {
-  "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-  "url": "https://www.nippon.com/en/articles/-/58275",
-  "summary": "Article URL: https://www.nippon.com/en/articles/-/58275 Comments URL: https://news.ycombinator.com/item?id=51072023 Points: 497 # Comments: 248",
-  "published": "2026-12-27T09:16:39+00:00",
-  "source": "Hacker News",
-  "source_cat": "AI-社区",
-  "extra": {},
-  "board": "AI 板块",
-  "category": "模型与研究",
-  "oss": false,
-  "hot_score": 6,
-  "is_hot": false
- },
- {
-  "title": "Endings and Beginnings",
-  "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
-  "summary": "Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one. I share Armin's concern that the people who have opted out of this new world are the people who's voices and experience are most needed to help guide us all in the right direction: Many of the people I worked with, learned from and spent time with have made the opposite choice. To many of my former colleagues I have lost the",
-  "published": "2026-12-27T11:54:04+00:00",
-  "source": "Simon Willison",
-  "source_cat": "AI-社区",
+  "title": "2026企业级Agent实战案例精选",
+  "url": "https://www.infoq.cn/minibook/QgKJ4BSEBdAldeNJlXoP?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-28T17:26:04+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
   "extra": {},
   "board": "AI 板块",
   "category": "Agent & Skill",
   "oss": false,
-  "hot_score": 8,
+  "hot_score": 6,
   "is_hot": false
  },
  {
-  "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
-  "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
-  "summary": "My comment on You Can&#x27;t Force People to Fix Things: An Interview with Colin Percival &mdash; Hacker News.Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down. It used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it down later on. Now, telling an agent to \"restructure that method into a new class, then update the t",
-  "published": "2026-12-27T10:05:56+00:00",
-  "source": "Simon Willison",
-  "source_cat": "AI-社区",
+  "title": "AI 时代技术团队独有的人类优势",
+  "url": "https://www.infoq.cn/article/HVZOhP4kCwPsbp0vmDqo?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-28T14:00:00+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
   "extra": {},
   "board": "AI 板块",
-  "category": "Agent 工具链",
+  "category": "模型与研究",
   "oss": false,
-  "hot_score": 8,
+  "hot_score": 6,
   "is_hot": false
  },
  {
-  "title": "Pelican brass band Christmas carols",
-  "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
-  "summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude",
-  "published": "2026-12-25T15:45:33+00:00",
-  "source": "Simon Willison",
-  "source_cat": "AI-社区",
+  "title": "Jaeger 推出链路追踪 AI 辅助排障预览版",
+  "url": "https://www.infoq.cn/article/IMRiOSXaUlWYczvxJGGc?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-28T13:00:00+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
   "extra": {},
   "board": "AI 板块",
   "category": "产品与商业",
   "oss": false,
-  "hot_score": 11,
+  "hot_score": 9,
+  "is_hot": false
+ },
+ {
+  "title": "亚马逊云科技推出 Assurance 服务，可跨账户与 AI 智能体自动生成审计证据",
+  "url": "https://www.infoq.cn/article/AcjeeGFf7UrwpTMXjd8p?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-28T12:00:00+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
+  "extra": {},
+  "board": "AI 板块",
+  "category": "Agent & Skill",
+  "oss": false,
+  "hot_score": 9,
+  "is_hot": false
+ },
+ {
+  "title": "为 AI 驱动的系统现代化改造构建信任度：基于证据的分析、明确规范与有界智能体循环",
+  "url": "https://www.infoq.cn/article/0Kmu6KXktcZZIVoP1p9E?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-28T11:15:36+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
+  "extra": {},
+  "board": "AI 板块",
+  "category": "Agent & Skill",
+  "oss": false,
+  "hot_score": 6,
+  "is_hot": false
+ },
+ {
+  "title": "OpenAI内部怎么用智能体？一次狂删3万行代码，却有一件事死活不敢放手",
+  "url": "https://www.infoq.cn/article/vclI0CLu3xz0Odf67aaq?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-27T20:26:01+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
+  "extra": {},
+  "board": "AI 板块",
+  "category": "Agent & Skill",
+  "oss": false,
+  "hot_score": 6,
+  "is_hot": false
+ },
+ {
+  "title": "OpenAI 内部 17 个智能体办了场仙侠婚礼？官方公布失控调查报告",
+  "url": "https://www.infoq.cn/article/3r5CRz85Bk0Yy2aA9JMb?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-27T20:21:43+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
+  "extra": {},
+  "board": "AI 板块",
+  "category": "Agent & Skill",
+  "oss": false,
+  "hot_score": 6,
+  "is_hot": false
+ },
+ {
+  "title": "Cloudsmith 发布面向智能体技能治理的 AI 技能注册表",
+  "url": "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-27T11:00:00+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
+  "extra": {},
+  "board": "AI 板块",
+  "category": "Agent & Skill",
+  "oss": false,
+  "hot_score": 9,
+  "is_hot": false
+ },
+ {
+  "title": "AI Agent 查订单为何要看完整客户档案？MCP 服务器的默认返回机制，正在放大隐私泄露风险",
+  "url": "https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-27T10:00:00+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
+  "extra": {},
+  "board": "AI 板块",
+  "category": "安全与治理",
+  "oss": false,
+  "hot_score": 9,
+  "is_hot": false
+ },
+ {
+  "title": "AI 搜索的基础设施之争，元宝搜索做到了什么水平？",
+  "url": "https://www.infoq.cn/article/CrVallmuqpOvyiz984ft?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-26T15:42:31+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
+  "extra": {},
+  "board": "AI 板块",
+  "category": "模型与研究",
+  "oss": false,
+  "hot_score": 6,
+  "is_hot": false
+ },
+ {
+  "title": "复杂业务 Agent 的持续进化：快手电商导购的 Harness Loop 实践",
+  "url": "https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk?utm_source=rss&utm_medium=article",
+  "summary": "点击查看原文>",
+  "published": "2026-12-26T10:01:14+00:00",
+  "source": "InfoQ中国",
+  "source_cat": "AI-中文",
+  "extra": {},
+  "board": "AI 板块",
+  "category": "Agent & Skill",
+  "oss": false,
+  "hot_score": 6,
+  "is_hot": false
+ },
+ {
+  "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
+  "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
+  "summary": "Platform teams run AI models on shared Kubernetes clusters. With the Gateway API Inference Extension, a team routes traffic to a model the same way it routes traffic to any other backend: an HTTPRoute points at...",
+  "published": "2026-12-28T12:00:00+00:00",
+  "source": "CNCF Blog",
+  "source_cat": "基础设施",
+  "extra": {},
+  "board": "基础设施",
+  "category": "K8s × AI",
+  "oss": false,
+  "hot_score": 7,
   "is_hot": false
  },
  {
   "title": "Dec 21, 2026Introducing Claude Opus 5.6 and Claude Sonnet 5.6More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 ",
   "url": "https://www.anthropic.com/news/announcements",
   "summary": "",
-  "published": "2026-12-28T00:31:12.990360+00:00",
+  "published": "2026-12-29T00:31:16.026588+00:00",
   "source": "Anthropic News",
   "source_cat": "AI-官方",
   "extra": {},
@@ -820,7 +850,7 @@
   "title": "FeaturesSep 21, 2026The Situation ReportA rare Ebola strain is spreading in the DRC, with no confirmed vaccine. Global health organizations ",
   "url": "https://www.anthropic.com/news/features",
   "summary": "",
-  "published": "2026-12-28T00:31:12.990360+00:00",
+  "published": "2026-12-29T00:31:16.026588+00:00",
   "source": "Anthropic News",
   "source_cat": "AI-官方",
   "extra": {},
@@ -834,7 +864,7 @@
   "title": "Open call for guest investigators in the life sciencesToday, we’re inviting members of the life sciences community to apply to work with us ",
   "url": "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences",
   "summary": "",
-  "published": "2026-12-28T00:31:12.990360+00:00",
+  "published": "2026-12-29T00:31:16.026588+00:00",
   "source": "Anthropic News",
   "source_cat": "AI-官方",
   "extra": {},
@@ -848,7 +878,7 @@
   "title": "Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit TrustDr. Christopher Stubbs, an experimental physicist and former Dean of S",
   "url": "https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust",
   "summary": "",
-  "published": "2026-12-28T00:31:12.990360+00:00",
+  "published": "2026-12-29T00:31:16.026588+00:00",
   "source": "Anthropic News",
   "source_cat": "AI-官方",
   "extra": {},
@@ -859,17 +889,17 @@
   "is_hot": false
  },
  {
-  "title": "How to sandbox AI agents in 2026: Firecracker, gVisor, runtimes & isolation strategies",
-  "url": "https://dev.to/aiagentengineering/how-to-sandbox-ai-agents-in-2026-firecracker-gvisor-runtimes-isolation-strategies-14pk",
-  "summary": "",
-  "published": "2026-12-27",
-  "source": "DEV Community",
-  "source_cat": "补搜",
-  "extra": {},
+  "title": "Claude Code changelog",
+  "url": "https://code.claude.com/docs/en/changelog",
+  "summary": "Claude Code 2.1.354-2.1.358 release notes",
+  "published": "2026-12-24",
+  "source": "Claude Code Docs",
+  "source_cat": "AI-官方",
+  "extra": "{}",
   "board": "AI 板块",
-  "category": "沙箱与运行时",
+  "category": "Agent 工具链",
   "oss": false,
-  "hot_score": 5,
+  "hot_score": 9,
   "is_hot": false
  }
 ]

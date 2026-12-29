@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月26日 · 星期六 · 第091期",
+  "subtitle": "2026年12月27日 · 星期日 · 第092期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **Claude Code 创始人 Boris Cherny 公开 12 项最新工作流：任务上云、Auto 模式、verify Skill 与周度 Routines**\nBoris Cherny 在 12 月 24 日于 X 公开 12 项 Claude Code 用法，帖子浏览量超过 350 万。他半年前把全部工作迁到云端，Claude 可连续运行数小时到数周，不再受笔记本常开、多份仓库副本与本地编译卡死的限制。\n\n2. **OpenAI 推出 Voyager 合作计划，向部分企业开放内部模型 GPT-Ada**\n12 月 21 日 OpenAI 发布 Voyager 前沿合作计划，向 AMD、Shopify、Epic Games 等少数企业与机构开放内部模型 GPT-Ada。官方展示：从书面规格设计 64 位乱序 RISC-V 内核，90% 的设计满足全部要求并超过参考内核；在 SemiAnalysis 的 GDPx 芯片设计测试中得 37.1 分，Claude Fable 5.2 为 15.6 分。"
+   "content": "**🔥 今日重点**\n\n1. **Armin Ronacher 年终复盘 agentic engineering：开源社区不该退出这场讨论**\nSimon Willison 12 月 27 日转评 Armin Ronacher 的年终长文，内容是对 agentic engineering 现状与下一步的复盘。Armin 指出，他过去共事、学习的许多人选择了不参与这一新做法，有些前同事觉得他“走偏了”。\n\n2. **2026 年如何给 AI agent 做沙箱：Firecracker、gVisor 与隔离策略对照**\n这篇指南的核心判断是：共享内核的 Docker/runc 容器已不足以运行不可信的 agent 代码，应把模型生成或用户提交的代码当作敌对代码。作者把市场分成三层：Firecracker、gVisor、微软 LiteBox 等原语适合自建机群；E2B（托管 API）与 microsandbox（自托管）属于可嵌入运行时；Daytona、Modal、Northflank 属于托管平台，适合需要 GPU、数据本地执行或零运维的场景。\n\n3. **多智能体“提示感染”：用信息流控制挡住跨 agent 传播的注入**\n多智能体系统里，一个被注入的载荷可以借 agent 之间的日常消息扩散，论文称之为 prompt infection，可导致数据外泄和越权操作。现有的架构级防御如 FIDES、CaMeL，只能在单个 agent 内部执行信息流控制（IFC）。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：Ling-3.3-flash 开源；RSIBench 测 harness 自我改进\n🧭 **Agent 工具链**：GitHub 代理主机协议 AHP 让会话跨端续跑\n🏖️ **沙箱与运行时**：Docker、E2B、Vercel 以 Firecracker microVM 作 agent 边界\n🛠️ **AI 工程落地**：Sholto 谈 5.6 过度遵守规则；coding agent 记忆规则；GitLab 19.6\n☁️ **云原生周边**：SPIRE 1.17.0 默认签名曲线改为 P-384"
+   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：The 2KB Token 压缩 KV cache；3DGameAgentBench；RSI-Galaxy\n🧩 **Agent & Skill**：linkedin-skills、agent-sprite-forge 两个 skill 样例\n🧭 **Agent 工具链**：pi-web：pi coding agent 的 Web UI\n🏖️ **沙箱与运行时**：lusor：云端真机供 agent 使用\n🛡️ **安全与治理**：多 agent 提示感染的信息流防御；BenchImpossible\n📊 **产品与商业**：Epoch：英伟达占全球 EUV 产能 6–9%"
   },
   {
    "type": "grey",
-   "content": "共 2 条重点 + 5 个板块 8 条精选 + 1 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 3 条重点 + 6 个板块 10 条精选 + 2 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-26.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-27.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
