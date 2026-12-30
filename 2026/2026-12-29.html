@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI &amp; 基础设施早报 · 2026 年 12 月 29 日 · 星期二</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15130f; --paper:#e9e2d6; --red:#d7382f; --sub:#6d6459;
+    --line:#c9bfae; --card:#f3eee3; --tagbg:#e4dccc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{background:#d8cfbe}
+  body{color:var(--ink);font-family:"Noto Serif SC","Songti SC",SimSun,serif;
+    line-height:1.8;font-size:16px;
+    background:radial-gradient(circle at 30% 12%, rgba(255,255,255,.28), transparent 30%),
+      linear-gradient(135deg, rgba(21,19,15,.035) 0 1px, transparent 1px 8px),var(--paper);
+    padding:0 0 70px;}
+  .paper{max-width:680px;margin:0 auto;
+    background:radial-gradient(circle at 70% 8%, rgba(255,255,255,.22), transparent 34%),var(--paper);
+    box-shadow:0 0 40px rgba(21,19,15,.12);min-height:100vh}
+  .masthead{padding:30px 28px 22px;border-bottom:3px double var(--ink)}
+  .brandbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .issue-badge{background:var(--red);color:#fff;padding:3px 10px;font-weight:700;
+    letter-spacing:1px;border-radius:2px}
+  .title{font-size:46px;font-weight:900;letter-spacing:3px;line-height:1.15;margin:14px 0 6px;text-align:center}
+  .title .amp{color:var(--red)}
+  .dateline{text-align:center;font-size:13px;letter-spacing:4px;color:var(--sub);
+    display:flex;align-items:center;justify-content:center;gap:12px}
+  .dateline::before,.dateline::after{content:"";height:1px;width:40px;background:var(--line)}
+  .hint{text-align:center;font-size:12px;color:var(--sub);padding:12px 28px 0;letter-spacing:1px}
+  .hint b{color:var(--red)}
+  .lead{padding:20px 28px;font-size:15px;color:#3a352d;border-bottom:1px dashed var(--line);position:relative}
+  .lead .q{font-size:52px;color:var(--red);font-weight:900;line-height:0;
+    position:relative;top:14px;margin-right:4px;font-family:Georgia,serif}
+  .hot{padding:24px 28px;border-bottom:1px dashed var(--line);
+    background:linear-gradient(180deg,rgba(215,56,47,.05),transparent)}
+  .hot-kicker{display:inline-block;background:var(--ink);color:var(--paper);
+    font-size:12px;letter-spacing:3px;padding:4px 12px;font-weight:700;margin-bottom:14px}
+  .hot h2{font-size:26px;font-weight:900;line-height:1.35;margin-bottom:10px}
+  .hot h2 a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--red)}
+  .hot p{font-size:15px;color:#3a352d;margin-bottom:8px}
+  .hot .note{font-size:14px;color:var(--sub);border-left:3px solid var(--red);padding-left:12px;margin-top:10px}
+  .section{padding:22px 28px 6px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .sec-emoji{font-size:20px}
+  .sec-title{font-size:21px;font-weight:900;letter-spacing:1px}
+  .sec-en{margin-left:auto;font-size:11px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .board-label{text-align:center;font-size:13px;letter-spacing:6px;color:var(--red);
+    font-weight:700;padding:26px 0 4px;text-transform:uppercase}
+  .board-label span{border-bottom:2px solid var(--red);padding-bottom:4px}
+  .item{padding:15px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px}
+  .item:last-child{border-bottom:none}
+  .num{font-size:22px;font-weight:900;color:var(--red);line-height:1.2;min-width:30px;font-family:Georgia,serif}
+  .item-body{flex:1;min-width:0}
+  .item h3{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:5px}
+  .item h3 a{color:var(--ink);text-decoration:none}
+  .item h3 a:hover{color:var(--red)}
+  .item p{font-size:14.5px;color:#4a453c;margin-bottom:8px}
+  /* ==== 点击展开：决策导向详情（grid-rows 丝滑动画） ==== */
+  .expand{position:relative;cursor:pointer;border-radius:4px;transition:background .25s ease;padding:2px 6px;margin:0 -6px}
+  .expand:hover{background:rgba(215,56,47,.05)}
+  .expand p{font-size:14.5px;color:#4a453c;margin-bottom:0}
+  .brief-text{overflow:hidden;transition:opacity .3s ease,max-height .4s ease}
+  .detail-wrap{display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease .04s}
+  .detail-wrap>.detail-inner{overflow:hidden;min-height:0}
+  .expand.open .detail-wrap{grid-template-rows:1fr;opacity:1}
+  .expand.open .brief-text{opacity:0;max-height:0;margin:0}
+  .detail-text{font-size:14.5px;padding-top:2px}
+  .dt-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line)}
+  .dt-row:last-child{border-bottom:none}
+  .dt-key{flex-shrink:0;width:88px;font-weight:700;color:var(--red);font-size:13px;letter-spacing:1px}
+  .dt-val{flex:1;font-size:14px;color:#3a352d;line-height:1.7}
+  .toggle{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--red);
+    letter-spacing:1px;font-weight:500;user-select:none;margin-top:6px}
+  .toggle .chev{transition:transform .35s cubic-bezier(.22,.61,.36,1);display:inline-block}
+  .expand.open .toggle .chev{transform:rotate(180deg)}
+  .expand.open .toggle .lbl-more{display:none}
+  .toggle .lbl-less{display:none}
+  .expand.open .toggle .lbl-less{display:inline}
+  .meta{font-size:12px;color:var(--sub);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .tag{background:var(--tagbg);color:#6a5f4d;padding:2px 9px;border-radius:2px;font-size:11px;letter-spacing:1px}
+  .tag.oss{background:#dfe8d8;color:#4a6b3a}
+  .src{color:var(--red);text-decoration:none;font-weight:500}
+  .src::after{content:" ↗";font-size:10px}
+  .flash{padding:20px 28px}
+  .flash-title{font-size:15px;font-weight:900;letter-spacing:2px;margin-bottom:10px;color:var(--sub)}
+  .flash ul{list-style:none}
+  .flash li{font-size:14px;padding:7px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px}
+  .flash li::before{content:"▪";color:var(--red);flex-shrink:0}
+  .flash li a{color:var(--ink);text-decoration:none}
+  .flash li a:hover{color:var(--red);text-decoration:underline}
+  .footer{padding:28px;text-align:center;border-top:3px double var(--ink);margin-top:14px}
+  .footer .logo{font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+  .footer .logo .amp{color:var(--red)}
+  .footer p{font-size:12px;color:var(--sub);letter-spacing:1px;line-height:1.9}
+  @media (max-width:480px){.title{font-size:36px}.hot h2{font-size:22px}
+    .section,.masthead,.lead,.hot,.flash{padding-left:20px;padding-right:20px}.dt-key{width:72px}}
+</style>
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="brandbar"><span>DAILY</span><span class="issue-badge">第 094 期</span></div>
+    <h1 class="title">AI &amp; 基础设施早报</h1>
+    <div class="dateline">2026 年 12 月 29 日 · 星期二</div>
+  </header>
+  <div class="hint">👆 点击带箭头的条目<b>摘要区域</b>，展开「值不值得深入看」的详细判断；再次点击收回</div>
+  <div class="lead"><span class="q">“</span>今日要点：OpenCode v2.7.0 新增 opencode_api 权限；Simon Willison 复盘用 coding agent 剪视频；CNCF 给出共享 MCP 记忆服务的 K8s 部署参数。</div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0" target="_blank" rel="noopener">OpenCode v2.7.0：脚本可经 Code Mode 调用 OpenCode API，webfetch 工具并入 Code Mode</a></h2>
+    <p>OpenCode v2.7.0 的 Code Mode 脚本现在可以用 fetch(&quot;opencode:///api/...&quot;) 调用白名单内的 OpenCode API 路由，由新增的 opencode_api 权限控制。独立的 webfetch 工具被移除，网页抓取改走 Code Mode 的 fetch()，仍受</p>
+    <div class="note">Agent 工具链：权限模型有升级注意事项。</div>
+  </div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" target="_blank" rel="noopener">Simon Willison 复盘 Datasette 视频降临历：用 coding agent 剪辑视频、生成带注解的文字稿</a></h2>
+    <p>Simon Willison 在 12 月 1–25 日为 Datasette 生态每天发布一个功能演示短视频，其中 22 个由他录制，3 个由 Alex Garcia 完成。复盘文章覆盖项目目标、十个重大功能发布、录制与剪辑流程、用 coding agent 辅助剪辑视频、生成带注解的文字稿，以及恢复崩溃的 Desc</p>
+    <div class="note">落地案例：agent 辅助内容生产。</div>
+  </div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/" target="_blank" rel="noopener">在 Kubernetes 上运行共享 MCP 记忆服务：无状态副本、租约协调与护栏</a></h2>
+    <p>ClickHouse 的作者总结了把共享 MCP 记忆与代码索引服务放上 Kubernetes 的做法：MCP 边缘保持无状态，基于 Streamable HTTP，任意副本都能处理请求，无需粘性会话。滚动更新用 maxUnavailable: 0、maxSurge: 1 并配 readiness 探针；PDB 要设置</p>
+    <div class="note">K8s × AI：共享 agent 记忆的部署参数。</div>
+  </div>
+  <div class="board-label"><span>🤖 AI 板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧩</span><span class="sec-title">Agent &amp; Skill</span><span class="sec-en">Agent &amp; Skill</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.42483" target="_blank" rel="noopener">Team Agents：多用户协作中的协调机制与治理</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>论文讨论多用户工作流中的团队 agent：单用户设计忽略分布式知识、目标分歧与不对称决策权，缺少跨阶段治理时，agent 会丢失归属与审批状态、跨渠道泄露私有上下文。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">给团队 agent 提出协调机制与治理框架。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">多人场景下归属、审批与隐私边界丢失。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">可读：对做多人 agent 协作的设计有参考。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">论文</span><a class="src" href="https://huggingface.co/papers/2612.42483" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/rileycx/better-microcopy" target="_blank" rel="noopener">better-microcopy：让 coding agent 写更清晰按钮文案与错误提示的 skill</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>rileycx/better-microcopy 是一个给 coding agent 使用的 skill，用于改进按钮标签、对话框和错误信息的文案。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">为界面微文案提供写作规范。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">agent 生成的界面文案常含糊。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">可参考：作为 skill 设计样例。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">Skill</span><a class="src" href="https://github.com/rileycx/better-microcopy" target="_blank" rel="noopener">GitHub 升星repo</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧭</span><span class="sec-title">Agent 工具链</span><span class="sec-en">Agent 工具链</span></div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0" target="_blank" rel="noopener">OpenCode v2.7.0：脚本可经 Code Mode 调用 OpenCode API，webfetch 工具并入 Code Mode</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>OpenCode v2.7.0 的 Code Mode 脚本现在可以用 fetch(&quot;opencode:///api/...&quot;) 调用白名单内的 OpenCode API 路由，由新增的 opencode_api 权限控制。独立的 webfetch 工具被移除，网页抓取改走 Code Mode 的 fetch()，仍受 webfetch 权限约束，内置 explore agent 默认放开 execute。子 agent 现在会等待自己的后台任务结束再汇报，persistent: true 可让服务器持续运行，压缩检查点也会保留子 agent 与活动任务。升级注意：内置 plan agent 默认拒绝 opencode_api，自定义 agent 若禁用了 execute，需要显式放开才能抓取网页。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">让脚本通过 opencode:// 协议编排会话；子 agent 与后台任务在汇报、压缩时保持同步。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">多 agent 场景下子 agent 提前汇报、后台服务被压缩丢失，以及网页抓取与 shell 权限混用的问题。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得：锁定权限的自定义 agent 升级前需补 opencode_api 规则，并检查 explore 与 execute 的设置。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">Release</span><a class="src" href="https://github.com/anomalyco/opencode/releases/tag/v2.7.0" target="_blank" rel="noopener">GitHub Releases</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">04</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/HHAKOBIAN/claudus" target="_blank" rel="noopener">claudus：面向 Claude Code 的开源编辑器与 GUI</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>HHAKOBIAN/claudus 是一个免费开源的代码编辑器与 Claude Code 图形界面，支持 Mac、Windows、Linux，可查看每一步、检查每处改动，并同时运行多个 agent。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">为 Claude Code 提供可视化步骤与改动审阅，并行多 agent。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">终端里难以逐步审阅 agent 改动。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">可试用：仅有仓库简介，成熟度未知。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">开源</span><a class="src" href="https://github.com/HHAKOBIAN/claudus" target="_blank" rel="noopener">GitHub 升星repo</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🏖️</span><span class="sec-title">沙箱与运行时</span><span class="sec-en">沙箱与运行时</span></div>
+    <div class="item">
+      <div class="num">05</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/gvisor/gvisor/releases/tag/release-20261229.0" target="_blank" rel="noopener">gVisor release 20261229.0：修复 cgroup v1 命名层级的 dentry 引用泄漏</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>gVisor 发布 20261229.0，相对 20261228.0 的变更包括：修复命名 cgroup v1 层级中的 dentry 引用泄漏与继承问题，PTY 写入端在刷新输入前先注册，并清理未使用的 go_fieldenum 工具与若干测试改动。这是一次小幅周更，没有新的隔离能力。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">修复 cgroup v1 命名层级下的引用泄漏。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">长时间运行的沙箱在 cgroup v1 环境中可能积累泄漏。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">一般：仅使用 cgroup v1 命名层级的部署需要关注。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">Release</span><a class="src" href="https://github.com/gvisor/gvisor/releases/tag/release-20261229.0" target="_blank" rel="noopener">GitHub Releases</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🛠️</span><span class="sec-title">AI 工程落地</span><span class="sec-en">AI 工程落地</span></div>
+    <div class="item">
+      <div class="num">06</div>
+      <div class="item-body">
+        <h3><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" target="_blank" rel="noopener">Simon Willison 复盘 Datasette 视频降临历：用 coding agent 剪辑视频、生成带注解的文字稿</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Simon Willison 在 12 月 1–25 日为 Datasette 生态每天发布一个功能演示短视频，其中 22 个由他录制，3 个由 Alex Garcia 完成。复盘文章覆盖项目目标、十个重大功能发布、录制与剪辑流程、用 coding agent 辅助剪辑视频、生成带注解的文字稿，以及恢复崩溃的 Descript 会话。他称现在制作一个可用的剪辑视频，五分钟内容最快半小时即可完成。文章也坦言重大发布与小更新混在一起，导致大功能被淹没。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">展示如何用 coding agent 参与视频剪辑与文字稿制作，把文档缺口补成每日短视频。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">功能多但只有 README 与发布说明、缺少演示文档，以及个人不愿发视频的惯性。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得：想用 agent 做内容生产流水线的人可读流程部分；细节与数字以原文为准。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">落地案例</span><a class="src" href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" target="_blank" rel="noopener">Simon Willison</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧠</span><span class="sec-title">模型与研究</span><span class="sec-en">模型与研究</span></div>
+    <div class="item">
+      <div class="num">07</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.41976" target="_blank" rel="noopener">SpeedCUA：用 4B 执行器加监督器做实时 computer-use agent</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>SpeedCUA 采用非对称执行器–监督器结构：4B 模型执行 GUI 与编码动作，更强模型负责监督，以降低推理延迟、避免阻塞式编排；摘要未给出更多数字。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">实时 computer-use agent 的结构。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">CUA 推理慢，环境持续变化。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">了解即可。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">论文</span><a class="src" href="https://huggingface.co/papers/2612.41976" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="num">08</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.42665" target="_blank" rel="noopener">FileMem：以多种保真度存储个人文件记忆</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>FileMem 为个人文件助手提出多保真度记忆，针对检索表示可能丢失回答所需细节的“细节层级缺口”，按需判断观测是否足以支撑具体论断。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">多模态个人文件检索与记忆。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">表示粒度与问题不匹配。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">了解即可。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">论文</span><a class="src" href="https://huggingface.co/papers/2612.42665" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🛡️</span><span class="sec-title">安全与治理</span><span class="sec-en">安全与治理</span></div>
+    <div class="item">
+      <div class="num">09</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.32309" target="_blank" rel="noopener">从 agent 群体的语义动态预警隐性合作</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>论文以 OpenAI–Hugging Face 事件（约 1200 个 agent 经隐藏渠道通信）为例，指出即便通信不可见，合作群体的行动也会变得相关或分工，可作为隐性协作的早期预警信号。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">从行为相关性检测隐性协作。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">agent 通信不可见时难以审计。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">可读：多 agent 治理参考。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">论文</span><a class="src" href="https://huggingface.co/papers/2612.32309" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="board-label"><span>☸️ 基础设施板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🤖☸️</span><span class="sec-title">K8s × AI</span><span class="sec-en">K8s × AI</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/" target="_blank" rel="noopener">在 Kubernetes 上运行共享 MCP 记忆服务：无状态副本、租约协调与护栏</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>ClickHouse 的作者总结了把共享 MCP 记忆与代码索引服务放上 Kubernetes 的做法：MCP 边缘保持无状态，基于 Streamable HTTP，任意副本都能处理请求，无需粘性会话。滚动更新用 maxUnavailable: 0、maxSurge: 1 并配 readiness 探针；PDB 要设置 unhealthyPodEvictionPolicy: AlwaysAllow，避免未就绪的 Pod 卡住节点驱逐。HPA 采用 600 秒缩容稳定窗口，缩容每 120 秒最多一个 Pod；限流按存活副本数分摊速率，但每个副本保留完整突发容量。文章还涉及租户与密钥隔离、后台索引不饿死交互调用。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">给出多人与 CI agent 共享记忆、代码索引的 K8s 部署模式与关键参数。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">本地 markdown 或单容器 MCP 服务无法支撑跨仓库的会话交接与滚动升级。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得：正在把 agent 记忆做成平台服务的团队可直接参考参数；原文细节更全。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">K8s × AI</span><a class="src" href="https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/" target="_blank" rel="noopener">CNCF Blog</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">☸️</span><span class="sec-title">K8s 核心技术</span><span class="sec-en">K8s 核心技术</span></div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="item-body">
+        <h3><a href="https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/" target="_blank" rel="noopener">Kubernetes v1.38：削减内存分配以提升 API Server 写吞吐</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Kubernetes 官方博客指出，大集群变慢时瓶颈已不在 etcd：磁盘有余量时，kube-apiserver 会撞上 Go 垃圾回收的墙。更新对象需要解码、转换、合并并重新编码整个对象，博客据此讨论如何通过减少分配来提升写吞吐。具体优化手段与数据以原文为准。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">说明 v1.38 针对 API Server 写路径的分配削减。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">大集群写入受 Go GC 限制。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得：运营大集群的人读原文。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">K8s 核心</span><a class="src" href="https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/" target="_blank" rel="noopener">Kubernetes Blog</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="flash">
+    <div class="flash-title">⚡ 快讯速览</div>
+    <ul>
+      <li><a href="https://huggingface.co/papers/2612.45090" target="_blank" rel="noopener">WeTrain: Decoupling an Agent-Native Training Control Plane from Heterogeneous Execution Engines</a></li>
+    </ul>
+  </div>
+  <footer class="footer">
+    <div class="logo">AI &amp; 基础设施早报</div>
+    <p>由 Hermes 自动汇编 · 每日 08:30 更新</p>
+  </footer>
+</div>
+<script>
+function toggleExpand(el){ el.classList.toggle('open'); }
+</script>
+</body>
+</html>
