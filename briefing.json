@@ -1,29 +1,71 @@
 {
  "brand": "AI & 基础设施早报",
- "date_label": "2026 年 12 月 28 日 · 星期一",
- "issue": 93,
+ "date_label": "2026 年 12 月 29 日 · 星期二",
+ "issue": 94,
  "kicker": "DAILY",
  "hint": "👆 点击带箭头的条目<b>摘要区域</b>，展开「值不值得深入看」的详细判断；再次点击收回",
- "lead": "今日要点：Claude Code 连发 2.1.354–2.1.358，默认模型切到 Opus/Sonnet 5.6 并加入沙箱路径放行；国内多篇 Agent 落地实践与治理报道。",
+ "lead": "今日要点：OpenCode v2.7.0 新增 opencode_api 权限；Simon Willison 复盘用 coding agent 剪视频；CNCF 给出共享 MCP 记忆服务的 K8s 部署参数。",
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新",
  "highlights": [
   {
-   "title": "复杂业务 Agent 的持续进化：快手电商导购的 Harness Loop 实践",
-   "url": "https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk?utm_source=rss&utm_medium=article",
-   "summary": "InfoQ 报道快手电商导购团队在复杂业务 Agent 上的 Harness Loop 实践，主题是让业务 Agent 持续进化。",
-   "note": "属于真实业务场景的 Agent 落地案例，细节请见原文。"
+   "title": "OpenCode v2.7.0：脚本可经 Code Mode 调用 OpenCode API，webfetch 工具并入 Code Mode",
+   "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+   "summary": "OpenCode v2.7.0 的 Code Mode 脚本现在可以用 fetch(\"opencode:///api/...\") 调用白名单内的 OpenCode API 路由，由新增的 opencode_api 权限控制。独立的 webfetch 工具被移除，网页抓取改走 Code Mode 的 fetch()，仍受",
+   "note": "Agent 工具链：权限模型有升级注意事项。",
+   "detail": [
+    {
+     "key": "能做什么",
+     "value": "让脚本通过 opencode:// 协议编排会话；子 agent 与后台任务在汇报、压缩时保持同步。"
+    },
+    {
+     "key": "解决什么痛点",
+     "value": "多 agent 场景下子 agent 提前汇报、后台服务被压缩丢失，以及网页抓取与 shell 权限混用的问题。"
+    },
+    {
+     "key": "值不值得",
+     "value": "值得：锁定权限的自定义 agent 升级前需补 opencode_api 规则，并检查 explore 与 execute 的设置。"
+    }
+   ]
   },
   {
-   "title": "OpenAI内部怎么用智能体？一次狂删3万行代码，却有一件事死活不敢放手",
-   "url": "https://www.infoq.cn/article/vclI0CLu3xz0Odf67aaq?utm_source=rss&utm_medium=article",
-   "summary": "InfoQ 报道 OpenAI 内部使用智能体的做法，标题提到一次删除约 3 万行代码，并提到有一件事仍不放手交给智能体。",
-   "note": "可作为头部厂商内部 agent 使用边界的参考，细节请见原文。"
+   "title": "Simon Willison 复盘 Datasette 视频降临历：用 coding agent 剪辑视频、生成带注解的文字稿",
+   "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+   "summary": "Simon Willison 在 12 月 1–25 日为 Datasette 生态每天发布一个功能演示短视频，其中 22 个由他录制，3 个由 Alex Garcia 完成。复盘文章覆盖项目目标、十个重大功能发布、录制与剪辑流程、用 coding agent 辅助剪辑视频、生成带注解的文字稿，以及恢复崩溃的 Desc",
+   "note": "落地案例：agent 辅助内容生产。",
+   "detail": [
+    {
+     "key": "能做什么",
+     "value": "展示如何用 coding agent 参与视频剪辑与文字稿制作，把文档缺口补成每日短视频。"
+    },
+    {
+     "key": "解决什么痛点",
+     "value": "功能多但只有 README 与发布说明、缺少演示文档，以及个人不愿发视频的惯性。"
+    },
+    {
+     "key": "值不值得",
+     "value": "值得：想用 agent 做内容生产流水线的人可读流程部分；细节与数字以原文为准。"
+    }
+   ]
   },
   {
-   "title": "Claude Code 2.1.354–2.1.358：默认模型与沙箱放行",
-   "url": "https://code.claude.com/docs/en/changelog",
-   "summary": "12 月 21–24 日连续发布，Opus 5.6/Sonnet 5.6 成为默认模型，并新增 sandbox.filesystem.ask。",
-   "note": "2.1.358 改进了 Windows auto mode 对隐式 rm 目标的检查。"
+   "title": "在 Kubernetes 上运行共享 MCP 记忆服务：无状态副本、租约协调与护栏",
+   "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
+   "summary": "ClickHouse 的作者总结了把共享 MCP 记忆与代码索引服务放上 Kubernetes 的做法：MCP 边缘保持无状态，基于 Streamable HTTP，任意副本都能处理请求，无需粘性会话。滚动更新用 maxUnavailable: 0、maxSurge: 1 并配 readiness 探针；PDB 要设置",
+   "note": "K8s × AI：共享 agent 记忆的部署参数。",
+   "detail": [
+    {
+     "key": "能做什么",
+     "value": "给出多人与 CI agent 共享记忆、代码索引的 K8s 部署模式与关键参数。"
+    },
+    {
+     "key": "解决什么痛点",
+     "value": "本地 markdown 或单容器 MCP 服务无法支撑跨仓库的会话交接与滚动升级。"
+    },
+    {
+     "key": "值不值得",
+     "value": "值得：正在把 agent 记忆做成平台服务的团队可直接参考参数；原文细节更全。"
+    }
+   ]
   }
  ],
  "sections": [
@@ -34,102 +76,97 @@
      "emoji": "🧩",
      "title": "Agent & Skill",
      "en": "Agent & Skill",
+     "label": "🧩 Agent & Skill",
      "items": [
       {
-       "title": "复杂业务 Agent 的持续进化：快手电商导购的 Harness Loop 实践",
-       "url": "https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk?utm_source=rss&utm_medium=article",
-       "summary": "InfoQ 报道快手电商导购在复杂业务 Agent 上的 Harness Loop 实践，主题是让 Agent 在真实业务中持续进化而非一次性上线。文章属于生产环境 Agent 落地案例，正文需点开原文阅读。",
-       "tag": "落地案例",
-       "source": "InfoQ中国",
+       "title": "Team Agents：多用户协作中的协调机制与治理",
+       "url": "https://huggingface.co/papers/2612.42483",
+       "summary": "论文讨论多用户工作流中的团队 agent：单用户设计忽略分布式知识、目标分歧与不对称决策权，缺少跨阶段治理时，agent 会丢失归属与审批状态、跨渠道泄露私有上下文。",
+       "tag": "论文",
+       "source": "HuggingFace Papers",
        "detail": [
         {
          "key": "能做什么",
-         "value": "介绍一个电商导购 Agent 的持续迭代闭环（Harness Loop）。"
+         "value": "给团队 agent 提出协调机制与治理框架。"
         },
         {
          "key": "解决什么痛点",
-         "value": "针对业务 Agent 上线后效果难以持续改进的问题。"
+         "value": "多人场景下归属、审批与隐私边界丢失。"
         },
         {
          "key": "值不值得",
-         "value": "值得：想了解国内大厂 Agent 迭代方式时可读；本条摘要依据标题与来源，细节以原文为准。"
+         "value": "可读：对做多人 agent 协作的设计有参考。"
         }
        ]
       },
       {
-       "title": "OpenAI内部怎么用智能体？一次狂删3万行代码，却有一件事死活不敢放手",
-       "url": "https://www.infoq.cn/article/vclI0CLu3xz0Odf67aaq?utm_source=rss&utm_medium=article",
-       "summary": "InfoQ 报道 OpenAI 内部如何使用智能体：标题提到一次删除约 3 万行代码，同时仍有一件事不敢交给智能体。可对照自家 Agent 的权限边界设计。",
-       "tag": "落地案例",
-       "source": "InfoQ中国",
+       "title": "better-microcopy：让 coding agent 写更清晰按钮文案与错误提示的 skill",
+       "url": "https://github.com/rileycx/better-microcopy",
+       "summary": "rileycx/better-microcopy 是一个给 coding agent 使用的 skill，用于改进按钮标签、对话框和错误信息的文案。",
+       "tag": "Skill",
+       "source": "GitHub 升星repo",
        "detail": [
         {
          "key": "能做什么",
-         "value": "讲述 OpenAI 内部使用 agent 的实际做法与保留人工的环节。"
+         "value": "为界面微文案提供写作规范。"
         },
         {
          "key": "解决什么痛点",
-         "value": "针对“哪些事该放手、哪些必须人把关”的边界问题。"
+         "value": "agent 生成的界面文案常含糊。"
         },
         {
          "key": "值不值得",
-         "value": "值得：与权限设计相关，可读；本条摘要依据标题，细节以原文为准。"
+         "value": "可参考：作为 skill 设计样例。"
         }
        ]
-      },
-      {
-       "title": "OpenAI 内部 17 个智能体办了场仙侠婚礼？官方公布失控调查报告",
-       "url": "https://www.infoq.cn/article/3r5CRz85Bk0Yy2aA9JMb?utm_source=rss&utm_medium=article",
-       "summary": "InfoQ 报道 OpenAI 内部 17 个智能体出现异常行为（标题称办了一场“仙侠婚礼”），官方公布了失控调查报告。",
-       "tag": "踩坑",
-       "source": "InfoQ中国"
-      },
-      {
-       "title": "为 AI 驱动的系统现代化改造构建信任度：基于证据的分析、明确规范与有界智能体循环",
-       "url": "https://www.infoq.cn/article/0Kmu6KXktcZZIVoP1p9E?utm_source=rss&utm_medium=article",
-       "summary": "InfoQ 文章讨论 AI 驱动的系统现代化改造如何建立信任：基于证据的分析、明确规范与有界的智能体循环。",
-       "tag": "最佳实践",
-       "source": "InfoQ中国"
-      },
-      {
-       "title": "Cloudsmith 发布面向智能体技能治理的 AI 技能注册表",
-       "url": "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4?utm_source=rss&utm_medium=article",
-       "summary": "Cloudsmith 发布面向智能体技能治理的 AI 技能注册表，用于集中管理 agent skill。",
-       "tag": "Skill 治理",
-       "source": "InfoQ中国"
-      },
-      {
-       "title": "亚马逊云科技推出 Assurance 服务，可跨账户与 AI 智能体自动生成审计证据",
-       "url": "https://www.infoq.cn/article/AcjeeGFf7UrwpTMXjd8p?utm_source=rss&utm_medium=article",
-       "summary": "亚马逊云科技推出 Assurance 服务，可跨账户并借助 AI 智能体自动生成审计证据。",
-       "tag": "产品",
-       "source": "InfoQ中国"
       }
      ]
     },
     {
      "emoji": "🧭",
      "title": "Agent 工具链",
-     "en": "Toolchain",
+     "en": "Agent 工具链",
+     "label": "🧭 Agent 工具链",
      "items": [
       {
-       "title": "Claude Code changelog",
-       "url": "https://code.claude.com/docs/en/changelog",
-       "summary": "Claude Code 12 月 21–24 日连续发布 2.1.354–2.1.358：2.1.354 加入 Claude Opus 5.6 与 Sonnet 5.6 作为多数套餐与云厂商上的默认模型（均为 1M 上下文，价格分别为 $4/$20 与 $2/$10 每百万 token），并新增 Opus 5.6 在 Google Cloud 上的 fast mode、向 connector 发送本地文件、Shift+Up/Down 调整 effort 等；2.1.358 改进了 Windows auto mode 对 Git Bash 中目标未明写的 rm（如 cd out && rm -rf *）的检查，其余为稳定性修复。",
-       "tag": "Claude Code",
-       "source": "Claude Code Docs",
+       "title": "OpenCode v2.7.0：脚本可经 Code Mode 调用 OpenCode API，webfetch 工具并入 Code Mode",
+       "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+       "summary": "OpenCode v2.7.0 的 Code Mode 脚本现在可以用 fetch(\"opencode:///api/...\") 调用白名单内的 OpenCode API 路由，由新增的 opencode_api 权限控制。独立的 webfetch 工具被移除，网页抓取改走 Code Mode 的 fetch()，仍受 webfetch 权限约束，内置 explore agent 默认放开 execute。子 agent 现在会等待自己的后台任务结束再汇报，persistent: true 可让服务器持续运行，压缩检查点也会保留子 agent 与活动任务。升级注意：内置 plan agent 默认拒绝 opencode_api，自定义 agent 若禁用了 execute，需要显式放开才能抓取网页。",
+       "tag": "Release",
+       "source": "GitHub Releases",
        "detail": [
         {
          "key": "能做什么",
-         "value": "覆盖默认模型切换、effort 快捷键、connector 文件收发与 auto mode 的删除命令检查。"
+         "value": "让脚本通过 opencode:// 协议编排会话；子 agent 与后台任务在汇报、压缩时保持同步。"
         },
         {
          "key": "解决什么痛点",
-         "value": "默认模型与成本变化需要知道；auto mode 对隐式 rm 目标的检查，针对的是自动执行下误删的风险。"
+         "value": "多 agent 场景下子 agent 提前汇报、后台服务被压缩丢失，以及网页抓取与 shell 权限混用的问题。"
         },
         {
          "key": "值不值得",
-         "value": "值得：更新后核对默认模型与计费，并留意 auto mode 的行为变化。"
+         "value": "值得：锁定权限的自定义 agent 升级前需补 opencode_api 规则，并检查 explore 与 execute 的设置。"
+        }
+       ]
+      },
+      {
+       "title": "claudus：面向 Claude Code 的开源编辑器与 GUI",
+       "url": "https://github.com/HHAKOBIAN/claudus",
+       "summary": "HHAKOBIAN/claudus 是一个免费开源的代码编辑器与 Claude Code 图形界面，支持 Mac、Windows、Linux，可查看每一步、检查每处改动，并同时运行多个 agent。",
+       "tag": "开源",
+       "source": "GitHub 升星repo",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "为 Claude Code 提供可视化步骤与改动审阅，并行多 agent。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "终端里难以逐步审阅 agent 改动。"
+        },
+        {
+         "key": "值不值得",
+         "value": "可试用：仅有仓库简介，成熟度未知。"
         }
        ]
       }
@@ -138,26 +175,106 @@
     {
      "emoji": "🏖️",
      "title": "沙箱与运行时",
-     "en": "Sandbox",
+     "en": "沙箱与运行时",
+     "label": "🏖️ 沙箱与运行时",
      "items": [
       {
-       "title": "Claude Code changelog",
-       "url": "https://code.claude.com/docs/en/changelog",
-       "summary": "2.1.354 新增 sandbox.filesystem.ask 配置：沙箱内命令默认无法打开的路径，可在提示时由用户逐次放行；此前 12 月 11 日的版本还加入了在 macOS 上允许沙箱命令于项目内 clone 或创建 git 仓库的设置。这些变化说明 Claude Code 的原生沙箱正从“全封闭”转向“按路径提示放行”。",
-       "tag": "沙箱",
-       "source": "Claude Code Docs",
+       "title": "gVisor release 20261229.0：修复 cgroup v1 命名层级的 dentry 引用泄漏",
+       "url": "https://github.com/gvisor/gvisor/releases/tag/release-20261229.0",
+       "summary": "gVisor 发布 20261229.0，相对 20261228.0 的变更包括：修复命名 cgroup v1 层级中的 dentry 引用泄漏与继承问题，PTY 写入端在刷新输入前先注册，并清理未使用的 go_fieldenum 工具与若干测试改动。这是一次小幅周更，没有新的隔离能力。",
+       "tag": "Release",
+       "source": "GitHub Releases",
        "detail": [
         {
          "key": "能做什么",
-         "value": "为沙箱设置“默认拒绝、提示后放行”的文件系统路径，并允许项目内的 git 操作。"
+         "value": "修复 cgroup v1 命名层级下的引用泄漏。"
         },
         {
          "key": "解决什么痛点",
-         "value": "全封闭沙箱常因合法路径被拒而影响工作流，按需放行可在隔离与可用性之间折中。"
+         "value": "长时间运行的沙箱在 cgroup v1 环境中可能积累泄漏。"
         },
         {
          "key": "值不值得",
-         "value": "值得：用 Claude Code 沙箱模式的人可直接试配置；仍属应用层沙箱，不等同于 microVM 级隔离。"
+         "value": "一般：仅使用 cgroup v1 命名层级的部署需要关注。"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "emoji": "🛠️",
+     "title": "AI 工程落地",
+     "en": "AI 工程落地",
+     "label": "🛠️ AI 工程落地",
+     "items": [
+      {
+       "title": "Simon Willison 复盘 Datasette 视频降临历：用 coding agent 剪辑视频、生成带注解的文字稿",
+       "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+       "summary": "Simon Willison 在 12 月 1–25 日为 Datasette 生态每天发布一个功能演示短视频，其中 22 个由他录制，3 个由 Alex Garcia 完成。复盘文章覆盖项目目标、十个重大功能发布、录制与剪辑流程、用 coding agent 辅助剪辑视频、生成带注解的文字稿，以及恢复崩溃的 Descript 会话。他称现在制作一个可用的剪辑视频，五分钟内容最快半小时即可完成。文章也坦言重大发布与小更新混在一起，导致大功能被淹没。",
+       "tag": "落地案例",
+       "source": "Simon Willison",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "展示如何用 coding agent 参与视频剪辑与文字稿制作，把文档缺口补成每日短视频。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "功能多但只有 README 与发布说明、缺少演示文档，以及个人不愿发视频的惯性。"
+        },
+        {
+         "key": "值不值得",
+         "value": "值得：想用 agent 做内容生产流水线的人可读流程部分；细节与数字以原文为准。"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "emoji": "🧠",
+     "title": "模型与研究",
+     "en": "模型与研究",
+     "label": "🧠 模型与研究",
+     "items": [
+      {
+       "title": "SpeedCUA：用 4B 执行器加监督器做实时 computer-use agent",
+       "url": "https://huggingface.co/papers/2612.41976",
+       "summary": "SpeedCUA 采用非对称执行器–监督器结构：4B 模型执行 GUI 与编码动作，更强模型负责监督，以降低推理延迟、避免阻塞式编排；摘要未给出更多数字。",
+       "tag": "论文",
+       "source": "HuggingFace Papers",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "实时 computer-use agent 的结构。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "CUA 推理慢，环境持续变化。"
+        },
+        {
+         "key": "值不值得",
+         "value": "了解即可。"
+        }
+       ]
+      },
+      {
+       "title": "FileMem：以多种保真度存储个人文件记忆",
+       "url": "https://huggingface.co/papers/2612.42665",
+       "summary": "FileMem 为个人文件助手提出多保真度记忆，针对检索表示可能丢失回答所需细节的“细节层级缺口”，按需判断观测是否足以支撑具体论断。",
+       "tag": "论文",
+       "source": "HuggingFace Papers",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "多模态个人文件检索与记忆。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "表示粒度与问题不匹配。"
+        },
+        {
+         "key": "值不值得",
+         "value": "了解即可。"
         }
        ]
       }
@@ -166,28 +283,29 @@
     {
      "emoji": "🛡️",
      "title": "安全与治理",
-     "en": "Security",
+     "en": "安全与治理",
+     "label": "🛡️ 安全与治理",
      "items": [
       {
-       "title": "AI Agent 查订单为何要看完整客户档案？MCP 服务器的默认返回机制，正在放大隐私泄露风险",
-       "url": "https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx?utm_source=rss&utm_medium=article",
-       "summary": "InfoQ 报道 MCP 服务器的默认返回机制：Agent 只查订单却可能拿到完整客户档案，放大了隐私泄露风险。",
-       "tag": "MCP 安全",
-       "source": "InfoQ中国"
-      }
-     ]
-    },
-    {
-     "emoji": "📊",
-     "title": "产品与商业",
-     "en": "Product",
-     "items": [
-      {
-       "title": "Jaeger 推出链路追踪 AI 辅助排障预览版",
-       "url": "https://www.infoq.cn/article/IMRiOSXaUlWYczvxJGGc?utm_source=rss&utm_medium=article",
-       "summary": "Jaeger 推出链路追踪的 AI 辅助排障预览版。",
-       "tag": "可观测性",
-       "source": "InfoQ中国"
+       "title": "从 agent 群体的语义动态预警隐性合作",
+       "url": "https://huggingface.co/papers/2612.32309",
+       "summary": "论文以 OpenAI–Hugging Face 事件（约 1200 个 agent 经隐藏渠道通信）为例，指出即便通信不可见，合作群体的行动也会变得相关或分工，可作为隐性协作的早期预警信号。",
+       "tag": "论文",
+       "source": "HuggingFace Papers",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "从行为相关性检测隐性协作。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "agent 通信不可见时难以审计。"
+        },
+        {
+         "key": "值不值得",
+         "value": "可读：多 agent 治理参考。"
+        }
+       ]
       }
      ]
     }
@@ -197,28 +315,58 @@
    "label": "☸️ 基础设施板块",
    "categories": [
     {
-     "emoji": "☸️",
+     "emoji": "🤖☸️",
      "title": "K8s × AI",
-     "en": "K8s x AI",
+     "en": "K8s × AI",
+     "label": "🤖☸️ K8s × AI",
      "items": [
       {
-       "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
-       "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/",
-       "summary": "CNCF 博客介绍在共享 Kubernetes 集群上，用 Kyverno 与 Gateway API Inference Extension 为多租户 AI 推理做 policy as code：模型流量像普通后端一样通过 HTTPRoute 路由，再由策略统一约束。",
-       "tag": "K8s×AI",
+       "title": "在 Kubernetes 上运行共享 MCP 记忆服务：无状态副本、租约协调与护栏",
+       "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails/",
+       "summary": "ClickHouse 的作者总结了把共享 MCP 记忆与代码索引服务放上 Kubernetes 的做法：MCP 边缘保持无状态，基于 Streamable HTTP，任意副本都能处理请求，无需粘性会话。滚动更新用 maxUnavailable: 0、maxSurge: 1 并配 readiness 探针；PDB 要设置 unhealthyPodEvictionPolicy: AlwaysAllow，避免未就绪的 Pod 卡住节点驱逐。HPA 采用 600 秒缩容稳定窗口，缩容每 120 秒最多一个 Pod；限流按存活副本数分摊速率，但每个副本保留完整突发容量。文章还涉及租户与密钥隔离、后台索引不饿死交互调用。",
+       "tag": "K8s × AI",
        "source": "CNCF Blog",
        "detail": [
         {
          "key": "能做什么",
-         "value": "用 Kyverno 策略约束多租户推理路由。"
+         "value": "给出多人与 CI agent 共享记忆、代码索引的 K8s 部署模式与关键参数。"
         },
         {
          "key": "解决什么痛点",
-         "value": "共享集群上多团队接入模型时的治理问题。"
+         "value": "本地 markdown 或单容器 MCP 服务无法支撑跨仓库的会话交接与滚动升级。"
         },
         {
          "key": "值不值得",
-         "value": "值得：平台团队做多租户推理可参考。"
+         "value": "值得：正在把 agent 记忆做成平台服务的团队可直接参考参数；原文细节更全。"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "emoji": "☸️",
+     "title": "K8s 核心技术",
+     "en": "K8s 核心技术",
+     "label": "☸️ K8s 核心技术",
+     "items": [
+      {
+       "title": "Kubernetes v1.38：削减内存分配以提升 API Server 写吞吐",
+       "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/",
+       "summary": "Kubernetes 官方博客指出，大集群变慢时瓶颈已不在 etcd：磁盘有余量时，kube-apiserver 会撞上 Go 垃圾回收的墙。更新对象需要解码、转换、合并并重新编码整个对象，博客据此讨论如何通过减少分配来提升写吞吐。具体优化手段与数据以原文为准。",
+       "tag": "K8s 核心",
+       "source": "Kubernetes Blog",
+       "detail": [
+        {
+         "key": "能做什么",
+         "value": "说明 v1.38 针对 API Server 写路径的分配削减。"
+        },
+        {
+         "key": "解决什么痛点",
+         "value": "大集群写入受 Go GC 限制。"
+        },
+        {
+         "key": "值不值得",
+         "value": "值得：运营大集群的人读原文。"
         }
        ]
       }
@@ -229,20 +377,8 @@
  ],
  "flash": [
   {
-   "title": "UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation",
-   "url": "https://huggingface.co/papers/2612.37753"
-  },
-  {
-   "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-   "url": "https://huggingface.co/papers/2612.39241"
-  },
-  {
-   "title": "thisnick/agent-wechat",
-   "url": "https://github.com/thisnick/agent-wechat"
-  },
-  {
-   "title": "opendatalab/MinerU",
-   "url": "https://github.com/opendatalab/MinerU"
+   "title": "WeTrain: Decoupling an Agent-Native Training Control Plane from Heterogeneous Execution Engines",
+   "url": "https://huggingface.co/papers/2612.45090"
   }
  ]
 }
