@@ -1,1 +1,33 @@
-{"chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e", "header": {"title": "📰 AI & 基础设施早报", "subtitle": "2026年12月28日 · 星期一 · 第093期", "template": "indigo", "icon": "myai_colorful"}, "cover_image": "/Users/endverse/daily_brief_cover.png", "blocks": [{"type": "markdown", "content": "**🔥 今日重点**\n\n**1. 复杂业务 Agent 的持续进化：快手电商导购的 Harness Loop 实践**\nInfoQ 报道快手电商导购团队在复杂业务 Agent 上的 Harness Loop 实践，主题是让业务 Agent 持续进化。\n\n**2. OpenAI内部怎么用智能体？一次狂删3万行代码，却有一件事死活不敢放手**\nInfoQ 报道 OpenAI 内部使用智能体的做法，标题提到一次删除约 3 万行代码，并提到有一件事仍不放手交给智能体。\n\n**3. Claude Code 2.1.354–2.1.358：默认模型与沙箱放行**\n12 月 21–24 日连续发布，Opus 5.6/Sonnet 5.6 成为默认模型，并新增 sandbox.filesystem.ask。"}, {"type": "hr"}, {"type": "markdown", "content": "**📌 今日看点**\n\n🧩 **Agent & Skill**：复杂业务 Agent 的持续进化：快手电商导购的 Harness Loop 实践\n🧭 **Agent 工具链**：Claude Code changelog\n🏖️ **沙箱与运行时**：Claude Code changelog\n🛡️ **安全与治理**：AI Agent 查订单为何要看完整客户档案？MCP 服务器的默认返回机制，正在\n📊 **产品与商业**：Jaeger 推出链路追踪 AI 辅助排障预览版\n☸️ **K8s × AI**：Policy as code for multi-tenant AI infer"}, {"type": "grey", "content": "共3条重点+6大板块11条精选+4条快讯·数据源覆盖72小时"}], "button": {"text": "📖 阅读今日早报全文", "url": "https://endverse.github.io/daily-brief/2026/2026-12-28.html"}, "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"}
+{
+ "_comment": "锁定的早报卡片模板(合并版)。每天只替换占位符：{date}(如 2026年09月19日 · 星期六)、{issue}(如 001)、{cover}(封面绝对路径)、{highlights}(🔥今日重点：有序号加粗小标题+摘要,整块)、{glance}(📌今日看点：各板块 emoji+加粗标签+一句,整块)、{count_line}(统计行,如 共2条重点+5大板块21条精选+4条快讯·数据源覆盖72小时)、{page_url}(当天页面)。标题/圆圈图标/indigo/页脚/块顺序一律不改。",
+ "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
+ "header": {
+  "title": "📰 AI & 基础设施早报",
+  "subtitle": "2026年12月29日 · 星期二 · 第094期",
+  "template": "indigo",
+  "icon": "myai_colorful"
+ },
+ "cover_image": "/Users/endverse/daily_brief_cover.png",
+ "blocks": [
+  {
+   "type": "markdown",
+   "content": "**🔥 今日重点**\n\n1. **OpenCode v2.7.0：脚本可经 Code Mode 调用 OpenCode API，webfetch 工具并入 Code Mode**\nOpenCode v2.7.0 的 Code Mode 脚本现在可以用 fetch(\"opencode:///api/...\") 调用白名单内的 OpenCode API 路由，由新增的 opencode_api 权限控制。独立的 webfetch 工具被移除，网页抓取改走 Code Mode 的 fetch()，仍受\n\n2. **Simon Willison 复盘 Datasette 视频降临历：用 coding agent 剪辑视频、生成带注解的文字稿**\nSimon Willison 在 12 月 1–25 日为 Datasette 生态每天发布一个功能演示短视频，其中 22 个由他录制，3 个由 Alex Garcia 完成。复盘文章覆盖项目目标、十个重大功能发布、录制与剪辑流程、用 coding agent 辅助剪辑视频、生成带注解的文字稿，以及恢复崩溃的 Desc\n\n3. **在 Kubernetes 上运行共享 MCP 记忆服务：无状态副本、租约协调与护栏**\nClickHouse 的作者总结了把共享 MCP 记忆与代码索引服务放上 Kubernetes 的做法：MCP 边缘保持无状态，基于 Streamable HTTP，任意副本都能处理请求，无需粘性会话。滚动更新用 maxUnavailable: 0、maxSurge: 1 并配 readiness 探针；PDB 要设置"
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "markdown",
+   "content": "**📌 今日看点**\n\n🧩 **Agent & Skill**：Team Agents 协作治理；better-microcopy skill\n🧭 **Agent 工具链**：OpenCode v2.7.0；claudus（Claude Code GUI）\n🏖️ **沙箱与运行时**：gVisor 20261229.0 修复 cgroup v1 引用泄漏\n🛠️ **AI 工程落地**：Datasette 视频降临历：用 coding agent 剪视频\n🧠 **模型与研究**：SpeedCUA 实时 computer-use；FileMem 多保真度记忆\n🛡️ **安全与治理**：从语义动态预警 agent 隐性合作\n🤖☸️ **K8s × AI**：共享 MCP 记忆服务的 K8s 部署模式\n☸️ **K8s 核心技术**：v1.38 API Server 写吞吐：削减分配"
+  },
+  {
+   "type": "grey",
+   "content": "共 3 条重点 + 8 个板块 11 条精选 + 1 条快讯 · 数据源覆盖 72 小时"
+  }
+ ],
+ "button": {
+  "text": "📖 阅读今日早报全文",
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-29.html"
+ },
+ "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
+}
