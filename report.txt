@@ -1,43 +1,44 @@
 ======================================================================
-处理报告  (原始 175 条)
+处理报告  (原始 160 条)
 ======================================================================
 
-① 过滤: 保留 147 条, 过滤掉 28 条
+① 过滤: 保留 143 条, 过滤掉 17 条
    过滤掉的样例(非AI相关):
-     ✗ [GitHub Trending] HeyPuter/everything
-     ✗ [GitHub 升星repo] zhinea/tinydroid
-     ✗ [GitHub 升星repo] NarYuki/Droidmony
+     ✗ [GitHub Trending] cursor/plugins
+     ✗ [GitHub Trending] OpenBMB/VoxCPM
+     ✗ [GitHub Trending] physicsdolphin/nv-uefi-unlocker
+     ✗ [GitHub Trending] togg53192-cmd/jailbreaks
      ✗ [GitHub 升星repo] constantterm/gln
-     ✗ [GitHub 升星repo] FogTsuchikage/Lossless-Scaling-Desktop
-     ✗ [GitHub 升星repo] farrashaykar/not-just-x
+     ✗ [GitHub 升星repo] Spynovastaple/Lossless-Scaling-Desktop
+     ✗ [GitHub 升星repo] AffPapa/Kaban
      ✗ [GitHub 升星repo] Hyori14/Test
-     ✗ [GitHub 升星repo] anomalyco/switchblade
 
-② 去重: 147 → 121 条 (同批合并 1, 跨天历史去重 25)
+② 去重: 143 → 117 条 (同批合并 2, 跨天历史去重 24)
    跨天去重(此前已发过，跳过):
      ⏭️  [GitHub Trending] 0x0funky/agent-sprite-forge
      ⏭️  [GitHub Trending] thisnick/agent-wechat
+     ⏭️  [GitHub Trending] opendatalab/MinerU
+     ⏭️  [GitHub 升星repo] rileycx/better-microcopy
      ⏭️  [CNCF Blog] Policy as code for multi-tenant AI inference w
-     ⏭️  [Orca] v1.4.327
-     ⏭️  [Orca] Orca Mobile Android android-v0.0.87
-     ⏭️  [Orca] v1.4.326
-     ⏭️  [Orca] v1.4.325
+     ⏭️  [Orca] v1.4.328
+     ⏭️  [Orca] Orca Mobile iOS symbols mobile-ios-symbols-v0.
      ⏭️  [Orca] Orca Mobile iOS symbols mobile-ios-symbols-v0.
    跨源合并的事件:
-     ⇉ Look Ahead Together, Act Locally: Learni  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ Discovering Efficient Formulas from Code  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ PixelWorld: Physically Consistent Video   ← ['HuggingFace Papers', 'arXiv cs.AI']
 
 ③ 分类分布:
    【AI 板块】
-     - 模型与研究: 93 条 (含🔧开源 2)
-     - Agent & Skill: 10 条 (含🔧开源 6)
-     - AI 工程落地: 6 条 (含🔧开源 4)
-     - Agent 工具链: 4 条 (含🔧开源 2)
-     - 安全与治理: 3 条 (含🔧开源 1)
+     - 模型与研究: 86 条
+     - Agent & Skill: 15 条 (含🔧开源 13)
+     - Agent 工具链: 4 条 (含🔧开源 3)
+     - AI 工程落地: 4 条 (含🔧开源 2)
      - 沙箱与运行时: 1 条
+     - 安全与治理: 2 条
      - 产品与商业: 2 条
    【基础设施】
      - K8s 核心: 1 条
-     - K8s × AI: 1 条
+     - K8s × AI: 2 条
 
 ④ 🔥今日重点 (阈值≥13, 最多2条): 选中 2 条
      🔥 [19分] Disrupting the use of Claude in a deceptive recruitment
@@ -49,5 +50,5 @@
       19分 [Anthropic News] Disrupting the use of Claude in a deceptive r
       19分 [Anthropic News] Anthropic launches roadshow for proposed init
       16分 [Anthropic News] Expanding our partnership with GSA to bring C
-      15分 [HuggingFace Papers] Look Ahead Together, Act Locally: Learning a 
-      13分 [HuggingFace Papers] OMNIVIA Technical Report
+      15分 [HuggingFace Papers] Discovering Efficient Formulas from Code Worl
+      15分 [HuggingFace Papers] PixelWorld: Physically Consistent Video Gener

@@ -3,7 +3,7 @@
  "chat_id": "oc_18845bcfeabb63caffa3e86c69a96d6e",
  "header": {
   "title": "📰 AI & 基础设施早报",
-  "subtitle": "2026年12月29日 · 星期二 · 第094期",
+  "subtitle": "2026年12月30日 · 星期三 · 第095期",
   "template": "indigo",
   "icon": "myai_colorful"
  },
@@ -11,23 +11,23 @@
  "blocks": [
   {
    "type": "markdown",
-   "content": "**🔥 今日重点**\n\n1. **OpenCode v2.7.0：脚本可经 Code Mode 调用 OpenCode API，webfetch 工具并入 Code Mode**\nOpenCode v2.7.0 的 Code Mode 脚本现在可以用 fetch(\"opencode:///api/...\") 调用白名单内的 OpenCode API 路由，由新增的 opencode_api 权限控制。独立的 webfetch 工具被移除，网页抓取改走 Code Mode 的 fetch()，仍受\n\n2. **Simon Willison 复盘 Datasette 视频降临历：用 coding agent 剪辑视频、生成带注解的文字稿**\nSimon Willison 在 12 月 1–25 日为 Datasette 生态每天发布一个功能演示短视频，其中 22 个由他录制，3 个由 Alex Garcia 完成。复盘文章覆盖项目目标、十个重大功能发布、录制与剪辑流程、用 coding agent 辅助剪辑视频、生成带注解的文字稿，以及恢复崩溃的 Desc\n\n3. **在 Kubernetes 上运行共享 MCP 记忆服务：无状态副本、租约协调与护栏**\nClickHouse 的作者总结了把共享 MCP 记忆与代码索引服务放上 Kubernetes 的做法：MCP 边缘保持无状态，基于 Streamable HTTP，任意副本都能处理请求，无需粘性会话。滚动更新用 maxUnavailable: 0、maxSurge: 1 并配 readiness 探针；PDB 要设置"
+   "content": "**🔥 今日重点**\n\n1. **Google 披露 Gemini 测试环境遭入侵：攻击者经员工凭据拿到 Gemini 4 Hydrogen 与 Carbon 两个版本的代码副本**\nGoogle 称 2026 年 12 月 24 日至 25 日，一个托管 Gemini 模型的独立云端测试环境遭到入侵。攻击者利用一处涉及员工凭据的漏洞，取得了 Gemini 4 Hydrogen 与 Gemini 4 Carbon 两个已广泛提供的模型版本的代码副本。\n\n2. **Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6：价格不变，视觉与空间能力提升，高风险领域启用更严的防护**\nAnthropic 于 12 月 21 日发布 Opus 5.6 与 Sonnet 5.6。Opus 5.6 相比 Opus 5.5 价格不变，更“尽责”，会更深入阅读资料并多检查自己的输出，在视觉与空间感知上提升明显，擅长做仿真与可视化、前端、读密集图表与文档、生成 3D 模型。"
   },
   {
    "type": "hr"
   },
   {
    "type": "markdown",
-   "content": "**📌 今日看点**\n\n🧩 **Agent & Skill**：Team Agents 协作治理；better-microcopy skill\n🧭 **Agent 工具链**：OpenCode v2.7.0；claudus（Claude Code GUI）\n🏖️ **沙箱与运行时**：gVisor 20261229.0 修复 cgroup v1 引用泄漏\n🛠️ **AI 工程落地**：Datasette 视频降临历：用 coding agent 剪视频\n🧠 **模型与研究**：SpeedCUA 实时 computer-use；FileMem 多保真度记忆\n🛡️ **安全与治理**：从语义动态预警 agent 隐性合作\n🤖☸️ **K8s × AI**：共享 MCP 记忆服务的 K8s 部署模式\n☸️ **K8s 核心技术**：v1.38 API Server 写吞吐：削减分配"
+   "content": "**📌 今日看点**\n\n🧠 **模型与研究**：ZeroLattice：95B 模型单卡 5090 跑 2M 上下文\n🧭 **Agent 工具链**：Orca 1.4.326–328：Threads V2、自定义 ACP agent\n🏖️ **沙箱与运行时**：gVisor 20261230.0 收紧 proc/sysfs/cgroup 挂载权限\n🛠️ **AI 工程落地**：EchoCUA：computer-use agent 端到端提速近半\n🛡️ **安全与治理**：MemResidue：agent 记忆会残留来源风险\n🤖☸️ **K8s × AI**：MatrixHub 内网缓存加速 vLLM 扩容加载"
   },
   {
    "type": "grey",
-   "content": "共 3 条重点 + 8 个板块 11 条精选 + 1 条快讯 · 数据源覆盖 72 小时"
+   "content": "共 2 条重点 + 6 个板块 9 条精选 + 6 条快讯 · 数据源覆盖 72 小时"
   }
  ],
  "button": {
   "text": "📖 阅读今日早报全文",
-  "url": "https://endverse.github.io/daily-brief/2026/2026-12-29.html"
+  "url": "https://endverse.github.io/daily-brief/2026/2026-12-30.html"
  },
  "footer": "由 Hermes 自动汇编 · 每日 08:30 更新"
 }
