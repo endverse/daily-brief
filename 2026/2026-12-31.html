@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI &amp; 基础设施早报 · 2026 年 12 月 31 日 · 星期四</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15130f; --paper:#e9e2d6; --red:#d7382f; --sub:#6d6459;
+    --line:#c9bfae; --card:#f3eee3; --tagbg:#e4dccc;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{background:#d8cfbe}
+  body{color:var(--ink);font-family:"Noto Serif SC","Songti SC",SimSun,serif;
+    line-height:1.8;font-size:16px;
+    background:radial-gradient(circle at 30% 12%, rgba(255,255,255,.28), transparent 30%),
+      linear-gradient(135deg, rgba(21,19,15,.035) 0 1px, transparent 1px 8px),var(--paper);
+    padding:0 0 70px;}
+  .paper{max-width:680px;margin:0 auto;
+    background:radial-gradient(circle at 70% 8%, rgba(255,255,255,.22), transparent 34%),var(--paper);
+    box-shadow:0 0 40px rgba(21,19,15,.12);min-height:100vh}
+  .masthead{padding:30px 28px 22px;border-bottom:3px double var(--ink)}
+  .brandbar{display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .issue-badge{background:var(--red);color:#fff;padding:3px 10px;font-weight:700;
+    letter-spacing:1px;border-radius:2px}
+  .title{font-size:46px;font-weight:900;letter-spacing:3px;line-height:1.15;margin:14px 0 6px;text-align:center}
+  .title .amp{color:var(--red)}
+  .dateline{text-align:center;font-size:13px;letter-spacing:4px;color:var(--sub);
+    display:flex;align-items:center;justify-content:center;gap:12px}
+  .dateline::before,.dateline::after{content:"";height:1px;width:40px;background:var(--line)}
+  .hint{text-align:center;font-size:12px;color:var(--sub);padding:12px 28px 0;letter-spacing:1px}
+  .hint b{color:var(--red)}
+  .lead{padding:20px 28px;font-size:15px;color:#3a352d;border-bottom:1px dashed var(--line);position:relative}
+  .lead .q{font-size:52px;color:var(--red);font-weight:900;line-height:0;
+    position:relative;top:14px;margin-right:4px;font-family:Georgia,serif}
+  .hot{padding:24px 28px;border-bottom:1px dashed var(--line);
+    background:linear-gradient(180deg,rgba(215,56,47,.05),transparent)}
+  .hot-kicker{display:inline-block;background:var(--ink);color:var(--paper);
+    font-size:12px;letter-spacing:3px;padding:4px 12px;font-weight:700;margin-bottom:14px}
+  .hot h2{font-size:26px;font-weight:900;line-height:1.35;margin-bottom:10px}
+  .hot h2 a{color:var(--ink);text-decoration:none;border-bottom:3px solid var(--red)}
+  .hot p{font-size:15px;color:#3a352d;margin-bottom:8px}
+  .hot .note{font-size:14px;color:var(--sub);border-left:3px solid var(--red);padding-left:12px;margin-top:10px}
+  .section{padding:22px 28px 6px}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;
+    border-bottom:2px solid var(--ink);padding-bottom:6px}
+  .sec-emoji{font-size:20px}
+  .sec-title{font-size:21px;font-weight:900;letter-spacing:1px}
+  .sec-en{margin-left:auto;font-size:11px;letter-spacing:2px;color:var(--sub);text-transform:uppercase}
+  .board-label{text-align:center;font-size:13px;letter-spacing:6px;color:var(--red);
+    font-weight:700;padding:26px 0 4px;text-transform:uppercase}
+  .board-label span{border-bottom:2px solid var(--red);padding-bottom:4px}
+  .item{padding:15px 0;border-bottom:1px dashed var(--line);display:flex;gap:14px}
+  .item:last-child{border-bottom:none}
+  .num{font-size:22px;font-weight:900;color:var(--red);line-height:1.2;min-width:30px;font-family:Georgia,serif}
+  .item-body{flex:1;min-width:0}
+  .item h3{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:5px}
+  .item h3 a{color:var(--ink);text-decoration:none}
+  .item h3 a:hover{color:var(--red)}
+  .item p{font-size:14.5px;color:#4a453c;margin-bottom:8px}
+  /* ==== 点击展开：决策导向详情（grid-rows 丝滑动画） ==== */
+  .expand{position:relative;cursor:pointer;border-radius:4px;transition:background .25s ease;padding:2px 6px;margin:0 -6px}
+  .expand:hover{background:rgba(215,56,47,.05)}
+  .expand p{font-size:14.5px;color:#4a453c;margin-bottom:0}
+  .brief-text{overflow:hidden;transition:opacity .3s ease,max-height .4s ease}
+  .detail-wrap{display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .42s cubic-bezier(.22,.61,.36,1),opacity .3s ease .04s}
+  .detail-wrap>.detail-inner{overflow:hidden;min-height:0}
+  .expand.open .detail-wrap{grid-template-rows:1fr;opacity:1}
+  .expand.open .brief-text{opacity:0;max-height:0;margin:0}
+  .detail-text{font-size:14.5px;padding-top:2px}
+  .dt-row{display:flex;gap:10px;padding:6px 0;border-bottom:1px dotted var(--line)}
+  .dt-row:last-child{border-bottom:none}
+  .dt-key{flex-shrink:0;width:88px;font-weight:700;color:var(--red);font-size:13px;letter-spacing:1px}
+  .dt-val{flex:1;font-size:14px;color:#3a352d;line-height:1.7}
+  .toggle{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--red);
+    letter-spacing:1px;font-weight:500;user-select:none;margin-top:6px}
+  .toggle .chev{transition:transform .35s cubic-bezier(.22,.61,.36,1);display:inline-block}
+  .expand.open .toggle .chev{transform:rotate(180deg)}
+  .expand.open .toggle .lbl-more{display:none}
+  .toggle .lbl-less{display:none}
+  .expand.open .toggle .lbl-less{display:inline}
+  .meta{font-size:12px;color:var(--sub);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  .tag{background:var(--tagbg);color:#6a5f4d;padding:2px 9px;border-radius:2px;font-size:11px;letter-spacing:1px}
+  .tag.oss{background:#dfe8d8;color:#4a6b3a}
+  .src{color:var(--red);text-decoration:none;font-weight:500}
+  .src::after{content:" ↗";font-size:10px}
+  .flash{padding:20px 28px}
+  .flash-title{font-size:15px;font-weight:900;letter-spacing:2px;margin-bottom:10px;color:var(--sub)}
+  .flash ul{list-style:none}
+  .flash li{font-size:14px;padding:7px 0;border-bottom:1px dotted var(--line);display:flex;gap:8px}
+  .flash li::before{content:"▪";color:var(--red);flex-shrink:0}
+  .flash li a{color:var(--ink);text-decoration:none}
+  .flash li a:hover{color:var(--red);text-decoration:underline}
+  .footer{padding:28px;text-align:center;border-top:3px double var(--ink);margin-top:14px}
+  .footer .logo{font-size:18px;font-weight:900;letter-spacing:2px;margin-bottom:6px}
+  .footer .logo .amp{color:var(--red)}
+  .footer p{font-size:12px;color:var(--sub);letter-spacing:1px;line-height:1.9}
+  @media (max-width:480px){.title{font-size:36px}.hot h2{font-size:22px}
+    .section,.masthead,.lead,.hot,.flash{padding-left:20px;padding-right:20px}.dt-key{width:72px}}
+</style>
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="brandbar"><span>DAILY</span><span class="issue-badge">第 096 期</span></div>
+    <h1 class="title">AI &amp; 基础设施早报</h1>
+    <div class="dateline">2026 年 12 月 31 日 · 星期四</div>
+  </header>
+  <div class="hint">👆 点击带箭头的条目<b>摘要区域</b>，展开「值不值得深入看」的详细判断；再次点击收回</div>
+  <div class="lead"><span class="q">“</span>今日要点：agent 澄清提问日志研究显示开发者多直接选第一项；SessionFarmer 把真实会话变成评测任务；Gemini CLI 收紧默认沙箱镜像。</div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://huggingface.co/papers/2612.49042" target="_blank" rel="noopener">agent 的“选择题式提问”多半是在确认：开发者 59% 直接选第一项，用户模拟器却几乎从不离开菜单</a></h2>
+    <p>研究分析了 SWE-chat 与 Agent Arena 两份公开日志里 agent 向 3000 多人提出的 21,289 个澄清问题。这类问题常是 agent 自己写选项、把偏好项放第一并标为推荐。开发者在 59% 的问题里直接选第一项，31% 回答别的内容，10% 不答；普通用户三项分别为 33%、46%、21%。人会离开菜单自己打字或不答（开发者 17%、普通用户 34%），而三个 Claude 模型扮演用户时最多只有 4%，这解释了模拟用户偏爱第一项的大部分原因。按选项概率给 agent 的打断排序后，跳过最低的四分之一，仍能保留 91%（开发者）和 85%（普通用户）会得到不同答案的提问。</p>
+    <div class="note">新闻要点：21,289 个问题、3000+ 人；开发者 59% 选第一项；模拟用户离开菜单 ≤4% 对比真人 17%/34%；可跳过最不可能得到不同答案的 1/4 提问。</div>
+  </div>
+  <div class="hot">
+    <span class="hot-kicker">🔥 今日重点</span>
+    <h2><a href="https://huggingface.co/papers/2611.02440" target="_blank" rel="noopener">SessionFarmer：把真实 vibe coding 对话还原成可执行的 SWE 任务，最强配置在 CropChat 上仅 39.3% Pass@1</a></h2>
+    <p>团队想用自家仓库和工作流评测 coding agent，但开发者与 agent 的对话记录噪声大、被拆散在多轮多会话里。SessionFarmer 把对话与 commit 历史对齐，合并成以目标为中心的工作片段，恢复每个任务的规格与执行环境，并用代码质量 rubric 配合经闭环校准的单元测试来验证。据此构建了 CropChat（61 个公开仓库的 242 个任务）和基于企业私有日志的 CropEnterprise。在 CropChat 上 12 种模型加 harness 组合里，最强也只有 39.3% Pass@1，且对 harness 选择与多次采样方差敏感。</p>
+    <div class="note">新闻要点：242 个任务来自 61 个公开仓库；12 种模型与 harness 组合；最强 39.3% Pass@1；结果对 harness 选择敏感。</div>
+  </div>
+  <div class="board-label"><span>🤖 AI 板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧠</span><span class="sec-title">模型与研究</span><span class="sec-en">模型与研究</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://arxiv.org/abs/2612.49090v1" target="_blank" rel="noopener">Cooked Data, Clean Report：14 个模型检查伪造结果表，“过于规整”类缺陷仅 5.4% 被发现，清单提示只提到 25.4%</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>研究用 240 张伪造结果表和 120 张真实结果表测试 14 个模型，每张伪造表植入已知类型的缺陷。数字彼此矛盾的题目模型能解 70.8%，而数字都可能、但整体过于规整（如一列等于另一列加常数）的题目只能解 5.4%，几乎所有模型都漏掉同一批。给出点明各类缺陷的清单后也只升到 25.4%。模型接受这类表时 78% 声称不存在这种关系，对真实表也有 83% 这么说，所以一份“干净”的模型报告不能证明数据真实。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">度量 LLM 做论文数据核查的盲区。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">把“模型说没发现问题”当作数据真实的证据。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得参考：用 LLM 做审核、核对的人应别把无异常结论当验证。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">论文</span><a class="src" href="https://arxiv.org/abs/2612.49090v1" target="_blank" rel="noopener">arXiv cs.AI</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧩</span><span class="sec-title">Agent &amp; Skill</span><span class="sec-en">Agent &amp; Skill</span></div>
+    <div class="item">
+      <div class="num">02</div>
+      <div class="item-body">
+        <h3><a href="https://huggingface.co/papers/2612.48633" target="_blank" rel="noopener">Youtu-VL-GUI：只靠截图、鼠标和键盘控制 macOS、Windows、Ubuntu 的紧凑开源 computer-use 模型</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Youtu-VL-GUI 是一个开源的纯 GUI computer-use agent，用紧凑模型仅通过截图、鼠标、键盘操作三种桌面系统。它代表与 CLI 型 agent 相对的另一条路线：后者通过 shell、脚本和命令行工具行动，前者像人一样看屏幕点击。摘要的后半部分（基准成绩）在抓取时被截断，具体指标需看原文。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">用小模型做跨系统的纯视觉桌面操作。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">CLI agent 无法操作没有命令行接口的图形软件。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">可读：关注桌面 agent 路线的人可看，成绩需核对原文。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag">论文</span><a class="src" href="https://huggingface.co/papers/2612.48633" target="_blank" rel="noopener">HuggingFace Papers</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🧭</span><span class="sec-title">Agent 工具链</span><span class="sec-en">Agent 工具链</span></div>
+    <div class="item">
+      <div class="num">03</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0" target="_blank" rel="noopener">Gemini CLI v0.74.0：沙箱镜像改用 Node 22 多阶段构建，默认镜像不再带全局 npm/npx，网页搜索加超时</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>Gemini CLI v0.74.0 的发布说明（12 月 15 日）主要集中在沙箱与稳定性。核心层给 web search 加了时间限制，并在中止时停止重试。Docker 方面，随包 CLI 改用干净的 Node 22 多阶段运行时构建，默认沙箱镜像移除了全局 npm 和 npx，需要时按文档显式启用。GCP 侧会给被取代的旧沙箱镜像打上 update-available 生命周期标签。另外更新了工作区依赖与沙箱运行时的版本固定。说明里只有提交清单，没有性能或体积数据。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">收紧 Gemini CLI 默认沙箱镜像的内容，并让搜索在中止后不再空转重试。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">默认沙箱带着不必要的包管理器会扩大攻击面，搜索重试会拖住中止。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">值得关注：用 Gemini CLI 沙箱镜像的人升级后若脚本依赖 npx，需要按文档显式开启。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><span class="tag">工具链</span><a class="src" href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0" target="_blank" rel="noopener">GitHub Releases</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">🏖️</span><span class="sec-title">沙箱与运行时</span><span class="sec-en">沙箱与运行时</span></div>
+    <div class="item">
+      <div class="num">04</div>
+      <div class="item-body">
+        <h3><a href="https://github.com/gvisor/gvisor/releases/tag/release-20261231.0" target="_blank" rel="noopener">gVisor release 20261231.0：重构 /proc/self/maps 处理，shim 经 reaper 等待 runsc -version</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>gVisor 20261231.0 相对 20261230.0 有三项可见改动。其一，重构了 Sentry 与各平台里 /proc/self/maps 的处理方式，这是用户态内核模拟 proc 文件系统的核心路径之一。其二，containerd shim 现在通过 reaper 等待 runsc -version 的执行，避免子进程回收相关的竞态。其三，新增受能力开关控制的 ext4 测试框架（north-star test harness）。发布说明只列提交，没有性能数据，实际影响需按提交内容判断。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">继续打磨 gVisor 对 proc 与 ext4 的支持，并修正 shim 回收子进程的细节。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">在 gVisor 下跑 agent 代码时，proc 兼容性与 shim 子进程管理的边角问题。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">一般：属例行日更，用 gVisor 跑 agent 的人关注 shim 变更即可。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><span class="tag">沙箱</span><a class="src" href="https://github.com/gvisor/gvisor/releases/tag/release-20261231.0" target="_blank" rel="noopener">GitHub Releases</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="board-label"><span>☸️ 基础设施板块</span></div>
+  <section class="section">
+    <div class="sec-head"><span class="sec-emoji">☸️</span><span class="sec-title">K8s 核心</span><span class="sec-en">K8s 核心</span></div>
+    <div class="item">
+      <div class="num">01</div>
+      <div class="item-body">
+        <h3><a href="https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/" target="_blank" rel="noopener">Kubernetes v1.38：kubectl drain 新增 alpha 能力，发布节点排空进度</a></h3>
+        <div class="expand" onclick="toggleExpand(this)">
+          <div class="brief-text"><p>kubectl drain 运行时，输出里能看到节点被隔离、Pod 被驱逐，但没有清晰信号表明命令何时完成，或排空是否仍在进行。其他组件也希望知道某节点是否正在被排空、排空条件是否已满足。Kubernetes v1.38 为此加入 alpha 能力，让 kubectl drain 发布排空进度，以便外部组件读取。这是 alpha 特性，默认不启用，启用方式与字段细节需查 v1.38 文档。</p></div>
+          <div class="detail-wrap"><div class="detail-inner"><div class="detail-text">
+<div class="dt-row"><div class="dt-key">能做什么</div><div class="dt-val">让节点排空过程对其他组件可见。</div></div><div class="dt-row"><div class="dt-key">解决什么痛点</div><div class="dt-val">drain 过程无法被外部组件可靠感知。</div></div><div class="dt-row"><div class="dt-key">值不值得</div><div class="dt-val">一般：运维自动化里依赖排空状态的人可留意其毕业进度。</div></div>
+          </div></div></div>
+          <div class="toggle"><span class="chev">▾</span><span class="lbl-more">展开</span><span class="lbl-less">收起</span></div>
+        </div>
+        <div class="meta"><span class="tag oss">🔧 开源</span><span class="tag">核心</span><a class="src" href="https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/" target="_blank" rel="noopener">Kubernetes Blog</a></div>
+      </div>
+    </div>
+  </section>
+  <div class="flash">
+    <div class="flash-title">⚡ 快讯速览</div>
+    <ul>
+      <li><a href="https://www.qbitai.com/2026/12/520099.html" target="_blank" rel="noopener">小米发布 Xiaomi-Robotics-2，称国内首个“真实场景开箱即用”的通用机器人基座模型</a></li>
+      <li><a href="https://www.qbitai.com/2026/12/520085.html" target="_blank" rel="noopener">阿里发布 Qwen-Audio-4 系列语音模型，称语音合成登顶全球第一</a></li>
+      <li><a href="https://www.qbitai.com/2026/12/520106.html" target="_blank" rel="noopener">高德发布具身仿真平台 ABot-Sim 0，称真机补拣货成功率超 90%</a></li>
+      <li><a href="https://www.qbitai.com/2026/12/520070.html" target="_blank" rel="noopener">360 就银企直联系统遭 AI 攻击事件开说明会，周鸿祎称智能体将成网络攻防主体</a></li>
+      <li><a href="https://huggingface.co/papers/2612.48821" target="_blank" rel="noopener">SkyCUA：双速框架让 computer-use agent 不必每次点击前先生成推理</a></li>
+    </ul>
+  </div>
+  <footer class="footer">
+    <div class="logo">AI &amp; 基础设施早报</div>
+    <p>由 Hermes 自动汇编 · 每日 08:30 更新</p>
+  </footer>
+</div>
+<script>
+function toggleExpand(el){ el.classList.toggle('open'); }
+</script>
+</body>
+</html>
