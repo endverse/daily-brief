@@ -1,53 +1,52 @@
 ======================================================================
-处理报告  (原始 160 条)
+处理报告  (原始 159 条)
 ======================================================================
 
-① 过滤: 保留 142 条, 过滤掉 18 条
+① 过滤: 保留 132 条, 过滤掉 27 条
    过滤掉的样例(非AI相关):
-     ✗ [GitHub Trending] soxoj/maigret
      ✗ [GitHub Trending] physicsdolphin/nv-uefi-unlocker
+     ✗ [GitHub Trending] AlexsJones/llmfit
      ✗ [GitHub Trending] OpenBMB/MiniCPM-o
-     ✗ [GitHub 升星repo] Spynovastaple/Lossless-Scaling-Desktop
-     ✗ [GitHub 升星repo] AffPapa/Kaban
-     ✗ [GitHub 升星repo] xraymemory/shrooms.md
-     ✗ [GitHub 升星repo] 34306/jinsb
-     ✗ [GitHub 升星repo] Zefan-Cai/LastKV
+     ✗ [GitHub Trending] soxoj/maigret
+     ✗ [GitHub Trending] google/osv-scanner
+     ✗ [GitHub Trending] LadybirdBrowser/ladybird
+     ✗ [GitHub 升星repo] Momentumicompact/Lossless-Scaling-Desktop
+     ✗ [GitHub 升星repo] achimala/superdream
 
-② 去重: 142 → 123 条 (同批合并 1, 跨天历史去重 18)
+② 去重: 132 → 117 条 (同批合并 1, 跨天历史去重 14)
    跨天去重(此前已发过，跳过):
-     ⏭️  [GitHub Trending] 0x0funky/agent-sprite-forge
      ⏭️  [GitHub Trending] KeygraphHQ/shannon
-     ⏭️  [GitHub Trending] opendatalab/MinerU
-     ⏭️  [GitHub 升星repo] luisMDev/game-mechanics-skill
+     ⏭️  [Orca] Orca Mobile Android android-v0.0.90
      ⏭️  [Orca] v1.4.329
      ⏭️  [Orca] v1.4.328
      ⏭️  [Orca] Orca Mobile iOS symbols mobile-ios-symbols-v0.
      ⏭️  [Orca] Orca Mobile iOS symbols mobile-ios-symbols-v0.
+     ⏭️  [Orca] Orca Mobile Android android-v0.0.89
+     ⏭️  [Orca] Orca Mobile Android android-v0.0.88
    跨源合并的事件:
-     ⇉ Asking or Confirming? How People and Sim  ← ['HuggingFace Papers', 'arXiv cs.AI']
+     ⇉ ARM-FAT: Adaptive veRtex Mixup Federated  ← ['HuggingFace Papers', 'arXiv cs.AI']
 
 ③ 分类分布:
    【AI 板块】
-     - 模型与研究: 91 条 (含🔧开源 1)
-     - Agent & Skill: 11 条 (含🔧开源 8)
-     - AI 工程落地: 6 条 (含🔧开源 3)
-     - Agent 工具链: 3 条 (含🔧开源 2)
-     - 产品与商业: 5 条
-     - 沙箱与运行时: 1 条
+     - 模型与研究: 93 条 (含🔧开源 2)
+     - Agent & Skill: 11 条 (含🔧开源 9)
+     - AI 工程落地: 5 条 (含🔧开源 3)
+     - 沙箱与运行时: 2 条 (含🔧开源 1)
      - 安全与治理: 2 条
+     - 产品与商业: 2 条
    【基础设施】
-     - K8s 核心: 2 条
-     - K8s × AI: 2 条
+     - K8s 核心: 1 条
+     - K8s × AI: 1 条
 
 ④ 🔥今日重点 (阈值≥13, 最多2条): 选中 2 条
-     🔥 [21分] Asking or Confirming? How People and Simulated Users An
-        源:HuggingFace Papers 类:模型与研究 跨源:['HuggingFace Papers', 'arXiv cs.AI']
      🔥 [19分] Disrupting the use of Claude in a deceptive recruitment
         源:Anthropic News 类:模型与研究 跨源:[]
+     🔥 [19分] Anthropic launches roadshow for proposed initial public
+        源:Anthropic News 类:产品与商业 跨源:[]
 
    打分Top5(参考):
-      21分 [HuggingFace Papers] Asking or Confirming? How People and Simulate
       19分 [Anthropic News] Disrupting the use of Claude in a deceptive r
       19分 [Anthropic News] Anthropic launches roadshow for proposed init
       16分 [Anthropic News] Expanding our partnership with GSA to bring C
-      12分 [HuggingFace Papers] WoRV-0: Native Robot Control with Memory and 
+      15分 [HuggingFace Papers] ARM-FAT: Adaptive veRtex Mixup Federated Adve
+      13分 [HuggingFace Papers] Asking or Confirming? How People and Simulate
